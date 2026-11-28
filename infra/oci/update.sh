@@ -2,6 +2,11 @@
 # Deploy Miyagi Sánchez (MiyagiSanchez-Storefront + MiyagiSanchez-Backend) on `panfleto-prod`: pull main, pin the newest arm64 images by digest, (re)start the stack,
 # install the Caddy site file, reload Caddy, and wait for both apps to answer. Run ON the VM:
 #   /opt/miyagi/infra/oci/update.sh
+#   /opt/miyagi/infra/oci/update.sh --if-changed   # what miyagi-deploy.timer runs every 2 minutes: quiet unless a new
+#                                                  # :main image, a pin or the site file moved
+#
+# Auto-deploy (2026-11-28, the owner): a merge's 📦 must always be followed by its 🚀, so the VM deploys itself like
+# Golden Frijoles does. A hand-run still works exactly as before and always deploys.
 #
 # Images: `ghcr.io/danybgoode/{miyagisanchez-backend,miyagisanchez-storefront}:main` is resolved to an
 # immutable DIGEST and that digest is what runs — the moving tag never does. To roll back, pin an older sha in
@@ -17,6 +22,13 @@ ROOT=/opt/miyagi
 DEPLOY="$ROOT/infra/oci"
 ENV_FILE="$DEPLOY/.env"
 cd "$DEPLOY"
+IF_CHANGED=0
+[ "${1:-}" = "--if-changed" ] && IF_CHANGED=1
+
+# One deploy at a time: the timer and a hand-run never interleave. A READ descriptor on the directory, so a `sudo` run
+# cannot leave a root-owned lock file behind that shuts the timer out (the same lock Golden Frijoles uses).
+exec 9< "$DEPLOY"
+flock -n 9 || { [ "$IF_CHANGED" = 1 ] || echo "another Miyagi deploy is running"; exit 0; }
 
 for f in .env medusa.env web.env print.env; do
   [ -s "$f" ] || { echo "✗ infra/oci/$f is missing — restore it from Daniel's password manager (0600, owner ubuntu); bootstrap.sh's source is deleted" >&2; exit 1; }
@@ -62,7 +74,13 @@ DEPLOYED=0 SWAPPED=0 STEP="pulling the repo" FAILED_APP="" PREV_WEB="" PREV_MEDU
 on_exit() {
   local rc=$? why cur_web cur_medusa changed=0
   [ "$DEPLOYED" = 1 ] && return
+  [ "${QUIET:-0}" = 1 ] && return   # --if-changed found nothing to do, or only images that already failed
+  # Timer mode, nothing swapped yet (GHCR slow, a pull timed out): the journal has it and the next tick retries.
+  # Paging every 2 minutes for a registry hiccup would bury the alerts that matter.
+  if [ "$SWAPPED" != 1 ] && [ "$IF_CHANGED" = 1 ]; then echo "✗ while ${STEP} (exit $rc); the next tick retries" >&2; return; fi
   if [ "$SWAPPED" != 1 ]; then notify "$(dn_fail_text "while ${STEP} (exit $rc)")"; return; fi
+  # A swap that failed is remembered, so the timer does not redeploy (and page) the same images every 2 minutes.
+  printf '%s\n' "${MEDUSA_IMAGE:-} ${WEB_IMAGE:-} ${PRINT_PDF_IMAGE:-}" > "$DEPLOY/.failed-images" 2>/dev/null || true
   cur_web="$(running_rev web)"; cur_medusa="$(running_rev medusa)"
   for app in web medusa; do
     if [ "$app" = web ]; then cur="$cur_web" prev="$PREV_WEB" repo="$STOREFRONT_REPO"; else cur="$cur_medusa" prev="$PREV_MEDUSA" repo="$BACKEND_REPO"; fi
@@ -81,7 +99,12 @@ git -C "$ROOT" remote set-url origin https://github.com/danybgoode/MiyagiSanchez
 
 git -C "$ROOT" fetch -q origin main
 git -C "$ROOT" reset -q --hard origin/main
-echo "▶ repo at $(git -C "$ROOT" rev-parse --short HEAD)"
+# bash keeps reading the file it started with: once per run, hand over to the copy just pulled.
+if [ -z "${MIYAGI_UPDATE_REEXEC:-}" ]; then
+  trap - EXIT; flock -u 9
+  MIYAGI_UPDATE_REEXEC=1 exec "$DEPLOY/update.sh" "$@"
+fi
+[ "$IF_CHANGED" = 1 ] || echo "▶ repo at $(git -C "$ROOT" rev-parse --short HEAD)"
 
 # set_env KEY VALUE — rewrite one managed line of .env, keeping a single .env.bak (the only other copy of
 # this host's DB password).
@@ -111,6 +134,18 @@ MEDUSA_IMAGE="$(resolve MEDUSA_IMAGE ghcr.io/danybgoode/miyagisanchez-backend)" 
 WEB_IMAGE="$(resolve WEB_IMAGE ghcr.io/danybgoode/miyagisanchez-storefront)" || exit 1
 # The PDF renderer (share-kit S2.1), built from the storefront repo's services/print-pdf. Pinned by digest like the others.
 PRINT_PDF_IMAGE="$(resolve PRINT_PDF_IMAGE ghcr.io/danybgoode/miyagisanchez-print-pdf)" || exit 1
+if [ "$IF_CHANGED" = 1 ]; then
+  was() { grep -E "^$1=" "$ENV_FILE" | tail -1 | cut -d= -f2- || true; }
+  same_images=0; same_site=0
+  [ "$(was MEDUSA_IMAGE)" = "$MEDUSA_IMAGE" ] && [ "$(was WEB_IMAGE)" = "$WEB_IMAGE" ] \
+    && [ "$(was PRINT_PDF_IMAGE)" = "$PRINT_PDF_IMAGE" ] && same_images=1
+  cmp -s "$DEPLOY/miyagi.caddy" /opt/edge/sites/miyagi.caddy && same_site=1
+  if [ "$same_images" = 1 ] && [ "$same_site" = 1 ]; then QUIET=1; exit 0; fi   # nothing moved: quiet
+  if [ "$(cat "$DEPLOY/.failed-images" 2>/dev/null)" = "$MEDUSA_IMAGE $WEB_IMAGE $PRINT_PDF_IMAGE" ]; then
+    QUIET=1; echo "▶ these images failed their health check before; not retried until a new merge or a hand-run"; exit 0
+  fi
+  echo "▶ repo at $(git -C "$ROOT" rev-parse --short HEAD): something moved, deploying"
+fi
 set_env MEDUSA_IMAGE "$MEDUSA_IMAGE"
 set_env WEB_IMAGE "$WEB_IMAGE"
 set_env PRINT_PDF_IMAGE "$PRINT_PDF_IMAGE"
@@ -174,6 +209,7 @@ wait_for web http://127.0.0.1:8080/
 wait_for print-pdf http://127.0.0.1:8080/health
 
 DEPLOYED=1
+rm -f "$DEPLOY/.failed-images"
 WEB_REV="$(rev "$WEB_IMAGE")"; MEDUSA_REV="$(rev "$MEDUSA_IMAGE")"
 sent=0
 if [ "$WEB_REV" != "$PREV_WEB" ]; then notice "$STOREFRONT_REPO" "$WEB_REV" "$PREV_WEB" ok; sent=$((sent + 1)); fi

@@ -1,0 +1,12 @@
+# Auto-deploy (2026-11-28): the pull side of "a merge is a deploy", like golden-frijoles-deploy. Quiet unless a new
+# :main image, a pin or the site file moved; a hand-run of update.sh (no flag) always deploys.
+[Unit]
+Description=Miyagi: deploy new :main images if any were pushed (infra/oci/update.sh --if-changed)
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/opt/miyagi/infra/oci/update.sh --if-changed
+TimeoutStartSec=20min

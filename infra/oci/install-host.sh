@@ -34,5 +34,5 @@ echo "✓ rclone $(rclone version | head -1 | awk '{print $2}')"
 
 install -m 0644 "$HERE"/systemd/*.service "$HERE"/systemd/*.timer /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now miyagi-backup.timer miyagi-restore-drill.timer
-echo "✓ backup + restore-drill timers enabled; cron timers installed but NOT enabled (cutover enables them)"
+systemctl enable --now miyagi-backup.timer miyagi-restore-drill.timer miyagi-deploy.timer
+echo "✓ backup, restore-drill and deploy (2-minute auto-deploy) timers enabled; cron timers installed but NOT enabled (cutover enables them)"

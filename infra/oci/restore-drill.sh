@@ -18,9 +18,9 @@ NAME="miyagi-restore-drill-$$"
 TABLES="product product_variant customer cart \"order\" payment_collection"
 
 say() {
-  if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CICD_CHAT_ID:-}" ]; then
-    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TELEGRAM_BOT_TOKEN" \
-      | curl -s -m 10 -o /dev/null -K - --data-urlencode "chat_id=${TELEGRAM_CICD_CHAT_ID}" --data-urlencode "text=$*" || true
+  if [ -n "${TELEGRAM_DEVOPS_BOT_TOKEN:-${TELEGRAM_BOT_TOKEN:-}}" ] && [ -n "${TELEGRAM_DEVOPS_CHAT_ID:-${TELEGRAM_CICD_CHAT_ID:-}}" ]; then
+    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "${TELEGRAM_DEVOPS_BOT_TOKEN:-$TELEGRAM_BOT_TOKEN}" \
+      | curl -s -m 10 -o /dev/null -K - --data-urlencode "chat_id=${TELEGRAM_DEVOPS_CHAT_ID:-$TELEGRAM_CICD_CHAT_ID}" --data-urlencode "text=$*" || true
   fi
   echo "$*"
 }

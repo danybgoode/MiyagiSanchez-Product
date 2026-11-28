@@ -37,9 +37,9 @@ notify() {
   ( set +x
     # shellcheck disable=SC1091
     . "$DEPLOY/backup.env" 2>/dev/null || exit 0
-    [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CICD_CHAT_ID:-}" ] || exit 0
-    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TELEGRAM_BOT_TOKEN" \
-      | curl -s -m 10 -o /dev/null -K - --data-urlencode "chat_id=${TELEGRAM_CICD_CHAT_ID}" \
+    [ -n "${TELEGRAM_DEVOPS_BOT_TOKEN:-${TELEGRAM_BOT_TOKEN:-}}" ] && [ -n "${TELEGRAM_DEVOPS_CHAT_ID:-${TELEGRAM_CICD_CHAT_ID:-}}" ] || exit 0
+    printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "${TELEGRAM_DEVOPS_BOT_TOKEN:-$TELEGRAM_BOT_TOKEN}" \
+      | curl -s -m 10 -o /dev/null -K - --data-urlencode "chat_id=${TELEGRAM_DEVOPS_CHAT_ID:-$TELEGRAM_CICD_CHAT_ID}" \
         --data-urlencode "parse_mode=HTML" --data-urlencode "disable_web_page_preview=true" \
         --data-urlencode "text=$1" ) || true
 }

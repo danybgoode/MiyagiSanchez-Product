@@ -20,6 +20,8 @@ the claude.ai link.
 | `source/parts/` | The page's sections and data: `newads.js` (every card's copy), `final.js` (the approved final list), `mock*.html` (screen mockups), `body.html` (strategy, numbers, launch). |
 | `source/img/` | Market reference photos (from `references/`, rights unknown — **reference only, never in an ad**) and the cover. |
 | `assets/facebook-cover.jpg` | The Page cover (1640×624): four final-list cartulinas over a blurred, free-licence Pexels street-market photo (pexels.com/photo/20483631). `facebook-cover.src.html` renders it. |
+| `creatives/<id>-4x5.jpg`, `<id>-9x16.jpg` | The 18 final-list cards rendered for Meta: 4:5 (1080×1350) for feeds, 9:16 (1080×1920, with the «Abre tu Puesto gratis» badge) for Stories and Reels. Blurred Pexels market backdrop. |
+| `creatives/render.html`, `creatives/final.json` | The renderer (`render.html#<id>,feed` or `#<id>,story`, screenshot at that size) and the copy it reads (id, cartulina lines, primary text, headline, audience). |
 
 ## Decisions (Daniel, 2026-11-28 → 30)
 
@@ -58,3 +60,20 @@ An unknown id falls back to `f-pasele`. Example: `https://miyagisanchez.com/pues
   cartulinas (the drawn ones are the brief), and the campaign built as a paused draft.
 - The Conversions API token (server-side events). Product calls: «desde» is still a payable minimum; a Puesto whose
   Tienda lapses falls back to the Puesto. The cap does not yet cover agent/promoter/launchpad create paths.
+
+## Meta campaign draft (2026-11-30, NOT published)
+
+Built in ad account `1698836505044378` as a Meta Ads **draft**; nothing spends until someone publishes it.
+
+- **Campaign** «Se vende · Puesto · MX» `120251051093170069`: Leads objective, campaign budget 71 MXN/day (~500/week),
+  lowest cost.
+- **Ad sets** (all: CDMX 50 km, age 25–55 as a suggestion with Advantage+ audience, Advantage+ placements, optimise for
+  the Pixel `29512612288367811` event `CompleteRegistration` = `puesto_first_listing`):
+  - A «Rentas posada» `120251051093730069`: f-cuarenta, f-urge, f-inbox
+  - B «Herramientas» `120251051094000069`: f-sigue, f-whatsapp, f-link
+  - D «Una foto» `120251051094020069`: f-pasele, f-nolopones, f-tiliches
+- **Each ad**: 4:5 everywhere, 9:16 on Facebook/Instagram Stories and Reels; CTA «Registrarte»; link
+  `https://miyagisanchez.com/puesto?card=<id>` with `utm_source=meta&utm_medium=paid&utm_campaign=se-vende&utm_content=<id>`.
+- **Blocker at draft time:** Meta reported «Ningún método de pago» on this ad account, so publishing needs a payment
+  method on *this* account first.
+

@@ -1,0 +1,891 @@
+<title>Se Vende</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Caveat+Brush&family=Instrument+Sans:wght@400;500;600;700&family=Kaushan+Script&family=Lobster&family=Passion+One:wght@400;700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: a street walk. Concrete ground, three materials (cartulina, barda, lámina) each with its own
+   street references, then the Puesto strategy as a working brief. Signs keep fixed street colours in both themes. */
+:root{
+  --ground:#E3E2DC; --ground-2:#D6D4CC; --card:#F4F3EF; --ink:#1B1A18; --ink-2:#55524B; --line:#BEBAB0;
+  --accent:#D6145F; --accent-soft:#F9D3E2; --ok:#1C7F47; --warn:#9A5B00; --build:#B3261E;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --hand:"Caveat Brush","Comic Sans MS",cursive;
+  /* textures */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --mottle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  --cal:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='5' seed='9' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+  --chips:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .88  0 0 0 0 .87  0 0 0 0 .84  0 0 0 -16 5.1'/></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>");
+  --rust:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='5' seed='13' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .21  0 0 0 0 .07  0 0 0 -5.5 3'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");
+  --peel:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93  0 0 0 0 .91  0 0 0 0 .86  0 0 0 -18 5.6'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#151514; --ground-2:#1E1E1C; --card:#1F1F1D; --ink:#EDEBE5; --ink-2:#A9A59C; --line:#3A3935;
+  --accent:#FF4D97; --accent-soft:#4A1A2E; --ok:#4FD08A; --warn:#F0B43C; --build:#FF6F61; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#151514; --ground-2:#1E1E1C; --card:#1F1F1D; --ink:#EDEBE5; --ink-2:#A9A59C; --line:#3A3935;
+  --accent:#FF4D97; --accent-soft:#4A1A2E; --ok:#4FD08A; --warn:#F0B43C; --build:#FF6F61; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,7vw,76px)}
+h3{font-size:24px;letter-spacing:.02em}
+p{margin:0}
+.lede{font-size:18px;max-width:62ch;color:var(--ink-2)}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.es{font-style:normal}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--ground)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font:400 22px/1 var(--display);letter-spacing:.03em;white-space:nowrap}
+.brand b{color:#FF4D97;font-weight:400}
+.nav a{font:600 13px/1 var(--body);text-decoration:none;white-space:nowrap;opacity:.82}
+.nav a:hover{opacity:1}
+.nav .sp{flex:1}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:99px;padding:6px 12px;background:none;cursor:pointer;font:600 13px/1 var(--body);white-space:nowrap}
+.pill-btn[aria-pressed="true"]{background:#FF4D97;border-color:#FF4D97;color:#111}
+
+/* hero */
+.hero{padding-block:48px 36px;display:grid;gap:28px}
+.hero h1{font-size:clamp(72px,15vw,168px);line-height:.82}
+.hero h1 span{color:var(--accent)}
+.hero-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hero-row figure{margin:0;display:grid;gap:8px}
+.hero-row figcaption{font:600 12px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font:600 14px/1.2 var(--body)}
+.fact b{font-weight:700}
+@media (max-width:720px){.hero-row{grid-template-columns:minmax(0,1fr)}.hero-row figure{max-width:420px}}
+
+/* sections */
+section.style{padding-block:56px;border-top:2px solid var(--ink)}
+.s-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px}
+.s-head .kick{display:grid;gap:12px}
+.borrow{display:grid;gap:8px;font-size:15px;color:var(--ink-2);margin:0;padding:0;list-style:none}
+.borrow li{padding-left:22px;position:relative}
+.borrow li::before{content:"✦";position:absolute;left:0;color:var(--accent)}
+@media (max-width:820px){.s-head{grid-template-columns:minmax(0,1fr)}}
+
+/* street references */
+.street{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px}
+.street figure{margin:0;flex:0 0 auto;display:grid;gap:6px;width:auto}
+.street img{height:210px;width:auto;max-width:none;display:block;border-radius:3px;filter:saturate(1.05)}
+.street figcaption{font:500 12px/1.35 var(--body);color:var(--ink-2);max-width:280px}
+.street figcaption b{color:var(--ink);font-weight:600}
+.street-label{font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+
+/* ad cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.adcard{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.adcard.is-hero{outline:3px solid var(--accent);outline-offset:-3px}
+.admeta{padding:16px 16px 18px;display:grid;gap:10px;min-width:0}
+.adtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:var(--ground-2);color:var(--ink-2)}
+.tag.hero{background:var(--accent);color:#fff}
+.tag.new{background:var(--accent-soft);color:var(--accent)}
+.adtop .sp{flex:1}
+.icon-btn{border:1.5px solid var(--line);background:none;border-radius:99px;padding:5px 10px;cursor:pointer;font:600 12px/1 var(--body);display:inline-flex;gap:5px;align-items:center}
+.icon-btn.star[aria-pressed="true"]{background:#FFD21F;border-color:#FFD21F;color:#111}
+.primary{font-size:15px;line-height:1.5}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;color:var(--ink-2)}
+.kv dt{font-weight:600;color:var(--ink)}
+.kv dd{margin:0}
+.why{font-size:14px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:10px}
+.why b{color:var(--ink)}
+body.only-stars .adcard:not(.starred){display:none}
+
+/* ============ SCENES (shared) ============ */
+.scene{position:relative;width:100%;max-width:100%;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;background:#2a2622;isolation:isolate}
+
+/* ============ CARTULINA ============ */
+.scene-photo{position:absolute;inset:-4%;background-size:cover;background-repeat:no-repeat;filter:blur(4px) saturate(1.1) brightness(.78);transform:scale(1.04)}
+.scene--cart::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 85% at 50% 38%,transparent 45%,rgba(0,0,0,.5));pointer-events:none;z-index:1}
+.string{position:absolute;left:0;top:5.5%;width:100%;height:9%;z-index:2;overflow:visible}
+.string path{fill:none;stroke:#1d1b19;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-width:2px}
+.mount{position:absolute;left:50%;top:var(--top,8%);width:80cqw;transform:translateX(-50%) rotate(var(--rot,-2deg));transform-origin:50% 0;filter:drop-shadow(0 1.4cqw 1.2cqw rgba(0,0,0,.5)) drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.35));z-index:3}
+.mount--pinza{--top:12%}
+.cart{position:relative;padding:5.5cqw 5.5cqw 3.6cqw;background:var(--c);display:flex;flex-direction:column;gap:1.2cqw;color:#141312;z-index:1}
+.cart::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(85% 60% at 18% 8%,rgba(255,255,255,.42),transparent 62%),
+    linear-gradient(164deg,transparent 58%,rgba(0,0,0,.10) 58.4%,rgba(255,255,255,.18) 59.2%,transparent 61%),
+    var(--mottle) 0 0/140% 140%;
+  mix-blend-mode:soft-light;opacity:.9}
+.cart::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:var(--grain) 0 0/160px 160px;mix-blend-mode:overlay;opacity:.38;box-shadow:inset 0 0 4cqw rgba(0,0,0,.14),inset 0 -1.2cqw 1.5cqw rgba(0,0,0,.1)}
+.c-amarillo{--c:#EEF22E;--t2:#D3202A;--ol:#E0262B}
+.c-verde{--c:#86F04D;--t2:#C3141E;--ol:#E0262B}
+.c-rosa{--c:#FF4FA3;--t2:#141312;--ol:#FFE94A}
+.c-naranja{--c:#FF7A1F;--t2:#141312;--ol:#FFE94A}
+.c-rojo{--c:#F23A2B;--t2:#141312;--ol:#141312}
+.c-blanco{--c:#F6F3EA;--t2:#D3202A;--ol:#E0262B}
+.mk{font-family:"Permanent Marker","Marker Felt",cursive;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;filter:url(#marker);
+  background:repeating-linear-gradient(97deg,#131211 0 .9cqw,#211f1c .9cqw 1.3cqw,#161514 1.3cqw 2.4cqw);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
+.c-t1{text-wrap:balance}
+.c-t2{font-family:var(--hand);font-size:7cqw;line-height:1.02;color:var(--t2);filter:url(#marker);position:relative;z-index:1;text-wrap:balance}
+.c-row{display:flex;align-items:flex-end;gap:2.5cqw;margin-top:.6cqw;position:relative;z-index:1}
+.c-big{position:relative;display:inline-block;font-family:var(--display);line-height:.92;letter-spacing:-.01em;filter:url(#marker)}
+.c-big .o{position:absolute;left:0;top:0;color:var(--ol);-webkit-text-stroke:.11em var(--ol);transform:translate(.03em,.025em);opacity:.95}
+.c-big .f{position:relative;background:repeating-linear-gradient(101deg,#121110 0 1.6cqw,#22201d 1.6cqw 2.1cqw,#141312 2.1cqw 3.8cqw);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c-unit{font-size:5.4cqw;line-height:1.02;padding-bottom:2.6cqw;min-width:0;flex:1}
+.c-rule{height:1.1cqw;border-radius:1cqw;background:var(--t2);opacity:.85;width:62%;margin:.3cqw 0 .6cqw;transform:rotate(-1.2deg);filter:url(#marker)}
+.c-foot{font-family:var(--hand);font-size:3.6cqw;line-height:1.05;opacity:.82;margin-top:1cqw;filter:url(#marker);position:relative;z-index:1}
+.stick{position:absolute;left:var(--sx,44%);top:62%;width:4.2cqw;height:110cqw;z-index:0;transform:rotate(var(--sr,9deg));transform-origin:50% 0;border-radius:.8cqw;
+  background:linear-gradient(90deg,#8c6236 0,#c9995f 30%,#ddb47a 52%,#b98447 78%,#7d5530 100%);box-shadow:inset 0 0 0 .2cqw rgba(0,0,0,.15)}
+.stick::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 3cqw,rgba(80,50,20,.25) 3cqw 3.3cqw),var(--grain) 0 0/90px;mix-blend-mode:multiply;opacity:.6;border-radius:inherit}
+.staple{position:absolute;left:calc(var(--sx,44%) + 3cqw);bottom:13cqw;width:6cqw;height:1cqw;background:linear-gradient(#e8e8e8,#8d8d8d);border-radius:.3cqw;box-shadow:0 .15cqw .2cqw rgba(0,0,0,.4);transform:rotate(-8deg);z-index:4}
+.pin{position:absolute;left:50%;top:-5cqw;width:4.4cqw;height:12cqw;transform:translateX(-50%) rotate(3deg);border-radius:.6cqw;z-index:5;
+  background:linear-gradient(90deg,#b98a55,#e2bf8c 45%,#c59a63 70%,#9c7140);box-shadow:0 .4cqw .6cqw rgba(0,0,0,.45)}
+.pin::after{content:"";position:absolute;left:-.4cqw;right:-.4cqw;top:44%;height:2cqw;border-radius:.5cqw;background:linear-gradient(#dcdcdc,#7c7c7c)}
+.tape{position:absolute;top:-2.2cqw;width:17cqw;height:6cqw;background:rgba(236,229,205,.62);z-index:5;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.18);
+  clip-path:polygon(2% 8%,10% 0,22% 10%,35% 2%,50% 9%,65% 1%,80% 8%,92% 0,100% 6%,98% 92%,88% 100%,72% 92%,58% 100%,42% 91%,28% 100%,14% 92%,0 100%)}
+.tape.t1{left:-4cqw;transform:rotate(-24deg)}
+.tape.t2{right:-4cqw;transform:rotate(22deg)}
+.sticker{position:absolute;right:-5cqw;bottom:-8cqw;width:31cqw;padding:2.4cqw 2cqw;background:#F7F6F1;transform:rotate(7deg);z-index:6;text-align:center;
+  font:400 3.8cqw/1.02 "Permanent Marker",cursive;color:#1D3FB0;box-shadow:0 .6cqw 1cqw rgba(0,0,0,.4)}
+.sticker b{display:block;color:#D3202A;font-weight:400}
+.sticker::before{content:"";position:absolute;left:35%;top:-2.5cqw;width:11cqw;height:4.6cqw;background:rgba(236,229,205,.7);transform:rotate(-6deg)}
+
+/* ============ BARDA ============ */
+.scene--barda{background:#9aa}
+.sky{position:absolute;inset:0 0 auto;height:15%;background:linear-gradient(#a9c4da,#e3eaee);overflow:hidden}
+.is-night .sky{background:linear-gradient(#04060c,#141b29)}
+.wires{position:absolute;inset:0;width:100%;height:100%}
+.wires path{fill:none;stroke:#2a2a2a;stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.is-night .wires path{stroke:#3a4152}
+.lamp{position:absolute;left:58%;top:52%;width:4.4cqw;height:2.6cqw;border-radius:50%;background:#fffdf0;box-shadow:0 0 5cqw 3.5cqw rgba(255,238,190,.55),0 0 14cqw 8cqw rgba(255,230,170,.18)}
+.wall{position:absolute;left:0;right:0;top:13.5%;bottom:10%;background:var(--wall,#ECE8DE);box-shadow:inset 0 1.4cqw 0 rgba(0,0,0,.08),inset 0 1.8cqw 0 rgba(255,255,255,.3)}
+.is-night .wall{--wall:#DCD7CB}
+.brick{position:absolute;left:-1cqw;bottom:6%;width:16cqw;height:22cqw;z-index:1;
+  clip-path:polygon(0 8%,40% 0,72% 12%,100% 34%,86% 58%,96% 82%,62% 100%,0 96%);
+  background:repeating-linear-gradient(0deg,#cbbfae 0 .5cqw,transparent .5cqw 3.2cqw),repeating-linear-gradient(90deg,#cbbfae 0 .5cqw,transparent .5cqw 7cqw),linear-gradient(#a65a3d,#8c4a31)}
+.paint{position:absolute;inset:3cqw 3cqw 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;text-align:center;z-index:2;filter:url(#paint)}
+.wall-tex{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;
+  background:
+    linear-gradient(to top,rgba(96,78,56,.45),rgba(96,78,56,.08) 18%,transparent 30%),
+    radial-gradient(22% 30% at 86% 78%,rgba(120,100,70,.28),transparent 70%),
+    radial-gradient(30% 18% at 18% 12%,rgba(130,120,100,.2),transparent 70%),
+    linear-gradient(90deg,transparent 0 63%,rgba(90,80,70,.14) 63.2%,transparent 63.6%)}
+.wall-tex2{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--cal) 0 0/300px 300px,var(--grain) 0 0/150px;mix-blend-mode:overlay;opacity:.55}
+.wall-peel{position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--peel) 0 0/260px 260px;opacity:.22}
+.is-night .wall-light{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(85% 75% at 58% -6%,#fffaf0 0%,#b9b6b0 55%,#4b4e5a 100%)}
+.ground{position:absolute;inset:auto 0 0;height:10.5%;background:linear-gradient(#8d8a84 0 12%,#6d6a65 12% 16%,#7c7974 16%);}
+.ground::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/120px;mix-blend-mode:overlay;opacity:.7}
+.is-night .ground{filter:brightness(.42)}
+.is-night .sky .wires{opacity:.7}
+.b-script{font:400 7.6cqw/1.05 "Kaushan Script",cursive;color:var(--s1);-webkit-text-stroke:.55cqw var(--dk);paint-order:stroke fill}
+.b-event{font:400 5cqw/1.05 "Bungee",sans-serif;color:var(--s2);letter-spacing:.02em}
+.b-pre{font:400 6.4cqw/1 "Kaushan Script",cursive;color:var(--s1);-webkit-text-stroke:.45cqw var(--dk);paint-order:stroke fill}
+.b-plaque{position:relative;padding:2.6cqw 4cqw 3.2cqw;background:var(--pl);border-radius:4cqw 1.2cqw 4cqw 1.2cqw;transform:rotate(-2deg) skewX(-4deg);
+  box-shadow:0 0 0 1.1cqw var(--plb),0 0 0 1.9cqw var(--dk);margin-block:1.6cqw}
+.b-mega{font-family:"Bungee",sans-serif;line-height:1.02;color:var(--mf);-webkit-text-stroke:.8cqw var(--ms);paint-order:stroke fill;
+  text-shadow:.35cqw .35cqw 0 var(--m3),.7cqw .7cqw 0 var(--m3),1.05cqw 1.05cqw 0 var(--m3),1.4cqw 1.4cqw 0 var(--m3),1.75cqw 1.75cqw 0 var(--dk);white-space:nowrap}
+.b-banner{font:400 7.6cqw/1 "Bungee",sans-serif;letter-spacing:.24em;color:var(--s2);margin-top:.6cqw}
+.b-sub{font:400 6.8cqw/1.05 "Kaushan Script",cursive;color:var(--s1);-webkit-text-stroke:.45cqw var(--dk);paint-order:stroke fill}
+.b-bottom{font:400 4.2cqw/1.2 "Bungee",sans-serif;color:var(--s2);letter-spacing:.03em}
+.b-bottom .st,.b-event .st{color:var(--s3)}
+.bs-latina{--s1:#16A39C;--s2:#1C4DA6;--s3:#E2302D;--dk:#10204A;--pl:#3CC4CA;--plb:#E2302D;--mf:#FFD61F;--ms:#10204A;--m3:#E2302D}
+.bs-ponzona{--s1:#14945F;--s2:#1E4AB8;--s3:#1E4AB8;--dk:#3B0B0B;--pl:#F8DA1C;--plb:#E2302D;--mf:#D7262A;--ms:#4A0D0D;--m3:#8A1414}
+.bs-rosa{--s1:#E8187C;--s2:#1D1D63;--s3:#E8187C;--dk:#1D1D63;--pl:#2BB673;--plb:#1D1D63;--mf:#FFFFFF;--ms:#1D1D63;--m3:#E8187C}
+.bs-azul{--s1:#D7262A;--s2:#0E2C80;--s3:#D7262A;--dk:#0A1D57;--pl:#1F5FD3;--plb:#FFDE21;--mf:#FFDE21;--ms:#0A1D57;--m3:#0A1D57}
+
+/* ============ LÁMINA ============ */
+.scene--lam{background:#55524c}
+.sheet{position:absolute;inset:0;background:var(--metal)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),var(--grain) 0 0/170px;mix-blend-mode:overlay;opacity:.75}
+.ls-blanca{--metal:linear-gradient(176deg,#F2F0E9,#DEDAD0 70%,#CFCabf)}
+.ls-naranja{--metal:radial-gradient(120% 90% at 40% 20%,#F7A23F,#E35E1C 70%,#C8461A)}
+.ls-amarilla{--metal:linear-gradient(176deg,#F7DA3A,#EFC424 70%,#DDAE1C)}
+.seam{position:absolute;left:0;right:0;top:57%;height:1.4cqw;z-index:6;pointer-events:none;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.05) 50%,rgba(255,255,255,.35));mix-blend-mode:multiply}
+.frame{position:absolute;inset:3.4cqw;border:1cqw solid #141312;border-radius:1.6cqw;z-index:1;filter:url(#paint)}
+.lpaint{position:absolute;inset:7cqw 6cqw 8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;text-align:center;z-index:2;filter:url(#paint)}
+.l-block{font-family:"Passion One",Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,var(--g1) 8%,var(--g2) 48%,var(--g3) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.65cqw #141312;filter:drop-shadow(.9cqw .9cqw 0 rgba(20,19,18,.92))}
+.ls-blanca,.ls-naranja{--g1:#D51E20;--g2:#F2632A;--g3:#FFD23A}
+.ls-amarilla{--g1:#9E1212;--g2:#D51E20;--g3:#FF6A2A}
+.l-script{font:400 13cqw/1 "Lobster",cursive;transform:rotate(-5deg);
+  background:linear-gradient(180deg,#FFE666 10%,#FFB21F 55%,#F06A1F 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:.55cqw #141312;filter:drop-shadow(.7cqw .7cqw 0 rgba(20,19,18,.9));padding-inline:2cqw}
+.ls-amarilla .l-script{background:linear-gradient(180deg,#ffffff 10%,#FFE9A8 60%,#FFC24A 95%);-webkit-background-clip:text;background-clip:text}
+.l-sub{font:700 5.4cqw/1.05 "Passion One",Impact,sans-serif;color:#141312;text-transform:uppercase;letter-spacing:.03em}
+.ls-naranja .l-sub{color:#fff;-webkit-text-stroke:.3cqw #141312;paint-order:stroke fill}
+.l-add{font:400 6.4cqw/1 "Caveat Brush",cursive;color:#1B3FB0;transform:rotate(-3deg) translateX(6cqw);margin-top:1cqw}
+.l-illo{width:62cqw;max-width:100%}
+.l-illo svg,.l-arch{display:block;width:100%;height:auto;overflow:visible}
+.l-arch{width:88cqw}
+.spk{position:absolute;z-index:3;width:6cqw;height:6cqw;filter:url(#paint)}
+.sig{position:absolute;left:8cqw;bottom:8.5cqw;z-index:3;width:7cqw;height:7cqw;border:.45cqw solid #141312;border-radius:50%;display:grid;place-items:center;font:400 3.2cqw/1 "Lobster",cursive;color:#141312;font-style:normal;opacity:.85}
+.ls-naranja .sig{border-color:#fff;color:#fff}
+.chips{position:absolute;inset:0;z-index:7;pointer-events:none;background:var(--chips) 0 0/240px 240px;opacity:.5}
+.rust{position:absolute;inset:0;z-index:8;pointer-events:none;background:var(--rust) 0 0/cover;mix-blend-mode:multiply;opacity:.7;
+  -webkit-mask-image:radial-gradient(70% 62% at 50% 48%,transparent 58%,#000 100%);mask-image:radial-gradient(70% 62% at 50% 48%,transparent 58%,#000 100%)}
+.rv{position:absolute;z-index:9;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0 12%,#a9a9a9 35%,#4b4b4b 72%,#2a2a2a);box-shadow:0 .3cqw .4cqw rgba(0,0,0,.45)}
+.rv::after{content:"";position:absolute;left:30%;top:90%;width:40%;height:9cqw;background:linear-gradient(rgba(120,55,20,.55),transparent);border-radius:0 0 50% 50%}
+.rv.a{left:1.6cqw;top:1.6cqw}.rv.b{right:1.6cqw;top:1.6cqw}.rv.c{left:1.6cqw;bottom:1.6cqw}.rv.d{right:1.6cqw;bottom:1.6cqw}
+.rv.c::after,.rv.d::after{display:none}
+.dent{position:absolute;z-index:6;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.35),transparent 45%,rgba(0,0,0,.18) 70%,transparent 72%);mix-blend-mode:overlay}
+
+/* ============ STRATEGY ============ */
+section.strat{padding-block:56px;border-top:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.panel h3{font-size:22px}
+.panel ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.panel p,.panel li{font-size:15px}
+.muted{color:var(--ink-2)}
+.puesto-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.puesto-card > div{padding:22px;display:grid;gap:10px;align-content:start}
+.puesto-card .gets{background:var(--card)}
+.puesto-card .not{background:var(--ground-2)}
+.puesto-card h3{font-size:26px}
+.puesto-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.puesto-card li{padding-left:24px;position:relative;font-size:15px}
+.puesto-card .gets li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--ok)}
+.puesto-card .not li::before{content:"→";position:absolute;left:0;font-weight:700;color:var(--ink-2)}
+@media (max-width:720px){.puesto-card{grid-template-columns:minmax(0,1fr)}}
+.thesis{font:400 clamp(28px,4.4vw,46px)/1.02 var(--display);text-transform:uppercase;max-width:22ch;text-wrap:balance}
+.thesis em{font-style:normal;color:var(--accent)}
+.stack{display:grid;gap:22px}
+
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 11px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);background:var(--ground-2)}
+tr:last-child td{border-bottom:0}
+td.rank{font:400 26px/1 var(--display);color:var(--accent);width:40px}
+.st{display:inline-block;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:3px;white-space:nowrap}
+.st.exists{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.st.partial{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.st.build{background:color-mix(in srgb,var(--build) 18%,transparent);color:var(--build)}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.inputs{display:grid;gap:16px}
+.inp{display:grid;gap:6px}
+.inp label{display:flex;justify-content:space-between;gap:10px;font:600 14px/1.2 var(--body)}
+.inp output{font-variant-numeric:tabular-nums;color:var(--accent)}
+.inp small{color:var(--ink-2);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.out div{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card)}
+.out b{display:block;font:400 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.out span{font-size:12.5px;color:var(--ink-2)}
+.out .key{border:2px solid var(--accent)}
+.verdict{grid-column:1/-1;font-size:15px;padding:14px;border-radius:6px;background:var(--accent-soft)}
+
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.week{border-top:4px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
+.week .when{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.week h3{font-size:22px}
+.week p{font-size:14.5px;color:var(--ink-2)}
+.decide{counter-reset:d;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.decide li{counter-increment:d;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.decide li::before{content:counter(d);font:400 34px/1 var(--display);color:var(--accent)}
+.decide b{display:block;font-size:16px;margin-bottom:4px}
+.decide p{font-size:14.5px;color:var(--ink-2)}
+.foot{padding-block:40px 70px;border-top:2px solid var(--ink);font-size:13px;color:var(--ink-2);display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:99px;font:600 14px/1 var(--body);z-index:30}
+@media (prefers-reduced-motion: no-preference){.adcard{transition:transform .2s}.adcard:hover{transform:translateY(-2px)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="marker" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <span class="brand">SE <b>VENDE</b></span>
+    <a href="#cartulina">Cartulina</a>
+    <a href="#barda">Barda</a>
+    <a href="#lamina">Lámina</a>
+    <a href="#puesto">The Puesto</a>
+    <a href="#numeros">Numbers</a>
+    <a href="#lanzamiento">Launch</a>
+    <span class="sp"></span>
+    <button class="pill-btn" id="onlyStars" aria-pressed="false">★ <span id="starCount">0</span> starred</button>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div style="display:grid;gap:14px">
+    <span class="eyebrow">Meta MX · CDMX + Edomex · the free Puesto</span>
+    <h1>Se <span>vende</span></h1>
+    <p class="lede">One street call in three materials. The fluorescent cartulina from the market, the painted barda that announces the baile, and the enamel lámina over the torta stand. Every ad ends on the same promise: <b class="es">tómale foto y el anuncio se escribe solo.</b> This page is only the Puesto: free, for people selling their own things.</p>
+    <div class="facts">
+      <span class="fact"><b>Gratis</b> for people, not businesses</span>
+      <span class="fact"><b>15</b> things listed</span>
+      <span class="fact"><b>10</b> AI photos a month</span>
+      <span class="fact"><b>0%</b> commission</span>
+    </div>
+  </div>
+  <div class="hero-row" id="heroRow"></div>
+</header>
+
+<section class="style" id="cartulina"><div class="wrap">
+  <div class="s-head">
+    <div class="kick">
+      <span class="eyebrow">Material 1 · Cartulina fluorescente</span>
+      <h2>La cartulina del mercado</h2>
+      <p class="lede">The price card on a stick in the onions. Fluorescent board, black marker with a red shadow on the number, a joke in brackets. The copy you liked stays as it was; it now sits on the real thing, plus two new cards in the «ni que fuera perro» spirit.</p>
+    </div>
+    <ul class="borrow">
+      <li>Fluorescent board that's slightly uneven: one corner catches the light, a crease runs across, the edges are cut with scissors.</li>
+      <li>The headline in black marker caps, the aside in brackets in a second marker, the price huge with a red outline traced around it.</li>
+      <li>How it's hung: a wooden stick stapled to the back, a clothespin on a string, or packing tape.</li>
+      <li>The white «¡Sí acepto transferencias!» card stuck on later, and the vendor's name in small print at the bottom.</li>
+    </ul>
+  </div>
+  <div class="street-label">From the street (references only, never in the ads)</div>
+  <div class="street" id="street-cart"></div>
+  <div class="grid" id="grid-cartulina"></div>
+</div></section>
+
+<section class="style" id="barda"><div class="wrap">
+  <div class="s-head">
+    <div class="kick">
+      <span class="eyebrow">Material 2 · Rótulo de barda</span>
+      <h2>La barda del baile</h2>
+      <p class="lede">The whitewashed wall that announces the sonido and the feria. Here each ad is an event poster for something leaving the house. The humour is in the billing: the object gets top billing, a farewell, a tour.</p>
+    </div>
+    <ul class="borrow">
+      <li>A script line on top, usually with «…!!!» («Puro veneno, compa…!!!»).</li>
+      <li>One huge block name with an outline and a hard 3D shadow, sitting on a painted shape.</li>
+      <li>Stars as separators and the days at the bottom.</li>
+      <li>Whitewash over brick, dirt splashed up from the pavement, paint that's soaked into the wall, wires overhead, the night version under a streetlight.</li>
+    </ul>
+  </div>
+  <div class="street-label">From the street (references only, never in the ads)</div>
+  <div class="street" id="street-barda"></div>
+  <div class="grid" id="grid-barda"></div>
+</div></section>
+
+<section class="style" id="lamina"><div class="wrap">
+  <div class="s-head">
+    <div class="kick">
+      <span class="eyebrow">Material 3 · Rótulo de lámina</span>
+      <h2>La lámina del puesto</h2>
+      <p class="lede">The enamel sheet over the torta stand. The voice is the trade sign: «Se hacen llaves», «Hoy no se fía», «Compro, vendo, cambio». Each one names the service the way a stall does, and the service here is an ad written from a photo.</p>
+    </div>
+    <ul class="borrow">
+      <li>Block letters that fade from red to yellow, with a black outline and a hard shadow.</li>
+      <li>A brush script underneath («Calientes») and a painted picture of the product with yellow speed arcs.</li>
+      <li>Thin four-point sparkles and the rotulista's signature in a circle.</li>
+      <li>Galvanised sheet with rivets, rust bleeding from the screws, chipped paint, a seam where two sheets meet.</li>
+    </ul>
+  </div>
+  <div class="street-label">From the street (references only, never in the ads)</div>
+  <div class="street" id="street-lam"></div>
+  <div class="grid" id="grid-lamina"></div>
+</div></section>
+
+<section class="strat" id="puesto"><div class="wrap stack">
+  <span class="eyebrow">Strategy · the Puesto only</span>
+  <h2>What the ads sell</h2>
+  <p class="thesis">The Puesto is a <em>supply engine</em>, not a revenue line. Pay for it per live listing. Earn on the few that turn into a Tienda.</p>
+  <div class="puesto-card">
+    <div class="gets">
+      <span class="eyebrow">Tu Puesto · gratis</span>
+      <h3>What the ads promise</h3>
+      <ul>
+        <li>Free, for people selling their own things.</li>
+        <li>Up to 15 things listed at once.</li>
+        <li>10 AI photo listings a month: one photo in, title and description out.</li>
+        <li>0% commission. Buyers pay the seller directly, by transfer or in cash on delivery.</li>
+        <li>Offers, chat with buyers, and a delivery you arrange between you.</li>
+        <li>One link to share in WhatsApp groups.</li>
+      </ul>
+    </div>
+    <div class="not">
+      <span class="eyebrow">Moves to Tienda when it acts like a business</span>
+      <h3>What stays paid</h3>
+      <ul>
+        <li>The 16th listing, or any item with stock above one.</li>
+        <li>3 sales in 30 days, or new items with tags.</li>
+        <li>A shop with its own design, catalogue PDF and Meta feed.</li>
+        <li>Card payments through the seller's own Stripe or Mercado Pago.</li>
+        <li>Tienda: 3 months free, then from $19 a month ($228 a year).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>Why pay for supply</h3>
+      <p>Buyers come for things to buy. A marketplace with 61 legacy shops and a few hundred listings looks empty to a buyer. Second-hand stock is the cheapest way to make it look alive: every closet in CDMX already has some.</p>
+      <p class="muted">Tienda ads reach a few thousand makers. Puesto ads reach everyone with a closet.</p>
+    </div>
+    <div class="panel">
+      <h3>Judge it on one number</h3>
+      <p><b>Cost per live listing.</b> Not sign-ups, which are cheap and mostly empty, and not revenue, which will be small for months. A listing is what a buyer sees.</p>
+      <p class="muted">That needs a Pixel event when the first listing goes live, so Meta can optimise for it. Campaign #1 sends people to Messenger, which can't measure this.</p>
+    </div>
+    <div class="panel">
+      <h3>Where the money comes from</h3>
+      <p>Upgrades to Tienda from the sellers who outgrow 15 listings. Collectors and baby-gear parents get there first. After v1: paid «Destacar» bumps for a single listing, then buyer protection.</p>
+      <p class="muted">The upgrade prompt is part of the product, not the ads. The ads never mention Tienda.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:12px">Who to go after first</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Who</th><th>Why them</th><th>Ads</th><th>Targeting</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><b>Clóset</b><br><span class="muted">XV, novia, ropa</span></td><td>The most stock per household, photographs well, buyers search by colour and size.</td><td>XV · Novia · Por si acaso · Intercambio · Comisión</td><td>Women 25–50, interests in quinceañeras, weddings and fashion</td></tr>
+        <tr><td class="rank">2</td><td><b>Mudanza</b></td><td>Lists 8–20 things on day one, with a deadline: the truck.</td><td>Mudanza · Caminadora · Fierro viejo</td><td>Broad 25–55, let the creative self-select</td></tr>
+        <tr><td class="rank">3</td><td><b>Coleccionables</b></td><td>Many items per seller, higher prices, repeat sellers. The best path to Tienda.</td><td>Hot Wheels ×2 · TCG · Repisa · Compro vendo cambio</td><td>Hot Wheels, Pokémon TCG, Funko, LEGO</td></tr>
+        <tr><td class="rank">4</td><td><b>Bebé</b></td><td>Parents sell in cycles every few months, and the gear resells fast.</td><td>Carriola</td><td>Parents 25–40, maternity and baby interests</td></tr>
+        <tr><td class="rank">5</td><td><b>Videojuegos</b></td><td>Fast-moving, but the category scammers like most. Waits for the Jev rules.</td><td>¿Ya te lo pasaste?</td><td>Men 18–34, consoles</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:12px">What each ad promises, and whether it exists</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Promise in the ads</th><th>State</th><th>What it takes</th></tr></thead>
+      <tbody>
+        <tr><td>«Tómale foto y el anuncio se escribe solo»</td><td><span class="st exists">Exists</span></td><td>Signed-out one-photo intake writes the listing.</td></tr>
+        <tr><td>«Sin comisión», «trato directo», «es todo tuyo»</td><td><span class="st exists">Exists</span></td><td>0% commission on every plan; money goes to the seller.</td></tr>
+        <tr><td>«Por transferencia o en efectivo cuando entregas»</td><td><span class="st exists">Exists</span></td><td>SPEI and cash rails.</td></tr>
+        <tr><td>«Acuerda la entrega», «recibe ofertas»</td><td><span class="st exists">Exists</span></td><td>Arranged delivery, offers and chat.</td></tr>
+        <tr><td>«Gratis», «15 cosas», «10 fotos con IA al mes»</td><td><span class="st build">Build</span></td><td>A Puesto plan in <code>lib/plan.ts</code> and its limits in <code>lib/plan-allowances.ts</code>.</td></tr>
+        <tr><td>«Comparte el link de tu Puesto»</td><td><span class="st partial">Partial</span></td><td>Shops have a catalogue link; a Puesto needs a profile page of its own.</td></tr>
+        <tr><td>Measuring cost per live listing</td><td><span class="st build">Build</span></td><td>A Pixel event on first listing published, plus intake links that preset the category from the ad.</td></tr>
+        <tr><td>The upgrade at listing 16</td><td><span class="st build">Build</span></td><td>An upgrade prompt on the business signals above.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="strat" id="numeros"><div class="wrap stack">
+  <span class="eyebrow">Numbers · starting assumptions, not data</span>
+  <h2>What 500 a week buys</h2>
+  <p class="lede">Move the sliders. Starting values are guesses to be replaced by week 2 of the test. The point the maths makes: upgrades won't pay the ads back at this size, so the money buys listings.</p>
+  <div class="calc">
+    <div class="inputs">
+      <div class="inp"><label for="budget">Weekly budget <output id="o-budget"></output></label><input type="range" id="budget" min="250" max="3000" step="50" value="500"><small>MXN per week, CDMX + Edomex.</small></div>
+      <div class="inp"><label for="cpp">Cost per Puesto with a first listing <output id="o-cpp"></output></label><input type="range" id="cpp" min="10" max="150" step="5" value="45"><small>What Meta charges to get one person to publish one thing.</small></div>
+      <div class="inp"><label for="items">Listings per Puesto after 30 days <output id="o-items"></output></label><input type="range" id="items" min="1" max="15" step="0.5" value="4"><small>Mudanza and collectors push this up.</small></div>
+      <div class="inp"><label for="sold">Puestos with a sale in 30 days <output id="o-sold"></output></label><input type="range" id="sold" min="0" max="60" step="1" value="18"><small>A sale is the moment a seller comes back.</small></div>
+      <div class="inp"><label for="upg">Puestos that move to Tienda <output id="o-upg"></output></label><input type="range" id="upg" min="0" max="15" step="0.5" value="3"><small>Within 90 days. $228 a year, after 3 free months.</small></div>
+    </div>
+    <div class="out">
+      <div><b id="r-spend"></b><span>Spent a month</span></div>
+      <div><b id="r-puestos"></b><span>New Puestos a month</span></div>
+      <div><b id="r-listings"></b><span>Live listings a month</span></div>
+      <div class="key"><b id="r-cpl"></b><span>Cost per live listing</span></div>
+      <div><b id="r-sellers"></b><span>Puestos with a sale</span></div>
+      <div><b id="r-tiendas"></b><span>Tiendas a month</span></div>
+      <div><b id="r-rev"></b><span>Year-one Tienda revenue from a month of ads</span></div>
+      <div><b id="r-back"></b><span>Of the spend that upgrades recover</span></div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="strat" id="lanzamiento"><div class="wrap stack">
+  <span class="eyebrow">Launch · four weeks, one ad set at a time</span>
+  <h2>How it runs</h2>
+  <div class="weeks">
+    <div class="week"><span class="when">Weeks 1–2</span><h3>Material test</h3><p>Same promise, three materials: <b>Mudanza</b> (cartulina), <b>La caminadora</b> (barda), <b>Se hacen anuncios</b> (lámina). One ad set, Advantage+ placements, Meta splits the money. Winner: lowest cost per first listing.</p></div>
+    <div class="week"><span class="when">Weeks 3–4</span><h3>Who test</h3><p>In the winning material: clóset vs mudanza vs colección. Turn off any ad at twice the median cost once it has spent 150 MXN.</p></div>
+    <div class="week"><span class="when">Dec 15 – Jan 20</span><h3>Season</h3><p>Rotate in <b>El regalo del intercambio</b> through the posadas, then <b>La cuesta de enero</b> after the 26th. They're dated, so they get two weeks each and come down.</p></div>
+    <div class="week"><span class="when">Always</span><h3>Where the tap goes</h3><p>To the one-photo intake, with the category preset from the ad. Not Messenger: a Puesto is opened by publishing, not by chatting.</p></div>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Make the real ones</h3>
+      <p>These pages are the brief, not the final art. For the live ads, write real cartulinas with real markers and shoot them on a real stand. Pay a rotulista to paint the barda and the lámina on a real wall and a real sheet.</p>
+      <p class="muted">It's cheap, it looks like nothing else on Meta, and the painting itself is a Reel.</p>
+    </div>
+    <div class="panel">
+      <h3>Risks</h3>
+      <ul>
+        <li><b>The 9 November no-go.</b> «No limited free plan for new shops.» The Puesto only fits if it stays a profile for people, not a shop. That's your call.</li>
+        <li><b>Scams.</b> Phones and consoles attract them. Jev screening exists; add rules for those categories before the video-game ad runs.</li>
+        <li><b>Clutter.</b> Second-hand can bury the shops. Rank Tienda listings above Puesto listings in browse by default.</li>
+        <li><b>Usted and tú.</b> The signs speak in the street's usted; the ad text stays in tú, like the rest of the brand.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Not on this page</h3>
+      <p>The «Tu marca» ads for bazar makers sell Tienda, which already exists. They go into campaign #1's draft and run on their own budget, so the two audiences never share an ad set.</p>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:12px">Three calls for you</h3>
+    <ol class="decide">
+      <li><div><b>Open the Puesto as an exception to the 9 November no-go?</b><p>Free, for people, 15 listings, no shop features. Without it, none of these ads can run.</p></div></li>
+      <li><div><b>Which three ads go into the material test?</b><p>My pick: Mudanza, La caminadora, Se hacen anuncios. Star your own above; the count is in the top bar.</p></div></li>
+      <li><div><b>Send the traffic to the one-photo intake instead of Messenger?</b><p>Plus a Pixel event on first listing, so we can see cost per live listing from day one.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer class="wrap foot">
+  <p>Street photos come from the project's references folder and are here as reference only. The ads themselves are drawn, and the live versions should be real cartulinas and real painted signs.</p>
+  <p>Puesto limits (15 listings, 10 AI photos) are the proposal, not a shipped plan. Calculator values are starting assumptions.</p>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PHOTOS={fiel:"{{IMG:fiel}}",sandia:"{{IMG:sandia}}",suegra:"{{IMG:suegra}}",latina:"{{IMG:latina}}",ponzona:"{{IMG:ponzona}}",tortas:"{{IMG:tortas}}"};
+(function(){const s=document.createElement('style');s.textContent=Object.entries(PHOTOS).map(([k,v])=>`.ph-${k}{background-image:url("${v}")}`).join('');document.head.appendChild(s)})();
+
+const STREET={
+  cart:[
+    {img:'fiel',cap:'<b>«¡Fiel yo! (ni que fuera perro)»</b> Cebollas 2×$10. Black marker, red outline traced round the number, the joke in brackets.'},
+    {img:'sandia',cap:'<b>«Sandía $30 la bolsa»</b> Hung on a string with clothespins. Yellow, green, pink, white, and «¡Sí acepto transferencias!» at the end.'},
+    {img:'suegra',cap:'<b>«Alcanza pa la suegra»</b> $8 el kilo. A stick behind, the vendor and stall number in small print.'}],
+  barda:[
+    {img:'latina',cap:'<b>«Baile de feria anual»</b> Juventud Latina / Chicago. Outlined blocks on painted shapes, stars, the date, a streetlight.'},
+    {img:'ponzona',cap:'<b>«Puro veneno compa…!!! Ponzoña Musical»</b> The script lead-in, a red block on a yellow shape, stars along the bottom.'}],
+  lam:[
+    {img:'tortas',cap:'<b>«Ricas tortas calientes»</b> Red-to-yellow block letters, a brush script, the painted torta, speed arcs, sparkles, the signature in a circle.'}]
+};
+
+const ADS=[
+/* ---------- CARTULINA ---------- */
+{id:'mudanza',style:'cartulina',hero:true,line:'Mudanza',color:'amarillo',mount:'palito',photo:'fiel',pos:'50% 92%',sticker:true,rot:-2.5,
+ t1:'¿Te mudas?',t2:'Lo que no cabe en la mudanza, cabe en una foto',big:'1',unit:'foto',
+ primary:'Sillones, libreros, la bici que ya no vas a subir al cuarto piso. Tómale una foto a cada cosa y el anuncio se escribe solo. Publica antes de que llegue el camión y acuerda la entrega con quien te compre.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 25–55, CDMX + Edomex',
+ why:'<b>Hero.</b> A real deadline (the truck) and a lot of things at once: the seller who lists ten items on day one.'},
+{id:'xv',style:'cartulina',line:'Clóset',color:'rosa',mount:'pinza',photo:'sandia',pos:'82% 70%',rot:1.5,
+ t1:'Tu vestido de XV ya bailó su vals',t2:'Que baile otro',big:'$0',unit:'comisión',
+ primary:'Lo usaste una noche y lleva años guardado en el clóset. Hay una quinceañera buscando justo ese color. Tómale foto, el anuncio se escribe solo, y el dinero es todo tuyo.',
+ headline:'Tu vestido, a la venta con una foto',cta:'Registrarte',aud:'Women 30–50 (the quinceañera’s mother), quinceañera interests',
+ why:'Speaks to the mother who paid for the dress. High ticket, photographs well, and buyers search for it by colour.'},
+{id:'novia',style:'cartulina',line:'Clóset',color:'blanco',mount:'cinta',photo:'suegra',pos:'30% 70%',rot:-1.2,
+ t1:'Tu vestido de novia ya dijo que sí',t2:'Que lo diga otra vez',big:'100%',unit:'para ti',
+ primary:'Lo cuidaste meses y lo usaste un día. Ahora puede llegar al altar de otra novia. Una foto, el anuncio se escribe solo, y tú pones el precio.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Women 26–40, wedding interests',
+ why:'The highest price in the clothing line. «100% para ti» puts the 0% commission where the eye goes: the price.'},
+{id:'carriola',style:'cartulina',line:'Bebé',color:'verde',mount:'palito',photo:'fiel',pos:'20% 75%',rot:2,sticker:true,
+ t1:'Tu bebé ya camina',t2:'La carriola todavía tiene mucho camino',big:'Gratis',unit:'',
+ primary:'La carriola, la silla para el coche, la ropita de recién nacido que se usó dos semanas. Lo que tu bebé ya dejó atrás, otra familia lo necesita mañana. Tómale foto y queda publicado. Gratis.',
+ headline:'Publica lo del bebé con una foto',cta:'Registrarte',aud:'Parents 25–40, maternity and baby interests',
+ why:'Parents sell every few months as the baby grows, and the gear resells fast. A repeat seller, not a one-off.'},
+{id:'juegos',style:'cartulina',line:'Videojuegos',color:'rojo',mount:'cinta',photo:'suegra',pos:'85% 40%',rot:-2,
+ t1:'¿Ya te lo pasaste?',t2:'Pásaselo a alguien más',big:'1',unit:'foto y listo',
+ primary:'Ese juego que terminaste hace meses sigue en el cajón, y alguien lo quiere empezar hoy. Tómale foto al cartucho, el anuncio se escribe solo, y con lo que saques te compras el siguiente.',
+ headline:'Vende tus juegos con una foto',cta:'Registrarte',aud:'Men 18–34, console interests',
+ why:'Fast-moving and low ticket. Runs only after the Jev rules for consoles are in (see risks).'},
+{id:'hotwheels',style:'cartulina',line:'Colección',color:'amarillo',mount:'pinza',photo:'sandia',pos:'95% 80%',rot:-1,
+ t1:'Para cazar el que te falta',t2:'vende el que te sobra',big:'$0',unit:'comisión',
+ primary:'Todo cazador tiene repetidos. Tómales foto, el anuncio se escribe solo, y comparte un link con toda tu vitrina. Trato directo con otro coleccionista, sin comisiones.',
+ headline:'Tu vitrina en un link',cta:'Registrarte',aud:'Collectors 25–45, Hot Wheels and diecast',
+ why:'«Cazar» is the collector’s own verb. Collectors list dozens of items and outgrow 15: the best path to Tienda.'},
+{id:'tcg',style:'cartulina',line:'Colección',color:'verde',mount:'cinta',photo:'fiel',pos:'80% 60%',rot:1.8,
+ t1:'Ya armaste tu deck',t2:'Con las que sobran, alguien arma el suyo',big:'1',unit:'foto por carta',
+ primary:'Singles, sobres sellados, la carpeta de repetidas. Tómales foto, el anuncio se escribe solo, y recibe ofertas sin pasarte la tarde en el DM. Lo que vendas paga el siguiente sobre.',
+ headline:'Vende tus cartas con una foto',cta:'Registrarte',aud:'18–35, Pokémon TCG, Yu-Gi-Oh!, Magic',
+ why:'Many small items per seller. The clearest case for the 15-listing limit and the first upgrade.'},
+{id:'repisa',style:'cartulina',line:'Colección',color:'rosa',mount:'palito',photo:'suegra',pos:'50% 85%',rot:-1.8,
+ t1:'Ya no cabe otro en la repisa',t2:'Hazle espacio al que sigue',big:'$0',unit:'comisión',
+ primary:'Funkos, figuras, LEGO, con caja o sin caja. Tómale foto a la repisa y el anuncio se escribe solo. Con lo que vendas, llega el que sigue.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Funko, figuras, LEGO',
+ why:'Sells space, which every collector runs out of. The shelf is the hero, not the person.'},
+{id:'cuesta',style:'cartulina',isNew:true,line:'Temporada',color:'naranja',mount:'palito',photo:'suegra',pos:'60% 30%',rot:2.2,sticker:true,
+ t1:'Alcanza pa’ la cuesta de enero',t2:'(y hasta pa’ la rosca)',big:'1',unit:'foto',
+ primary:'Diciembre se lleva el aguinaldo y enero llega con todo. Lo que ya no usas puede ayudar: tómale foto, el anuncio se escribe solo y lo que vendas te llega completo, sin comisión.',
+ headline:'Lo que ya no usas, a la venta hoy',cta:'Registrarte',aud:'Broad 25–55. Runs 26 Dec – 20 Jan',
+ why:'Borrowed from «Alcanza pa la suegra». The cuesta de enero is the money worry everyone shares, and the rosca turns it into a smile.'},
+{id:'banco',style:'cartulina',isNew:true,line:'Comisión',color:'amarillo',mount:'cinta',photo:'fiel',pos:'40% 95%',rot:-1.5,
+ t1:'¿Comisión?',t2:'(ni que fuera banco)',big:'$0',unit:'aquí',
+ primary:'Aquí no te cobramos por vender. Lo que te pagan llega directo a ti, por transferencia o en efectivo cuando entregas. Tómale foto a lo que ya no usas y publícalo hoy.',
+ headline:'Vende sin comisión',cta:'Registrarte',aud:'Broad 25–55, people who already sell on Marketplace',
+ why:'Borrowed from «¡Fiel yo! (ni que fuera perro)». It states 0% commission as a market joke and pokes at the platforms that charge, without naming any.'},
+
+{id:'bici',style:'cartulina',isNew:true,line:'Mudanza',color:'verde',mount:'pinza',photo:'sandia',pos:'10% 60%',rot:1.2,
+ t1:'Bici casi nueva',t2:'(de verdad, la usé dos veces)',big:'1',unit:'foto',
+ primary:'La compraste con todas las ganas y lleva dos años colgada en el patio. Tómale foto, el anuncio se escribe solo y que la estrene alguien con más ganas. Publicar es gratis.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 25–50, cycling and fitness interests',
+ why:'«Casi nueva» is what every seller says. The bracket admits it with a wink, and that is what makes it believable.'},
+{id:'amigo',style:'cartulina',isNew:true,line:'Comisión',color:'blanco',mount:'palito',photo:'fiel',pos:'70% 90%',rot:-2.2,
+ t1:'Precio de amigo',t2:'(aunque no te conozca)',big:'$0',unit:'comisión',
+ primary:'Pon el precio que tú quieras y trata directo con quien te compra. Tómale foto, el anuncio se escribe solo y lo que te paguen es todo tuyo.',
+ headline:'Tú pones el precio',cta:'Registrarte',aud:'Broad 25–55',
+ why:'«Precio de amigo» is how every haggle starts. The bracket keeps it honest and light, and the price slot says 0% commission.'},
+
+/* ---------- BARDA ---------- */
+{id:'caminadora',style:'barda',hero:true,isNew:true,line:'Mudanza',scheme:'latina',
+ event:'Gran baile de despedida',mega:'LA|CAMINADORA',sub:'tres años de perchero',bottom:'Se presenta en tu Puesto ★ Entrada libre',
+ primary:'Tres años de perchero merecen una despedida digna. Tómale foto, el anuncio se escribe solo y que se la lleve alguien que sí va a correr. Publicar es gratis y lo que te paguen es todo tuyo.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 25–55, CDMX + Edomex',
+ why:'<b>Hero.</b> Everyone owns one or knows someone who does. The baile poster turns a sale into a farewell, and the joke lands on the machine, never the person.'},
+{id:'trato',style:'barda',isNew:true,line:'Comisión',scheme:'ponzona',
+ script:'Puro trato directo, compa…!!!',mega:'TU PUESTO',banner:'SIN COMISIÓN',bottom:'★ De lunes a domingo ★',
+ primary:'Abre tu Puesto gratis y vende lo que ya no usas. Tómale foto a cada cosa, el anuncio se escribe solo y tratas directo con quien te compra: sin intermediarios y sin comisión.',
+ headline:'Tu Puesto, gratis y sin comisión',cta:'Registrarte',aud:'Broad 25–55',
+ why:'Lifted from «Puro veneno, compa…!!!». «Trato directo» is the classifieds phrase for dealing with the owner, so 0% commission arrives in words people already trust.'},
+{id:'porsiacaso',style:'barda',isNew:true,line:'Clóset',scheme:'rosa',night:true,
+ event:'Feria anual del clóset',pre:'Se presenta:',mega:'LA ROPA DE|«POR SI ACASO»',sub:'(el acaso nunca llegó)',bottom:'★ Sáb y dom ★ y entre semana también ★',
+ primary:'Esa ropa que guardas por si acaso lleva años esperando. Tómale foto, el anuncio se escribe solo y que la estrene alguien más. Publicar es gratis y no cobramos comisión.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Women 25–45, fashion and second-hand clothing',
+ why:'Everyone has a por-si-acaso pile. The aside makes the joke quietly. The night wall copies the feria poster under the streetlight.'},
+{id:'fierro',style:'barda',isNew:true,line:'Mudanza',scheme:'azul',
+ script:'Se compran colchones, tambores, refrigeradores…',mega:'MEJOR|VÉNDALO|USTED',sub:'y póngale usted el precio',bottom:'★ Gratis ★ Sin comisión ★',
+ primary:'Al del fierro viejo le das el refri por lo que él diga. En tu Puesto le tomas foto, el anuncio se escribe solo y el precio lo pones tú. Publicar es gratis y la entrega la acuerdas con quien te compre.',
+ headline:'Tú pones el precio',cta:'Registrarte',aud:'Broad 30–60, CDMX + Edomex',
+ why:'The best-known street cry in the city. The flip is commercial: the truck sets the price, the Puesto lets you set yours.'},
+{id:'intercambio',style:'barda',isNew:true,line:'Temporada',scheme:'latina',night:true,
+ event:'Temporada de posadas',mega:'EL REGALO|DEL INTERCAMBIO',sub:'que no era para ti',bottom:'★ Sin preguntas ★ Sin rencores ★',
+ primary:'La taza, la bufanda, el tercer termo del año. A alguien le va a encantar. Tómale foto, el anuncio se escribe solo y lo que te paguen es todo tuyo.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 22–45. Runs 15 Dec – 10 Jan',
+ why:'Posadas are this month. Everyone gets one gift that misses, and «sin rencores» keeps the giver’s feelings safe.'},
+{id:'hw-barda',style:'barda',isNew:true,line:'Colección',scheme:'azul',
+ event:'Gran exhibición y venta',mega:'HOT|WHEELS',sub:'los que sobran, no los consentidos',bottom:'★ Trato directo entre cazadores ★',
+ primary:'Todo cazador tiene unos que sobran. Tómales foto, el anuncio se escribe solo y tratas directo con otro coleccionista, sin comisión. Con lo que saques, sales a cazar el que te falta.',
+ headline:'Tu vitrina en un link',cta:'Registrarte',aud:'Collectors 25–45, Hot Wheels and diecast',
+ why:'Collectors never sell the favourites, and the wall says so. That line earns their trust before the offer.'},
+
+/* ---------- LÁMINA ---------- */
+{id:'anuncios',style:'lamina',hero:true,isNew:true,line:'Producto',scheme:'blanca',illo:'phone',
+ top:'SE HACEN|ANUNCIOS',script:'al momento',sub:'con una sola foto',
+ primary:'Le tomas foto a lo que ya no usas y el anuncio sale al momento, con título y descripción. Lo revisas, lo publicas y listo. Abrir tu Puesto es gratis.',
+ headline:'Tu anuncio, con una foto',cta:'Registrarte',aud:'Broad 25–55',
+ why:'<b>Hero.</b> «Se hacen llaves al momento» hangs in every colonia. It explains the AI in a format people already trust, without saying AI.'},
+{id:'joven',style:'lamina',isNew:true,line:'Comisión',scheme:'naranja',illo:'awning',
+ top:'¿QUÉ VA A|VENDER, JOVEN?',script:'Pásele',sub:'aquí no se cobra comisión',
+ primary:'Pásele, que aquí no se cobra por mirar ni por vender. Abre tu Puesto gratis, tómale foto a lo que ya no usas y el anuncio se escribe solo.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 25–60',
+ why:'At the market everyone is «joven», whatever their age. The cry every Mexican has heard, turned from buying to selling.'},
+{id:'fia',style:'lamina',isNew:true,line:'Comisión',scheme:'amarilla',
+ top:'HOY NO|SE FÍA',script:'mañana sí',add:'…y comisión, nunca',
+ primary:'Lo que vendes se paga directo a ti, completo: por transferencia o en efectivo cuando entregas. No cobramos comisión. Ni hoy, ni mañana.',
+ headline:'Vende sin comisión',cta:'Registrarte',aud:'Broad 25–55',
+ why:'The most famous sign in Mexican commerce, with a line added later in another hand. The added line is the offer.'},
+{id:'super',style:'lamina',isNew:true,line:'Términos',scheme:'blanca',illo:'awning',arch:'SÚPER PUESTO',
+ script:'Gratis',sub:'15 cosas · 10 fotos con IA al mes',
+ primary:'Tu Puesto es gratis: hasta 15 cosas publicadas y 10 fotos con IA al mes. Tómale foto, el anuncio se escribe solo y tratas directo con quien te compra.',
+ headline:'Gratis: 15 cosas, 10 fotos con IA',cta:'Registrarte',aud:'Retargeting: intake visitors who didn’t publish',
+ why:'The terms ad. «Súper tortas» signs list what’s inside; this one lists what the free Puesto includes, so nobody feels tricked at sign-up.'},
+{id:'compro',style:'lamina',isNew:true,line:'Colección',scheme:'naranja',illo:'car',
+ top:'COMPRO · VENDO|CAMBIO',script:'coleccionables',sub:'cartas · figuras · carritos',
+ primary:'Tómale foto a lo que te sobra de la colección y el anuncio se escribe solo. Comparte el link de tu Puesto en el grupo y trata directo, sin comisión.',
+ headline:'Tu colección en un link',cta:'Registrarte',aud:'Collectors 18–45, TCG, Funko, diecast',
+ why:'«Compro, vendo, cambio» labels every collectibles stand. It speaks to the trading habit, and the group link is how collectors already sell.'},
+{id:'tiliches',style:'lamina',isNew:true,line:'Mudanza',scheme:'blanca',
+ top:'GRAN|REMATE',script:'del cuarto de tiliches',sub:'todo con una foto',
+ primary:'Ese cuarto donde va todo lo que «luego vemos». Tómale foto a cada cosa, el anuncio se escribe solo y que se vaya vaciando. Publicar es gratis y no cobramos comisión.',
+ headline:'Abre tu Puesto gratis',cta:'Registrarte',aud:'Broad 30–60, homeowners',
+ why:'Every house has a cuarto de tiliches, or an azotea doing the same job. «Remate» is the market word for clearing out, so it promises movement, not a fortune.'}
+];
+
+/* ---------- helpers ---------- */
+function rng(seed){let a=0;for(const c of seed)a=(Math.imul(a,31)+c.charCodeAt(0))|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function roughClip(r,amt){const p=[],s=7;
+  for(let x=0;x<=100;x+=s)p.push([x,r()*amt]);
+  for(let y=s;y<=100;y+=s)p.push([100-r()*amt,y]);
+  for(let x=100-s;x>=0;x-=s)p.push([x,100-r()*amt]);
+  for(let y=100-s;y>0;y-=s)p.push([r()*amt,y]);
+  // one nicked corner
+  const c=Math.floor(r()*4);const cut=2+r()*3;
+  if(c===0)p[0]=[cut,cut*.6];
+  return 'polygon('+p.map(q=>q[0].toFixed(2)+'% '+q[1].toFixed(2)+'%').join(',')+')'}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- renderers ---------- */
+function cartulina(a){
+  const r=rng(a.id);
+  const L=a.t1.length;
+  const t1s=L<=10?10.6:L<=18?9.4:L<=28?8.2:L<=36?7.3:6.6;
+  const bl=a.big.length;
+  const bigS=Math.min(36,(a.unit?40:64)/(bl*.52));
+  const rot=(a.rot??(r()*4-2)).toFixed(2);
+  const sx=(34+r()*20).toFixed(1), sr=(6+r()*10).toFixed(1);
+  return `<div class="scene scene--cart">
+    <div class="scene-photo ph-${a.photo}" style="background-position:${a.pos||'center'}"></div>
+    ${a.mount==='pinza'?'<svg class="string" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M-2 2 Q50 15 102 3"/></svg>':''}
+    <div class="mount mount--${a.mount}" style="--rot:${rot}deg;--sx:${sx}%;--sr:${sr}deg">
+      ${a.mount==='palito'?'<div class="stick"></div>':''}
+      <div class="cart c-${a.color}" style="clip-path:${roughClip(r,.9)}">
+        <div class="c-t1 mk" style="font-size:${t1s}cqw">${esc(a.t1)}</div>
+        ${a.t2?`<div class="c-t2">${esc(a.t2)}</div>`:''}
+        <div class="c-row"><span class="c-big" style="font-size:${bigS.toFixed(1)}cqw"><span class="o" aria-hidden="true">${esc(a.big)}</span><span class="f">${esc(a.big)}</span></span>${a.unit?`<span class="c-unit mk">${esc(a.unit)}</span>`:''}</div>
+        <div class="c-rule"></div>
+        <div class="c-foot">Tu Puesto en miyagisanchez.com</div>
+      </div>
+      ${a.mount==='palito'?'<i class="staple"></i>':''}
+      ${a.mount==='pinza'?'<i class="pin"></i>':''}
+      ${a.mount==='cinta'?'<i class="tape t1"></i><i class="tape t2"></i>':''}
+      ${a.sticker?'<div class="sticker"><b>¡Sí acepto</b>transferencias!</div>':''}
+    </div>
+  </div>`;
+}
+
+function barda(a){
+  const lines=a.mega.split('|');const ml=Math.max(...lines.map(l=>l.length));
+  const ms=Math.min(19,80/(ml*.74));
+  const star=s=>esc(s).replace(/★/g,'<span class="st">★</span>');
+  return `<div class="scene scene--barda bs-${a.scheme}${a.night?' is-night':''}">
+    <div class="sky">${a.night?'<i class="lamp"></i>':''}<svg class="wires" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M-2 5 Q40 15 102 7"/><path d="M-2 10 Q55 19 102 12"/></svg></div>
+    <div class="wall">
+      <i class="brick"></i>
+      <div class="paint">
+        ${a.script?`<div class="b-script">${esc(a.script)}</div>`:''}
+        ${a.event?`<div class="b-event"><span class="st">★</span> ${esc(a.event)} <span class="st">★</span></div>`:''}
+        ${a.pre?`<div class="b-pre">${esc(a.pre)}</div>`:''}
+        <div class="b-plaque"><div class="b-mega" style="font-size:${ms.toFixed(2)}cqw">${lines.map(esc).join('<br>')}</div></div>
+        ${a.banner?`<div class="b-banner">${esc(a.banner)}</div>`:''}
+        ${a.sub?`<div class="b-sub">${esc(a.sub)}</div>`:''}
+        ${a.bottom?`<div class="b-bottom">${star(a.bottom)}</div>`:''}
+      </div>
+      <i class="wall-tex"></i><i class="wall-tex2"></i><i class="wall-peel"></i>${a.night?'<i class="wall-light"></i>':''}
+    </div>
+    <div class="ground"></div>
+  </div>`;
+}
+
+const ILLO={
+ phone:id=>`<svg viewBox="0 0 220 150" aria-hidden="true">
+  <defs><linearGradient id="pb-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a78"/><stop offset=".5" stop-color="#2c2c35"/><stop offset="1" stop-color="#141419"/></linearGradient>
+  <linearGradient id="ps-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient></defs>
+  <g fill="none" stroke="#F7C531" stroke-width="7" stroke-linecap="round"><path d="M18 140 A92 92 0 0 1 202 140"/><path d="M38 140 A72 72 0 0 1 182 140" stroke="#F28A2B"/></g>
+  <g transform="rotate(-9 112 80)">
+   <rect x="72" y="12" width="82" height="132" rx="15" fill="url(#pb-${id})" stroke="#141312" stroke-width="5"/>
+   <rect x="80" y="26" width="66" height="102" rx="6" fill="url(#ps-${id})" stroke="#141312" stroke-width="3"/>
+   <g stroke="#141312" stroke-width="3" stroke-linejoin="round">
+    <rect x="94" y="62" width="38" height="30" rx="4" fill="#D9262C"/>
+    <rect x="89" y="88" width="48" height="15" rx="3" fill="#B51D22"/>
+    <rect x="86" y="78" width="9" height="26" rx="3" fill="#EE4A3A"/><rect x="131" y="78" width="9" height="26" rx="3" fill="#EE4A3A"/>
+    <path d="M94 103 v10 M132 103 v10" fill="none"/>
+   </g>
+   <circle cx="113" cy="19" r="2.6" fill="#141312"/>
+   <path d="M84 32 q-1 40 0 92" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M58 24 l6 14 l14 -4 l-9 11 l11 9 l-15 1 l-3 15 l-7 -13 l-14 5 l8 -12 l-11 -10 l15 0z" fill="#FFF5A6" stroke="#141312" stroke-width="3" stroke-linejoin="round"/>
+ </svg>`,
+ awning:id=>{let s='';const cols=['#D9262C','#F6F3EA'];for(let i=0;i<6;i++){const x=24+i*29;s+=`<path d="M${x} 22 H${x+29} V50 A14.5 12 0 0 1 ${x} 50 Z" fill="${cols[i%2]}" stroke="#141312" stroke-width="3"/>`}
+  return `<svg viewBox="0 0 220 150" aria-hidden="true">
+  <rect x="30" y="40" width="7" height="104" fill="#6B4B2A" stroke="#141312" stroke-width="3"/><rect x="183" y="40" width="7" height="104" fill="#6B4B2A" stroke="#141312" stroke-width="3"/>
+  ${s}<rect x="20" y="14" width="180" height="10" rx="3" fill="#F7C531" stroke="#141312" stroke-width="3"/>
+  <rect x="26" y="110" width="168" height="12" rx="2" fill="#C98A4A" stroke="#141312" stroke-width="3"/>
+  <g stroke="#141312" stroke-width="3" stroke-linejoin="round">
+   <rect x="46" y="84" width="30" height="26" fill="#E9B45B"/><path d="M46 92 h30" fill="none"/>
+   <path d="M92 110 v-34 l10 -8 l10 8 v34z" fill="#3FA8E0"/>
+   <path d="M126 110 q2 -26 14 -26 q12 0 14 26z" fill="#F28A2B"/><circle cx="140" cy="80" r="5" fill="#FFE066"/>
+   <rect x="160" y="92" width="22" height="18" rx="3" fill="#7BD35A"/>
+  </g></svg>`},
+ car:id=>`<svg viewBox="0 0 220 150" aria-hidden="true">
+  <defs><linearGradient id="cb-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A3C"/><stop offset=".6" stop-color="#D51E20"/><stop offset="1" stop-color="#8E1012"/></linearGradient></defs>
+  <g stroke="#FFE066" stroke-width="5" stroke-linecap="round"><path d="M4 74 h26"/><path d="M0 92 h22"/><path d="M8 110 h18"/></g>
+  <path d="M30 112 Q32 88 66 84 L94 62 Q112 52 142 58 L172 78 Q204 82 206 104 L206 114 L30 114 Z" fill="url(#cb-${id})" stroke="#141312" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 66 Q112 60 132 62 L150 80 L92 80 Z" fill="#9FD8FF" stroke="#141312" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M40 100 q30 -14 52 -4 q-14 -2 -18 6 q24 -12 40 2 q-10 0 -14 6 Q74 104 40 108z" fill="#FFD23A" stroke="#141312" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M54 88 Q96 80 160 84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#141312" stroke-width="4"><circle cx="70" cy="116" r="17" fill="#232323"/><circle cx="170" cy="116" r="17" fill="#232323"/></g>
+  <circle cx="70" cy="116" r="7" fill="#C9C9C9"/><circle cx="170" cy="116" r="7" fill="#C9C9C9"/>
+ </svg>`
+};
+function arch(a){return `<svg class="l-arch" viewBox="0 0 300 120" aria-hidden="true"><defs>
+  <path id="ar-${a.id}" d="M6 116 Q150 2 294 116"/>
+  <linearGradient id="ag-${a.id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#D51E20"/><stop offset=".5" stop-color="#F2632A"/><stop offset=".9" stop-color="#FFD23A"/></linearGradient></defs>
+  <text font-family="'Passion One',Impact,sans-serif" font-weight="700" font-size="44" letter-spacing="1" text-anchor="middle" fill="#141312" transform="translate(3.5 3.5)"><textPath href="#ar-${a.id}" startOffset="50%">${esc(a.arch)}</textPath></text>
+  <text font-family="'Passion One',Impact,sans-serif" font-weight="700" font-size="44" letter-spacing="1" text-anchor="middle" fill="url(#ag-${a.id})" stroke="#141312" stroke-width="5" paint-order="stroke"><textPath href="#ar-${a.id}" startOffset="50%">${esc(a.arch)}</textPath></text></svg>`}
+function sparkle(x,y,w,dark){const c=dark?'#fff':'#141312';return `<svg class="spk" style="left:${x}%;top:${y}%;width:${w}cqw;height:${w}cqw" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11.5L1.4-1.4 11.5 0 1.4 1.4 0 11.5-1.4 1.4-11.5 0-1.4-1.4Z" fill="${c}"/><circle r="2.6" fill="none" stroke="${c}" stroke-width="1"/></svg>`}
+
+function lamina(a){
+  const r=rng(a.id);
+  const dark=a.scheme==='naranja';
+  let block='';
+  if(a.arch)block=arch(a);
+  else{const lines=a.top.split('|');const ml=Math.max(...lines.map(l=>l.length));const ts=Math.min(21,76/(ml*.5));
+    block=`<div class="l-block" style="font-size:${ts.toFixed(2)}cqw">${lines.map(esc).join('<br>')}</div>`}
+  const spk=[sparkle(10+r()*6,12+r()*8,5+r()*2,dark),sparkle(80+r()*6,40+r()*10,4+r()*2,dark),sparkle(14+r()*8,62+r()*8,3.5+r()*2,dark)].join('');
+  const dents=`<i class="dent" style="left:${(20+r()*50).toFixed(0)}%;top:${(15+r()*60).toFixed(0)}%;width:22cqw;height:16cqw"></i>`;
+  return `<div class="scene scene--lam ls-${a.scheme}"><div class="sheet">
+    <div class="frame"></div>
+    <div class="lpaint">
+      ${block}
+      ${a.illo?`<div class="l-illo">${ILLO[a.illo](a.id)}</div>`:''}
+      ${a.script?`<div class="l-script" style="font-size:${Math.min(13,78/(a.script.length*.44)).toFixed(2)}cqw">${esc(a.script)}</div>`:''}
+      ${a.sub?`<div class="l-sub">${esc(a.sub)}</div>`:''}
+      ${a.add?`<div class="l-add">${esc(a.add)}</div>`:''}
+    </div>
+    ${spk}<i class="sig">ms</i>
+    <i class="seam"></i>${dents}<i class="chips"></i><i class="rust"></i>
+    <i class="rv a"></i><i class="rv b"></i><i class="rv c"></i><i class="rv d"></i>
+  </div></div>`;
+}
+const RENDER={cartulina,barda,lamina};
+
+/* ---------- stars ---------- */
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem('sevende-puesto-stars')||'[]'))}catch(e){}
+function saveStars(){try{localStorage.setItem('sevende-puesto-stars',JSON.stringify([...stars]))}catch(e){}document.getElementById('starCount').textContent=stars.size}
+
+function imageText(a){
+  if(a.style==='cartulina')return [a.t1,a.t2,`${a.big} ${a.unit||''}`.trim()].filter(Boolean).join(' / ');
+  if(a.style==='barda')return [a.script,a.event,a.pre,a.mega.replace(/\|/g,' '),a.banner,a.sub,a.bottom].filter(Boolean).join(' / ');
+  return [a.arch||a.top.replace(/\|/g,' '),a.script,a.sub,a.add].filter(Boolean).join(' / ');
+}
+function copyText(a){return `Texto principal: ${a.primary}\nTítulo: ${a.headline}\nBotón: ${a.cta}\nTexto en la imagen: ${imageText(a)}`}
+
+function card(a){
+  const el=document.createElement('article');
+  el.className='adcard'+(a.hero?' is-hero':'')+(stars.has(a.id)?' starred':'');
+  el.innerHTML=`${RENDER[a.style](a)}
+  <div class="admeta">
+    <div class="adtop">${a.hero?'<span class="tag hero">Hero</span>':''}${a.isNew?'<span class="tag new">New copy</span>':''}<span class="tag">${esc(a.line)}</span><span class="sp"></span>
+      <button class="icon-btn star" aria-pressed="${stars.has(a.id)}" aria-label="Star this ad">★</button>
+      <button class="icon-btn copy">Copy text</button></div>
+    <p class="primary">${esc(a.primary)}</p>
+    <dl class="kv"><dt>Title</dt><dd>${esc(a.headline)}</dd><dt>Button</dt><dd>${esc(a.cta)}</dd><dt>Audience</dt><dd>${esc(a.aud)}</dd></dl>
+    <p class="why">${a.why}</p>
+  </div>`;
+  el.querySelector('.star').addEventListener('click',e=>{const b=e.currentTarget;if(stars.has(a.id))stars.delete(a.id);else stars.add(a.id);b.setAttribute('aria-pressed',stars.has(a.id));el.classList.toggle('starred',stars.has(a.id));saveStars()});
+  el.querySelector('.copy').addEventListener('click',async()=>{const t=copyText(a);try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(_){toast('Select and copy the text by hand')}ta.remove()}});
+  return el;
+}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1600)}
+
+for(const s of ['cartulina','barda','lamina']){const g=document.getElementById('grid-'+s);ADS.filter(a=>a.style===s).forEach(a=>g.appendChild(card(a)))}
+for(const [k,list] of Object.entries(STREET)){const box=document.getElementById('street-'+k);list.forEach(it=>{const f=document.createElement('figure');f.innerHTML=`<img src="${PHOTOS[it.img]}" alt="" loading="lazy"><figcaption>${it.cap}</figcaption>`;box.appendChild(f)})}
+
+/* hero: one promise, three materials */
+const HERO=[
+ {cap:'Cartulina',html:cartulina({id:'h1',t1:'Tómale foto',t2:'(y el anuncio se escribe solo)',big:'$0',unit:'comisión',color:'amarillo',mount:'palito',photo:'fiel',pos:'50% 92%',rot:-2,sticker:true})},
+ {cap:'Barda',html:barda({id:'h2',scheme:'ponzona',script:'Puro trato directo, compa…!!!',mega:'TÓMALE|FOTO',sub:'y el anuncio se escribe solo',bottom:'★ Tu Puesto ★ Gratis ★'})},
+ {cap:'Lámina',html:lamina({id:'h3',scheme:'blanca',illo:'phone',top:'TÓMALE FOTO',script:'y listo',sub:'el anuncio se escribe solo'})}
+];
+document.getElementById('heroRow').innerHTML=HERO.map(h=>`<figure>${h.html}<figcaption>${h.cap}</figcaption></figure>`).join('');
+
+/* only starred */
+const ob=document.getElementById('onlyStars');
+ob.addEventListener('click',()=>{const on=ob.getAttribute('aria-pressed')!=='true';ob.setAttribute('aria-pressed',on);document.body.classList.toggle('only-stars',on)});
+saveStars();
+
+/* ---------- calculator ---------- */
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('es-MX');
+function calc(){
+  const b=+$('budget').value,cpp=+$('cpp').value,items=+$('items').value,sold=+$('sold').value/100,upg=+$('upg').value/100;
+  $('o-budget').textContent='$'+fmt(b);$('o-cpp').textContent='$'+fmt(cpp);$('o-items').textContent=items;$('o-sold').textContent=Math.round(sold*100)+'%';$('o-upg').textContent=(upg*100).toFixed(1)+'%';
+  const spend=b*52/12,p=spend/cpp,l=p*items,cpl=spend/l,s=p*sold,t=p*upg,rev=t*228,back=rev/spend;
+  $('r-spend').textContent='$'+fmt(spend);$('r-puestos').textContent=fmt(p);$('r-listings').textContent=fmt(l);
+  $('r-cpl').textContent='$'+cpl.toFixed(cpl<10?1:0);$('r-sellers').textContent=fmt(s);$('r-tiendas').textContent=t.toFixed(1);
+  $('r-rev').textContent='$'+fmt(rev);$('r-back').textContent=Math.round(back*100)+'%';
+  let v;
+  if(cpl<=8)v=`At $${cpl.toFixed(1)} a listing this is cheap supply. Keep the budget and move money to the winning material.`;
+  else if(cpl<=20)v=`$${fmt(cpl)} a listing is workable. Push listings per Puesto up (mudanza and collectors) before adding budget.`;
+  else v=`$${fmt(cpl)} a listing is expensive. Fix the cost per Puesto or the listings per Puesto before spending more.`;
+  v+=` Upgrades recover ${Math.round(back*100)}% of the spend in year one`+(back<1?', so the case for this campaign is inventory, not revenue.':'.');
+  $('verdict').textContent=v;
+}
+['budget','cpp','items','sold','upg'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>

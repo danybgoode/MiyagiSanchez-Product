@@ -58,12 +58,12 @@ mschz.org, www.mschz.org {
 	}
 }
 
-# panfleto.com.mx — the Panfleto shop's own domain (marketplace_shops.custom_domain; the middleware maps the Host to
-# the shop). Its zone is Daniel's, in a separate Cloudflare account, so it is a direct proxied A record with its own
-# Origin CA cert rather than a Cloudflare-for-SaaS custom hostname (that one timed out while DNS still pointed at
-# Vercel). Moved off the paused Vercel account 2026-11-03.
-panfleto.com.mx {
-	tls /etc/caddy/certs/panfletomx.pem /etc/caddy/certs/panfletomx.key
+# tienda.panfleto.com.mx — the Panfleto shop's own domain (marketplace_shops.custom_domain; the middleware maps the
+# Host to the shop). Until 2026-12-01 the shop answered at the apex panfleto.com.mx with a Cloudflare Origin CA
+# cert; the apex is now the Panfleto newspaper on Vercel, so the shop moved to this subdomain. Same pattern as
+# before: a proxied A record and its own Origin CA cert (tienda.panfleto.com.mx only, expires 2041-11-27).
+tienda.panfleto.com.mx {
+	tls /etc/caddy/certs/tiendapanfleto.pem /etc/caddy/certs/tiendapanfleto.key
 	import miyagi_headers
 	reverse_proxy miyagi-web:8080 {
 		import miyagi_upstream

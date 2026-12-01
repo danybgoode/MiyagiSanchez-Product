@@ -1,0 +1,176 @@
+<section class="strat" id="mock2"><div class="wrap stack">
+  <span class="eyebrow">Mockup v2 · the ad lands on the shop builder</span>
+  <h2>Con el armador</h2>
+  <p class="thesis">You're right. One sentence fills in more blanks than my form does. <em>/puesto should be the builder, tuned for a Puesto.</em></p>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>What the builder already fills in</h3>
+      <ul>
+        <li>From one sentence or one photo: the Puesto's name, colours, description, and a list of the things they sell with suggested prices (as «EJEMPLO» cards).</li>
+        <li>«Cambiar por mi foto» on each example turns it into a real listing. The examples double as a checklist of what to photograph.</li>
+        <li>Examples to tap and a placeholder that types itself out, so nobody stares at an empty box.</li>
+        <li>Payment and delivery choices, «Publicar», and a share moment (WhatsApp, QR, story image, short link) that is already live.</li>
+        <li>Turnstile, the Jev screen and the photo limits, live in production since October.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>What my form did better (and keeps)</h3>
+      <ul>
+        <li>Per-day rentals, «desde» prices and meeting points. The builder has rental and made-to-order shapes; the card presets will choose them.</li>
+        <li>Fewer screens to one listing. But each of those screens was a field to fill, and errors creep in there.</li>
+        <li>The Puesto plan, the 15 cap, the welcome email and the Pixel events all stay. Only the front door changes.</li>
+      </ul>
+      <p class="muted">What goes: the review form and <code>/api/puesto/publish</code>. The builder's own keep and publish replace them.</p>
+    </div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>The form I shipped</th><th>The builder, tuned for a Puesto</th></tr></thead>
+    <tbody>
+      <tr><td><b>What they type</b></td><td>Title, price, mode, category, description, delivery</td><td>One sentence, or one photo</td></tr>
+      <tr><td><b>What the AI fills in</b></td><td>Title, description and category of one item</td><td>Name, colours, description, the list of items with prices, the FAQ</td></tr>
+      <tr><td><b>To the first live listing</b></td><td>Photo → 6 fields → sign-up → live</td><td>Sentence → preview → sign-up → one photo per item → payments → live</td></tr>
+      <tr><td><b>Shows what's possible</b></td><td>No</td><td>Yes: examples to tap, a live preview, «Otra versión»</td></tr>
+      <tr><td><b>Proven in production</b></td><td>Since today</td><td>Since October, end to end</td></tr>
+      <tr><td><b>What changes</b></td><td>—</td><td>A Puesto hint on the draft, Puesto copy, MX preselected, the cap on the seed import, «Copiar para Marketplace»</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="pickbar"><span><b id="pickCount2">0</b> picked</span><button class="pill-btn" id="pickAll2" type="button">Pick everything</button><button class="pill-btn" id="pickCopy2" type="button">Copy picks</button></div>
+  <div class="screens">
+
+    <article class="screen">
+      <div class="phone"><div class="ph ph--land">
+        <div class="bar"><b>Miyagi Sánchez</b><span>Ya tengo Puesto</span></div>
+        <div class="land-cart" data-cart="f-cuarenta"></div>
+        <h4>Cuéntanos qué vendes</h4>
+        <div class="describe">Rento 40 sillas y 10 mesas para posadas en Iztapalapa<i class="caret"></i></div>
+        <div class="chips"><span>Sillas y mesas</span><span>Brincolín</span><span>Traje de Santa</span></div>
+        <span class="btn big">Armar mi Puesto</span>
+        <span class="link">o tómale foto</span>
+      </div></div>
+      <div class="sinfo"><span class="when">2 · /puesto</span><h3>The cartulina, then the box</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-cart"> The ad's cartulina, drawn like the artifact (marker, red outline, stick or clothespin)</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-box"> The builder's box with examples for THAT card (rentals for rental ads)</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-photo"> «o tómale foto»: one photo starts it too</label></li>
+        </ul></div>
+    </article>
+
+    <article class="screen">
+      <div class="phone"><div class="ph">
+        <h4>Armando tu Puesto…</h4>
+        <ul class="narr">
+          <li class="ok">Nombre: Sillas Lupita</li>
+          <li class="ok">Colores y portada</li>
+          <li class="ok">Tus rentas y precios por día</li>
+          <li>Cómo cobras y entregas<i>…</i></li>
+        </ul>
+        <div class="skel"><i class="band"></i><i></i><i></i><i></i><i></i></div>
+      </div></div>
+      <div class="sinfo"><span class="when">3 · Taking shape</span><h3>Every blank filled in, live</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-narr"> Narration in Puesto words («Armando tu Puesto»)</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-shape"> The card picks the shape: rentals, made to order, or sale</label></li>
+        </ul></div>
+    </article>
+
+    <article class="screen">
+      <div class="phone"><div class="ph">
+        <div class="shophead"><b>Sillas Lupita</b><small>Renta de mobiliario para posadas · Iztapalapa</small></div>
+        <div class="items ex">
+          <div><i></i><em>EJEMPLO</em><b>$15 <small>por día</small></b><span>40 sillas plegables</span><u>Cambiar por mi foto</u></div>
+          <div><i></i><em>EJEMPLO</em><b>$60 <small>por día</small></b><span>Mesa tablón</span><u>Cambiar por mi foto</u></div>
+          <div><i></i><em>EJEMPLO</em><b>$350 <small>por día</small></b><span>Carpa 4×4</span><u>Cambiar por mi foto</u></div>
+          <div><i></i><em>EJEMPLO</em><b>$120 <small>por día</small></b><span>Mantelería</span><u>Cambiar por mi foto</u></div>
+        </div>
+        <div class="row2"><span class="btn sm ghostbtn">Otra versión</span><span class="btn sm">Abrir mi Puesto</span></div>
+      </div></div>
+      <div class="sinfo"><span class="when">4 · The preview</span><h3>Their Puesto, before any form</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-canvas"> The builder's preview, as it is today</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-keep"> «Quedármela» becomes «Abrir mi Puesto»</label></li>
+        </ul></div>
+    </article>
+
+    <article class="screen">
+      <div class="phone"><div class="ph dim">
+        <div class="ghost"></div>
+        <div class="sheet">
+          <b>Para abrir tu Puesto, entra</b>
+          <small>Es gratis: hasta 15 cosas publicadas, sin comisión.</small>
+          <span class="btn ghostbtn">Continuar con Google</span>
+          <span class="btn ghostbtn">Continuar con Apple</span>
+          <span class="btn ghostbtn">Con mi correo</span>
+        </div>
+      </div></div>
+      <div class="sinfo"><span class="when">5 · Sign-up</span><h3>Same sheet, Puesto words</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-auth"> The builder's sign-up sheet, saying what a Puesto is</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-plan"> The draft opens as a Puesto: marker, no trial, never paused</label></li>
+        </ul></div>
+    </article>
+
+    <article class="screen">
+      <div class="phone"><div class="ph">
+        <div class="bar"><b>Tu Puesto</b><span>1 de 3</span></div>
+        <div class="field"><small>¿Dónde vas a vender?</small>México ✓</div>
+        <div class="field"><small>Tus cosas</small>2 con foto · 2 ejemplos <span class="link" style="text-align:left">Cambiar por mi foto</span></div>
+        <div class="field"><small>Cómo cobras</small>
+          <div class="chips"><span class="on">Transferencia</span><span class="on">Efectivo</span><span>Tarjeta · conectar</span></div></div>
+        <div class="field"><small>Entregas</small>
+          <div class="chips"><span class="on">En persona</span><span>Envío</span></div></div>
+        <span class="btn">Publicar</span>
+      </div></div>
+      <div class="sinfo"><span class="when">6 · The kept Puesto</span><h3>Photos, payments, publish</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-market"> Mexico preselected (from the ad), still one tap</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-cap"> Seed rows and photos held to 15</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-cobros"> The builder's payment chooser, card included</label></li>
+        </ul></div>
+    </article>
+
+    <article class="screen">
+      <div class="phone"><div class="ph">
+        <h4 class="center">Tu Puesto ya está en línea</h4>
+        <div class="items"><div><i></i><b>$15 <small>por día</small></b><span>40 sillas</span></div><div><i></i><b>$60 <small>por día</small></b><span>Mesa tablón</span></div></div>
+        <span class="btn wa">Compartir en WhatsApp</span>
+        <span class="btn ghostbtn">Copiar para Marketplace</span>
+        <div class="row2"><span class="btn sm ghostbtn">QR</span><span class="btn sm ghostbtn">Imagen para estados</span></div>
+        <div class="field center"><small>Tu link corto</small>mschz.org/sillas-lupita</div>
+      </div></div>
+      <div class="sinfo"><span class="when">7 · Published</span><h3>The builder's share moment, plus one</h3>
+        <ul class="picks">
+          <li><label><input type="checkbox" data-pick2="v2-share"> WhatsApp, QR, story image and short link (live today)</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-mp"> New: «Copiar para Marketplace»</label></li>
+          <li><label><input type="checkbox" data-pick2="v2-pixel"> The campaign optimises on «published», the first live listing</label></li>
+        </ul></div>
+    </article>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:12px">The polished cartulina, in the product</h3>
+    <p class="muted" style="margin-bottom:12px">The shipped landing draws the card with a plain font and flat colour. The product should draw it like the ads: marker lettering, a red outline on the number, the bracket in a second marker, rough card edges, a stick or a clothespin. Left: what's live. Right: the target, made with the same drawing code as the ads above.</p>
+    <div class="cartcompare">
+      <figure><div class="live-cart"><div class="lc-t1">Cuarenta sillas, veinte clientes</div><div class="lc-t2">(y todo se maneja desde un solo lugar)</div><div class="lc-row"><span class="lc-big">1</span><span class="lc-unit">lugar para todo</span></div><div class="lc-rule"></div><div class="lc-foot">miyagisanchez.com</div></div><figcaption>Live today: plain type, flat card</figcaption></figure>
+      <figure><div data-cart="f-cuarenta" class="target-cart"></div><figcaption>Target: the ads' own cartulina, ported to the page</figcaption></figure>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom:12px">The build, if you say yes</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>What</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><b>/puesto hosts the builder's box.</b> Examples per card and the card's shape preset (rentals, made to order, sale). The review form goes.</td><td><code>app/(shell)/puesto</code>, <code>DescribeBox</code>, <code>landing-examples.ts</code></td></tr>
+        <tr><td class="rank">2</td><td><b>The polished cartulina.</b> Port the ads' drawing (textures, rough edges, marker fonts) to a component; the fonts load on this page only.</td><td><code>Cartulina.tsx</code></td></tr>
+        <tr><td class="rank">3</td><td><b>The draft knows it's a Puesto.</b> A <code>plan_hint</code> on the draft (migration), sent from /puesto.</td><td><code>shop_drafts</code>, <code>/api/p2s/drafts</code></td></tr>
+        <tr><td class="rank">4</td><td><b>The keep opens a Puesto.</b> Marker before the welcome, no trial, Mexico preselected; the builder's copy says «Puesto» on these drafts.</td><td><code>claim.ts</code>, <code>KeepSheet</code>, <code>ClaimRunner</code></td></tr>
+        <tr><td class="rank">5</td><td><b>15 holds.</b> The seed import trims to the cap and says so; photos and «Publicar» already stop at 15 (activation gate).</td><td><code>SeedImport</code>, <code>/api/sell/import</code></td></tr>
+        <tr><td class="rank">6</td><td><b>«Copiar para Marketplace»</b> on the share moment.</td><td><code>PublishedMoment</code></td></tr>
+        <tr><td class="rank">7</td><td><b>Clean up.</b> Remove <code>/api/puesto/publish</code> and the form; keep the plan, cap, email and Pixel.</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>

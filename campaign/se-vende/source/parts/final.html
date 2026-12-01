@@ -1,0 +1,90 @@
+<section class="style" id="final"><div class="wrap">
+  <div class="s-head">
+    <div class="kick">
+      <span class="eyebrow">Lista final · <span id="finalCount"></span> cards · from your 30 Nov notes</span>
+      <h2>La lista final</h2>
+      <p class="lede">Your notes, organised and polished. Each card signs off with <b>miyagisanchez.com</b>, the way you wrote them. «¿Sigue disponible?» is exactly as you approved it. Tiliches and triques are now separate cards, and bici and caminadora share the «(de verdad, la usé dos veces)» bracket.</p>
+    </div>
+    <ul class="borrow">
+      <li>«Desde un solo lugar» is the thread through the first group: rentals, chats, catalogue, meeting points.</li>
+      <li>«¿Tu WhatsApp se ve así?» shows the mess instead of describing it: five chats, all urgent, red badges.</li>
+      <li>Polished: «puntos de entrega», «se lo contestas a todos», «en tus 14 grupos de venta». Alternatives sit under each card.</li>
+      <li>Every card names the tool it sells and whether that tool exists yet.</li>
+    </ul>
+  </div>
+  <div id="final-groups" class="fgroups"></div>
+</div></section>
+
+<section class="strat" id="ux"><div class="wrap stack">
+  <span class="eyebrow">Campaign experience · from the ad to an open Puesto</span>
+  <h2>Del anuncio al Puesto</h2>
+  <p class="thesis">One tap from the cartulina to a camera. <em>The first thing they do is publish, not sign up.</em></p>
+  <ol class="flow">
+    <li><span class="when">1 · The ad</span><h3>The cartulina, in feed, Stories and Reels</h3>
+      <p>4:5 for feed, 9:16 for Stories and Reels, Facebook and Instagram. Under the image: the card's title («Tu Puesto contesta por ti»). The button reads <b>«Registrarte»</b>, which matches the event Meta optimises for.</p>
+      <p class="state"><span class="st partial">Partial</span> Page and ad account exist; the account has no payment method yet.</p></li>
+    <li><span class="when">2 · The landing</span><h3>miyagisanchez.com/puesto</h3>
+      <p>The same cartulina at the top, so the tap feels like walking up to the sign. One big button: <b>«Tómale foto»</b>. Under it: three lines on the tool that card promised, «Gratis · hasta 15 cosas · 0% comisión», and «Ya tengo Puesto». No menu, no shop builder, no plan picker.</p>
+      <p class="muted">The link carries the card: <code>/puesto?tipo=renta&amp;cat=hogar&amp;card=f-cuarenta&amp;utm_…</code>. Rental cards open in «rentar», piñatas in «sobre pedido», tiliches in «vender».</p>
+      <p class="state"><span class="st build">Build</span> Today <code>/</code> is the Tienda shop builder, which is the wrong door for a Puesto.</p></li>
+    <li><span class="when">3 · The photo</span><h3>The listing writes itself</h3>
+      <p>The camera opens. The AI writes the title, description and category, and the Jev screen runs. The seller confirms three things: <b>Vender / Rentar / Sobre pedido</b>, the price (fixed, per day, or «desde»), and how it gets delivered (shipping, or a saved meeting point).</p>
+      <p class="state"><span class="st partial">Partial</span> The signed-out photo intake exists but builds a shop draft. It needs a single-listing mode with the three types.</p></li>
+    <li><span class="when">4 · Sign-up</span><h3>At «Publicar», not before</h3>
+      <p>Google, Apple or phone through Clerk. The Puesto opens with their name and a slug. No shop steps; the market comes from the ad (MX).</p>
+      <p class="state"><span class="st build">Build</span> Auto-open a Puesto at first publish.</p></li>
+    <li><span class="when">5 · Published</span><h3>The number we pay for</h3>
+      <p>The first listing goes live, and the Pixel fires <code>CompleteRegistration</code> plus a custom <code>PrimerAnuncio</code>, from the browser and from the server (CAPI). The ad set optimises for this event, never for clicks.</p>
+      <p class="state"><span class="st build">Build</span> The Pixel isn't on the site yet: storefront PR #507 is still open, and the CAPI token is owed.</p></li>
+    <li><span class="when">6 · Tu Puesto abierto</span><h3>The share screen</h3>
+      <p>«Tu Puesto ya está abierto», with the link, the QR, <b>Compartir en WhatsApp</b>, <b>Copiar para Marketplace</b> (ready-made text with the link) and <b>Sube la siguiente</b>, which loops back to the camera. One card offers «Acepta tarjeta» (Stripe, a couple of minutes), with the fee stated.</p>
+      <p class="state"><span class="st build">Build</span> Share screen, QR and the Puesto page.</p></li>
+    <li><span class="when">7 · The days after</span><h3>Where the tools earn their keep</h3>
+      <p>Messages land in one inbox, and the chat answers the repeat questions (30 a month). Offers, bookings and payments all live in the Puesto. At the 16th listing, the Tienda prompt.</p>
+      <p class="state"><span class="st partial">Partial</span> Inbox, offers and payments exist; the Puesto limits and the upgrade prompt are new.</p></li>
+  </ol>
+
+  <div>
+    <h3 style="margin-bottom:12px">The build, all of it</h3>
+    <p class="muted" style="margin-bottom:12px">You asked for no slices, so this is one list, built together and shipped to production. Nothing starts until you've read the walkthrough above.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>What</th><th>Where</th><th>Cards it unlocks</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><b>The Puesto plan.</b> 15 live listings, 10 AI photos and 30 chat answers a month, capped at publish.</td><td><code>lib/plan.ts</code>, <code>lib/plan-allowances.ts</code></td><td>All of them</td></tr>
+        <tr><td class="rank">2</td><td><b>The /puesto landing.</b> Presets read from the card (type, category, headline), UTMs kept, the cartulina at the top.</td><td>New route in the MX site</td><td>All of them</td></tr>
+        <tr><td class="rank">3</td><td><b>One-photo, single-listing intake</b> with Vender / Rentar / Sobre pedido and price per item, per day, or «desde».</td><td>Extends <code>/api/p2s/intake</code></td><td>Una foto y listo · Precio por inbox</td></tr>
+        <tr><td class="rank">4</td><td><b>Sign up at publish, Puesto opens itself.</b> Name and slug from the account, no shop builder.</td><td>Clerk + seller module</td><td>All of them</td></tr>
+        <tr><td class="rank">5</td><td><b>The Puesto page.</b> Every live listing (the catalogue), link, QR, share to WhatsApp, copy-for-Marketplace.</td><td>Public page + share screen</td><td>¿Me pasas tu catálogo? · Un solo link</td></tr>
+        <tr><td class="rank">6</td><td><b>Puesto inbox and chat that answers.</b> Inbox in the Puesto menu; auto-answers within the allowance.</td><td><code>/messages</code>, shop chat</td><td>¿Sigue disponible? · ¿Tu WhatsApp…? · ¿A todos les urge?</td></tr>
+        <tr><td class="rank">7</td><td><b>Meeting points for the Puesto.</b> Saved once, shown on listings and in the chat.</td><td>Reuse <code>PickupSpotManager</code></td><td>¿Nos vemos abajo del reloj?</td></tr>
+        <tr><td class="rank">8</td><td><b>Rentals with booking.</b> Date checkout on for Puestos with a payment method.</td><td><code>checkout.rental_pricing_enabled</code> (already a flag)</td><td>Cuarenta sillas · Sillas y mesas</td></tr>
+        <tr><td class="rank">9</td><td><b>Card payments in the Puesto.</b> Stripe Connect onboarding from the share screen, fee line in the copy.</td><td><code>app/api/stripe/connect</code></td><td>Hoy no se fía · the «¡Sí acepto tarjeta!» sticker</td></tr>
+        <tr><td class="rank">10</td><td><b>Measurement.</b> Merge PR #507, add the first-listing event, server-side CAPI.</td><td><code>lib/meta-pixel.ts</code>, PR #507</td><td>Paying for results at all</td></tr>
+        <tr><td class="rank">11</td><td><b>The way up.</b> Tienda prompt at the 16th listing; Tienda listings rank above Puesto listings in browse.</td><td>Seller dashboard, browse</td><td>None; this is where revenue comes from</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>The Facebook Page</h3>
+      <p>«Miyagi Sánchez» exists and is linked to the ad account. I could only see the public view: the Chrome I'm connected to isn't logged into Facebook, and I won't type a password.</p>
+      <ul>
+        <li><b>Website</b> points to <code>miyagisanchez.com/en</code>, the English site. It should be <code>miyagisanchez.com</code>.</li>
+        <li><b>Intro</b> sells Tienda and 0%: «Abre tu tienda en línea en minutos, con 0% de comisión». Proposed: «Vende, renta y toma pedidos desde un solo lugar. Cobra con tarjeta. Hecho en México.»</li>
+        <li><b>No cover photo, no posts, 0 followers.</b> Ads from an empty Page look like a scam. Post 6–9 cartulinas before any spend.</li>
+        <li><b>Public contact</b> shows a mobile, <code>daniel@</code> and a street address. Confirm that's intended; a <code>hola@</code> address is safer.</li>
+        <li>No Instagram or WhatsApp linked to this Page. Neither is needed, since the traffic goes to the site.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Before the first peso</h3>
+      <ul>
+        <li>A payment method on the «Miyagi Sánchez — Ads» account (none today).</li>
+        <li>The Pixel merged and firing (build item 10).</li>
+        <li>The Page fixes on the left, plus a few organic posts.</li>
+        <li>The campaign built as a draft and paused, until you say go.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>

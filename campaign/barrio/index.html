@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace del barrio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Instrument+Sans:wght@400;500;600;700&family=Kaushan+Script&display=swap">
+<style>
+:root{
+  --bg:#E9E6DE; --card:#F7F5F0; --ink:#1B1A18; --ink2:#56524A; --line:#CFCAC0; --soft:#DEDAD0;
+  --pink:#D6145F; --teal:#16A39C; --blue:#1C4DA6; --red:#E2302D; --yellow:#FFD61F; --good:#1C7F47; --warn:#9A5B00;
+  --display:"Anton",Impact,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141413; --card:#1E1D1B; --ink:#EEEBE4; --ink2:#AAA59B; --line:#393733; --soft:#26251F;
+  --pink:#FF4D97; --teal:#3CC4CA; --blue:#7AA2FF; --red:#FF6B55; --good:#4FD08A; --warn:#F0B43C;}}
+:root[data-theme="dark"]{--bg:#141413; --card:#1E1D1B; --ink:#EEEBE4; --ink2:#AAA59B; --line:#393733; --soft:#26251F;
+  --pink:#FF4D97; --teal:#3CC4CA; --blue:#7AA2FF; --red:#FF6B55; --good:#4FD08A; --warn:#F0B43C;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 30px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+h1{font:400 clamp(44px,9vw,104px)/.92 var(--display);text-transform:uppercase;margin:10px 0 6px;letter-spacing:.005em}
+h1 em{font:400 .62em/1 "Kaushan Script",cursive;text-transform:none;color:var(--teal);display:block;margin-bottom:.1em}
+.lede{font-size:clamp(18px,2.2vw,22px);max-width:62ch;color:var(--ink2)}
+h2{font:400 clamp(30px,4.4vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 14px}
+h3{margin:0 0 6px;font-size:18px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.tldr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:26px}
+.tldr .card b{display:block;font:400 22px/1.05 var(--display);text-transform:uppercase;margin-bottom:6px}
+.big{font:400 46px/1 var(--display)}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.funnel div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.funnel b{display:block;font:400 30px/1 var(--display)}
+.funnel span{font-size:12px;color:var(--ink2)}
+.funnel .zero b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.tw{overflow-x:auto}
+.tw table{min-width:680px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.copy{color:var(--good)} .avoid{color:var(--red)} .twist{color:var(--blue)}
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.gallery figure{margin:0} .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
+.gallery figcaption{font-size:12px;color:var(--ink2);margin-top:4px}
+.post{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.post img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.pm{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pm b{font:400 22px/1 var(--display);text-transform:uppercase}
+.pm span{font-size:13px;color:var(--ink2)} .pm i{color:var(--warn);font-style:normal;font-weight:600}
+.cap{white-space:pre-line;margin:6px 0 0;font-size:14.5px}
+details summary{cursor:pointer;color:var(--blue);font-size:13px;margin-top:6px}
+.week{font:400 24px/1 var(--display);text-transform:uppercase;margin:26px 0 4px;color:var(--pink)}
+.target td:nth-child(2),.target td:nth-child(3){font-weight:700;white-space:nowrap}
+.quote{border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;font-size:18px}
+ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:3px 0}
+.ask li{margin:8px 0}
+a{color:var(--blue)}
+footer{padding:30px 0 60px;font-size:13px;color:var(--ink2)}
+code{font-size:.9em}
+@media (max-width:560px){.post{grid-template-columns:84px 1fr}.post img{width:84px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Miyagi Sánchez · organic campaign pitch · 2 Dec 2026 · Dec 7 → Jan 5</span>
+  <h1><em>Volvió… y en forma de Puesto</em>El marketplace del barrio</h1>
+  <p class="lede">The classifieds that every Mexican household grew up with are gone. The space they left is now Facebook Marketplace and a hundred WhatsApp groups. This campaign says it out loud: <b>the neighbourhood marketplace is back, and it fits in your phone.</b> One photo, your price, trato directo. Painted on a barda and an enamel lámina, because that's where the barrio has always advertised.</p>
+  <div class="tldr">
+    <div class="card"><b>What</b>25 posting days, 50 posts on Facebook + Instagram, 17 new pieces of art in the two parked styles (barda, lámina) plus 2 approved cartulinas. Every post sends people to post something or to look at what the neighbours already posted.</div>
+    <div class="card"><b>Why now</b>The paid test reached 526 people and opened 0 Puestos. Organic brought 3 visitors. Nobody yet knows what Miyagi is. Before spending more, the brand needs a story people already understand, and a page that looks alive.</div>
+    <div class="card"><b>The bet</b>Recognition beats features. «El clasificado volvió» lands in a second; «abre tu Puesto» doesn't. If organic opens 15 Puestos by Jan 5, the barda/lámina winners become the next paid ads.</div>
+    <div class="card"><b>Your call</b>Approve the calendar and the art, and I publish both: the art to the repo, the calendar to feeder. Facebook and Instagram start Dec 7; TikTok and Reels stay by hand.</div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <span class="eyebrow">01 · Where we stand</span>
+  <h2>Reach without recognition</h2>
+  <div class="grid">
+    <div class="card"><h3>Paid · «Se vende» (Meta, Dec 1–3)</h3>
+      <div class="funnel"><div><b>526</b><span>impressions</span></div><div><b>5</b><span>clicks</span></div><div><b>9</b><span>real visitors</span></div><div><b>1</b><span>read the photo step</span></div><div class="zero"><b>0</b><span>Puestos opened</span></div></div>
+      <p class="small">MXN 45 of 140 spent, almost all on one card (f-pasele). 60 more "visitors" on Dec 1 were Meta's ad-review browsers, already excluded by tally. Too little to judge creatives; enough to say the drop is <b>after</b> the click: people land, don't recognise what this is, and leave.</p></div>
+    <div class="card"><h3>Organic · FB, IG, TikTok (since Dec 1)</h3>
+      <div class="funnel"><div><b>3</b><span>visitors from social</span></div><div class="zero"><b>0</b><span>Puestos opened</span></div><div><b>11</b><span>posts in Buffer, to Dec 6</span></div></div>
+      <p>Loaded by hand once a week, so the queue ran out every Saturday. Buffer's free plan holds 10 per <b>channel</b> (not per account), and feeder now tops it up every 30 minutes, so the weekly cliff is gone.</p></div>
+    <div class="card"><h3>The product already has a barrio</h3>
+      <p>miyagisanchez.com/mx opens on «Lo que tu barrio vende, compra y recomienda»: <b>119 public listings and 38 shops</b> in the sitemap, «Recién llegado al barrio», a Vecindario page, categories (arte 41, moda 34, otros 17, hogar 14, servicios 11). That's the proof the campaign points at: people can see others already selling.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">02 · The market, and what the others actually run</span>
+  <h2>The classifieds slot is empty</h2>
+  <div class="grid">
+    <div class="card"><h3>Segundamano is gone</h3><p>Started as a printed classifieds paper in 1987, went digital in 2012, and closed in Mexico in 2023 after a 31% drop in visits. Vivanuncios is now mostly real estate. The generalist «compro, vendo, cambio» brand that everyone over 30 remembers has no heir, except Facebook Marketplace, which nobody loves.</p></div>
+    <div class="card"><h3>Facebook Marketplace owns the habit, not the love</h3><p>Every seller knows «¿sigue disponible?», the lowballers and the ghosting. That pain is already our llama series and the f-sigue card. Marketplace has no shop, no link of your own, no rentals by date, no orders.</p></div>
+    <div class="card"><h3>GoTrendier just walked into our lane</h3><p>Since Nov 5 its Mexican ads sell <b>home goods and entertainment</b>, not only fashion, with "upload a photo, set your price, 0% commission". The same promise as ours, word for word. So <b>0% is no moat</b> (we already decided it's small print), and «one photo» needs a face people remember. Ours: the barrio.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Their ads, live in Meta's Ad Library (Mexico, 2 Dec)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Advertiser</th><th>What the ad says (paraphrased)</th><th>For us</th></tr></thead>
+    <tbody>
+    <tr><td>GoTrendier</td><td>Turn the books, games and home things you don't use into money: photo, price, 0% commission. Video, app install.</td><td><span class="tag avoid">avoid</span> leading with 0% or "money". <span class="tag copy">copy</span> naming the specific objects in the house.</td></tr>
+    <tr><td>GoTrendier</td><td>Travel, go out, enjoy with the extra money from selling. 8–20 s videos.</td><td><span class="tag twist">twist</span> the money is never the hero for us; the object's farewell is (b-caminadora, b-intercambio).</td></tr>
+    <tr><td>Green Monkey</td><td>What you no longer use could be what your neighbour was looking for. Christmas version: give it a second life.</td><td><span class="tag copy">copy</span> the neighbour. It's our «Tu vecino lo anda buscando» (b-vecino) and «Recién llegado al barrio».</td></tr>
+    <tr><td>Metales Reciclables Villarreal</td><td>This week's price per kilo for copper, aluminium, iron; weighed in front of you, cash on the spot.</td><td><span class="tag copy">copy</span> radical transparency: «Súper Puesto» lists exactly what's free (l-super). <span class="tag twist">twist</span> the scrap truck sets the price; in your Puesto you do (b-fierro).</td></tr>
+    <tr><td>Estrenon, Troquer, Casa Roma</td><td>We buy what you don't use; book an appointment; paid on the spot.</td><td><span class="tag avoid">avoid</span> we're not a buyer. You keep the price and the buyer.</td></tr>
+    <tr><td>Pop Culture Bazar</td><td>Christmas bazaar: swap, sell, find treasures; one Sunday in Guadalajara.</td><td><span class="tag copy">copy</span> the event poster. That's literally the barda format: the sale as a party.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">03 · The idea</span>
+  <h2>Volvió el clasificado</h2>
+  <p class="quote">«Volvió… y en forma de Puesto.»</p>
+  <p>The line borrows the rhythm of the "came back in the shape of…" meme everybody in Latin America has shared, without using any show's images or names. It does three jobs at once: nostalgia (the clasificado, «se vende, trato directo, informes»), the category in one word people already say («marketplace»), and the product («Puesto»).</p>
+  <div class="grid">
+    <div class="card"><h3>Why barda and lámina, now</h3><p>The paid ads are cartulinas. Organic in the two parked materials gives us the <b>material test the «Se vende» plan wanted, for free</b>: same promise, three materials. Whatever wins organically by 2× becomes the next paid ad, unchanged (the rule already in the organic README).</p></div>
+    <div class="card"><h3>The voice</h3><ul class="tight"><li>Every post names <b>one tool</b>: the photo that writes the ad, your price, the chat that answers, rentals by date, orders, one link.</li><li>0% only as small print. No collectibles. «Trato directo» everywhere.</li><li>The joke lands on the object, never the person.</li><li>Every caption ends on an action: open a Puesto, or look at what the barrio is selling.</li></ul></div>
+    <div class="card"><h3>See what others are doing</h3><p>Three Sundays are «Recién llegado al barrio» posts that send people to <b>/mx</b>, not to sign-up: more than 100 things already for sale, from neighbours. Seeing other people sell is the strongest nudge to sell. When we have sellers' OK, these become carousels of real listings.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">04 · Goals, written before launch · read on Jan 6</span>
+  <h2>One number: people posting their stuff</h2>
+  <p>North star: <b>Puestos opened with a first listing</b> (<code>puesto_first_listing</code>, the same outcome paid is judged on), from organic Facebook and Instagram, Dec 7 → Jan 5. tally campaigns <code>org-facebook</code> and <code>org-instagram</code> already count it; links carry <code>utm_campaign=barrio</code>.</p>
+  <div class="tw"><table class="target">
+    <thead><tr><th>Measure</th><th>Floor</th><th>Target</th><th>Why this number</th></tr></thead>
+    <tbody>
+      <tr><td><b>Puestos opened with a first listing</b></td><td>5</td><td>15</td><td>From 0 today. 15 at a ~10% visit→Puesto rate needs ~150 visitors.</td></tr>
+      <tr><td>Listings published by those Puestos</td><td>15</td><td>40</td><td>The free Puesto holds 15; a seller who posts 3 things is a seller.</td></tr>
+      <tr><td>Visitors from organic FB + IG</td><td>60</td><td>150</td><td>50 posts; ~3 visits a post is modest for a small page.</td></tr>
+      <tr><td>Visits to /mx from «Recién llegado»</td><td>20</td><td>60</td><td>Tells us whether "see what others sell" pulls.</td></tr>
+      <tr><td>Posts published on time</td><td>48 / 50</td><td>50 / 50</td><td>The feeder stress test: no gaps, no duplicates, nothing late.</td></tr>
+    </tbody></table></div>
+  <p>Decision on Jan 6: the 3 art pieces with the most visits per post become the paid ad set «Barrio» (barda vs lámina vs the cartulina winner, same promise, same budget).</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">05 · The art · 17 new + 2 approved cartulinas</span>
+  <h2>Painted on the barrio's walls</h2>
+  <p>Rendered from the same code as «Se vende» v2 (<code>campaign/barrio/render.html</code>), so it matches the paid ads' world. Nine bardas (four from the parked set) and eight láminas (four parked). Like the cartulinas, these are drawn briefs; a real rotulista on a real wall is still the best post of the month when it happens.</p>
+  <div class="gallery"><figure><img src="art/b-volvio.jpg" alt="Barda pintada: Volvió… y ahora en tu cel. El marketplace del barrio. Tómale foto y ponle precio. Gratis, trato directo." loading="lazy"><figcaption><code>b-volvio</code> · 2×</figcaption></figure>
+<figure><img src="art/l-volvio.jpg" alt="Lámina de puesto: Volvió el clasificado, en forma de Puesto. Foto, precio, trato directo." loading="lazy"><figcaption><code>l-volvio</code> · 1×</figcaption></figure>
+<figure><img src="art/b-sigue.jpg" alt="Barda pintada: ¿Sigue disponible? Sí, y tu Puesto contesta solo. Precio, fotos y apartado en un link." loading="lazy"><figcaption><code>b-sigue</code> · 1×</figcaption></figure>
+<figure><img src="art/l-anuncios.jpg" alt="Lámina de puesto: Se hacen anuncios al momento, con una sola foto." loading="lazy"><figcaption><code>l-anuncios</code> · 1×</figcaption></figure>
+<figure><img src="art/b-clasificado.jpg" alt="Barda pintada: Regresan los anuncios. Se vende: bici casi nueva. Trato directo, informes en mi Puesto. Ya no se paga por palabra." loading="lazy"><figcaption><code>b-clasificado</code> · 1×</figcaption></figure>
+<figure><img src="art/l-recien.jpg" alt="Lámina de puesto: Recién llegado al barrio. Lo que venden tus vecinos." loading="lazy"><figcaption><code>l-recien</code> · 3×</figcaption></figure>
+<figure><img src="art/l-rentas.jpg" alt="Lámina de puesto: Renta de sillas por fecha, y mesas, en un link." loading="lazy"><figcaption><code>l-rentas</code> · 1×</figcaption></figure>
+<figure><img src="art/b-intercambio.jpg" alt="Barda pintada de noche: Temporada de posadas. El regalo del intercambio que no era para ti. Sin preguntas, sin rencores." loading="lazy"><figcaption><code>b-intercambio</code> · 2×</figcaption></figure>
+<figure><img src="art/l-pedidos.jpg" alt="Lámina de puesto: Se toman pedidos, sobre pedido. Tarjeta, transferencia o efectivo." loading="lazy"><figcaption><code>l-pedidos</code> · 1×</figcaption></figure>
+<figure><img src="art/l-super.jpg" alt="Lámina de puesto: Súper Puesto, gratis. 15 cosas y 10 fotos con IA al mes." loading="lazy"><figcaption><code>l-super</code> · 2×</figcaption></figure>
+<figure><img src="art/b-aguinaldo.jpg" alt="Barda pintada: Gran venta de aguinaldo. Lo que ya no usas, que alguien más lo estrene. Posadas, del 14 al 24." loading="lazy"><figcaption><code>b-aguinaldo</code> · 1×</figcaption></figure>
+<figure><img src="art/b-vecino.jpg" alt="Barda pintada de noche: Aviso a la colonia. Tu vecino lo anda buscando: eso que tienes en la azotea." loading="lazy"><figcaption><code>b-vecino</code> · 1×</figcaption></figure>
+<figure><img src="art/b-porsiacaso.jpg" alt="Barda pintada de noche: Feria anual del clóset. Se presenta la ropa de «por si acaso» (el acaso nunca llegó)." loading="lazy"><figcaption><code>b-porsiacaso</code> · 1×</figcaption></figure>
+<figure><img src="art/l-joven.jpg" alt="Lámina de puesto: ¿Qué va a vender, joven? Pásele. Tómele foto y póngale precio." loading="lazy"><figcaption><code>l-joven</code> · 1×</figcaption></figure>
+<figure><img src="art/b-fierro.jpg" alt="Barda pintada: Se compran colchones, tambores, refrigeradores… Mejor véndalo usted, y póngale usted el precio." loading="lazy"><figcaption><code>b-fierro</code> · 1×</figcaption></figure>
+<figure><img src="art/l-tiliches.jpg" alt="Lámina de puesto: Gran remate del cuarto de tiliches, todo con una foto." loading="lazy"><figcaption><code>l-tiliches</code> · 2×</figcaption></figure>
+<figure><img src="art/b-caminadora.jpg" alt="Barda pintada: Gran baile de despedida de la caminadora, tres años de perchero. Se presenta en tu Puesto, entrada libre." loading="lazy"><figcaption><code>b-caminadora</code> · 1×</figcaption></figure>
+<figure><img src="../se-vende/creatives/f-pesas-4x5.jpg" alt="Cartulina: Pesas casi nuevas." loading="lazy"><figcaption><code>f-pesas</code> · 1×</figcaption></figure>
+<figure><img src="../se-vende/creatives/f-bici-4x5.jpg" alt="Cartulina: Bici casi nueva." loading="lazy"><figcaption><code>f-bici</code> · 1×</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">06 · The calendar · Facebook 12:30 · Instagram 13:00 · Reels keep 19:00</span>
+  <h2>Every day, Dec 7 → Jan 5</h2>
+  <p>No sales posts on Dec 12 (Guadalupe), Dec 24–25 or Dec 31 – Jan 1, the calendar the organic README already set. Arc: <b>Volvió</b> (Dec 7–11) → <b>posadas and aguinaldo</b> (Dec 13–23: rentals, orders, the intercambio gift) → <b>el regalo de tu tía, the tiliches</b> (Dec 26–30) → <b>propósitos</b> (Jan 2–5: the caminadora, pesas, bici). Posts marked <i style="color:var(--warn);font-style:normal;font-weight:600">dated</i> are skipped rather than posted late.</p>
+  <div id="cal"><article class="post"><img src="art/b-volvio.jpg" alt="Barda pintada: Volvió… y ahora en tu cel. El marketplace del barrio. Tómale foto y ponle precio. Gratis, trato directo." loading="lazy">
+      <div><div class="pm"><b>lun 7 dic</b><span>BR-01 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Volvió el marketplace del barrio. Y ahora cabe en tu cel.
+
+Tómale foto a lo que ya no usas, el anuncio se escribe solo y tú pones el precio. Tratas directo con quien te compra, como siempre se ha hecho en la colonia.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Volvió el marketplace del barrio. Y ahora cabe en tu cel.
+
+Tómale foto a lo que ya no usas, el anuncio se escribe solo y tú pones el precio. Tratas directo con quien te compra, como siempre se ha hecho en la colonia.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-01</p></details></div></article>
+<article class="post"><img src="art/l-volvio.jpg" alt="Lámina de puesto: Volvió el clasificado, en forma de Puesto. Foto, precio, trato directo." loading="lazy">
+      <div><div class="pm"><b>mar 8 dic</b><span>BR-02 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">¿Te acuerdas de cuando los anuncios se pagaban por palabra y se buscaban en el periódico?
+
+Volvió el clasificado… y en forma de Puesto: una foto, tu precio y trato directo. El anuncio se escribe solo y tu Puesto queda en un link para compartir.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">¿Te acuerdas de cuando los anuncios se pagaban por palabra y se buscaban en el periódico?
+
+Volvió el clasificado… y en forma de Puesto: una foto, tu precio y trato directo. El anuncio se escribe solo y tu Puesto queda en un link para compartir.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-02</p></details></div></article>
+<article class="post"><img src="art/b-sigue.jpg" alt="Barda pintada: ¿Sigue disponible? Sí, y tu Puesto contesta solo. Precio, fotos y apartado en un link." loading="lazy">
+      <div><div class="pm"><b>mié 9 dic</b><span>BR-03 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">¿Sigue disponible?
+¿Sigue disponible?
+¿Sigue disponible?
+
+Tu Puesto contesta lo que ya está en tu anuncio: si sigue disponible, cuánto cuesta y cómo se aparta. Incluye 30 respuestas al mes, aunque te escriban de madrugada.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">¿Sigue disponible?
+¿Sigue disponible?
+¿Sigue disponible?
+
+Tu Puesto contesta lo que ya está en tu anuncio: si sigue disponible, cuánto cuesta y cómo se aparta. Incluye 30 respuestas al mes, aunque te escriban de madrugada.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-sigue&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-03</p></details></div></article>
+<article class="post"><img src="art/l-anuncios.jpg" alt="Lámina de puesto: Se hacen anuncios al momento, con una sola foto." loading="lazy">
+      <div><div class="pm"><b>jue 10 dic</b><span>BR-04 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Se hacen anuncios al momento.
+
+Le tomas foto a lo que vendes y sale el anuncio con título y descripción. Lo revisas, le pones precio y listo.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Se hacen anuncios al momento.
+
+Le tomas foto a lo que vendes y sale el anuncio con título y descripción. Lo revisas, le pones precio y listo.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-04</p></details></div></article>
+<article class="post"><img src="art/b-clasificado.jpg" alt="Barda pintada: Regresan los anuncios. Se vende: bici casi nueva. Trato directo, informes en mi Puesto. Ya no se paga por palabra." loading="lazy">
+      <div><div class="pm"><b>vie 11 dic</b><span>BR-05 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Se vende: bici casi nueva. Trato directo. Informes en mi Puesto.
+
+Así se anunciaba todo, y así sigue funcionando. Nada más que ahora no pagas por palabra: tómale foto, el anuncio se escribe solo y lo compartes con un link.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Se vende: bici casi nueva. Trato directo. Informes en mi Puesto.
+
+Así se anunciaba todo, y así sigue funcionando. Nada más que ahora no pagas por palabra: tómale foto, el anuncio se escribe solo y lo compartes con un link.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-bici&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-05</p></details></div></article>
+<article class="post"><img src="art/l-recien.jpg" alt="Lámina de puesto: Recién llegado al barrio. Lo que venden tus vecinos." loading="lazy">
+      <div><div class="pm"><b>dom 13 dic</b><span>BR-06 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Recién llegado al barrio: ya hay más de 100 cosas publicadas en Miyagi Sánchez, de ropa y arte a servicios y cosas para la casa.
+
+Date una vuelta por lo que venden tus vecinos. Y si tienes algo que ya no usas, ponle precio tú también.
+
+Date una vuelta: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Recién llegado al barrio: ya hay más de 100 cosas publicadas en Miyagi Sánchez, de ropa y arte a servicios y cosas para la casa.
+
+Date una vuelta por lo que venden tus vecinos. Y si tienes algo que ya no usas, ponle precio tú también.
+
+Date una vuelta: https://miyagisanchez.com/mx?utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-06</p></details></div></article>
+<article class="post"><img src="art/l-rentas.jpg" alt="Lámina de puesto: Renta de sillas por fecha, y mesas, en un link." loading="lazy">
+      <div><div class="pm"><b>lun 14 dic</b><span>BR-07 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">¿Rentas sillas y mesas? En diciembre todos te escriben al mismo tiempo.
+
+En tu Puesto rentas por fecha: tus fechas y tus precios en un solo link, para que nadie te pregunte lo mismo veinte veces.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">¿Rentas sillas y mesas? En diciembre todos te escriben al mismo tiempo.
+
+En tu Puesto rentas por fecha: tus fechas y tus precios en un solo link, para que nadie te pregunte lo mismo veinte veces.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-cuarenta&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-07</p></details></div></article>
+<article class="post"><img src="art/b-intercambio.jpg" alt="Barda pintada de noche: Temporada de posadas. El regalo del intercambio que no era para ti. Sin preguntas, sin rencores." loading="lazy">
+      <div><div class="pm"><b>mar 15 dic</b><span>BR-08 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">La taza, la bufanda, el tercer termo del año. A alguien le va a encantar.
+
+Tómale foto, el anuncio se escribe solo y que lo estrene alguien más. Sin preguntas, sin rencores.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">La taza, la bufanda, el tercer termo del año. A alguien le va a encantar.
+
+Tómale foto, el anuncio se escribe solo y que lo estrene alguien más. Sin preguntas, sin rencores.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-nolopones&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-08</p></details></div></article>
+<article class="post"><img src="art/l-pedidos.jpg" alt="Lámina de puesto: Se toman pedidos, sobre pedido. Tarjeta, transferencia o efectivo." loading="lazy">
+      <div><div class="pm"><b>mié 16 dic</b><span>BR-09 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Pasteles, piñatas, playeras, arreglos: si trabajas sobre pedido, tu Puesto toma el pedido.
+
+Publicas lo que haces, te piden la fecha y te pagan con tarjeta, transferencia o efectivo.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Pasteles, piñatas, playeras, arreglos: si trabajas sobre pedido, tu Puesto toma el pedido.
+
+Publicas lo que haces, te piden la fecha y te pagan con tarjeta, transferencia o efectivo.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-09</p></details></div></article>
+<article class="post"><img src="art/l-super.jpg" alt="Lámina de puesto: Súper Puesto, gratis. 15 cosas y 10 fotos con IA al mes." loading="lazy">
+      <div><div class="pm"><b>jue 17 dic</b><span>BR-10 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Lo que incluye tu Puesto, sin letras chiquitas:
+
+· Hasta 15 cosas publicadas
+· 10 fotos con IA al mes
+· 30 respuestas automáticas al mes
+· Vender, rentar por fecha o tomar pedidos
+· Cobrar con tarjeta, transferencia o efectivo
+
+Gratis, y sin comisión.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Lo que incluye tu Puesto, sin letras chiquitas:
+
+· Hasta 15 cosas publicadas
+· 10 fotos con IA al mes
+· 30 respuestas automáticas al mes
+· Vender, rentar por fecha o tomar pedidos
+· Cobrar con tarjeta, transferencia o efectivo
+
+Gratis, y sin comisión.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-10</p></details></div></article>
+<article class="post"><img src="art/b-aguinaldo.jpg" alt="Barda pintada: Gran venta de aguinaldo. Lo que ya no usas, que alguien más lo estrene. Posadas, del 14 al 24." loading="lazy">
+      <div><div class="pm"><b>vie 18 dic</b><span>BR-11 · FB 12:30 · IG 13:00 · <i>dated</i></span></div>
+      <p class="cap">Ya viene el aguinaldo y en las posadas todos andan buscando algo.
+
+Eso que ya no usas puede ser justo lo que alguien quiere estrenar. Tómale foto, ponle precio y comparte el link en el grupo de la familia.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Ya viene el aguinaldo y en las posadas todos andan buscando algo.
+
+Eso que ya no usas puede ser justo lo que alguien quiere estrenar. Tómale foto, ponle precio y comparte el link en el grupo de la familia.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-tiliches&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-11</p></details></div></article>
+<article class="post"><img src="art/b-vecino.jpg" alt="Barda pintada de noche: Aviso a la colonia. Tu vecino lo anda buscando: eso que tienes en la azotea." loading="lazy">
+      <div><div class="pm"><b>sáb 19 dic</b><span>BR-12 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Aviso a la colonia: eso que tienes en la azotea, alguien de tu barrio lo anda buscando.
+
+Publícalo en tu Puesto con una foto y comparte el link en el grupo de la colonia. Trato directo, entre vecinos.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Aviso a la colonia: eso que tienes en la azotea, alguien de tu barrio lo anda buscando.
+
+Publícalo en tu Puesto con una foto y comparte el link en el grupo de la colonia. Trato directo, entre vecinos.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-tiliches&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-12</p></details></div></article>
+<article class="post"><img src="art/l-recien.jpg" alt="Lámina de puesto: Recién llegado al barrio. Lo que venden tus vecinos." loading="lazy">
+      <div><div class="pm"><b>dom 20 dic</b><span>BR-13 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Lo nuevo de la semana en el barrio: ropa, arte, cosas para la casa y servicios de gente de aquí.
+
+Date una vuelta. Y si te sobra algo, súbelo tú también.
+
+Date una vuelta: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Lo nuevo de la semana en el barrio: ropa, arte, cosas para la casa y servicios de gente de aquí.
+
+Date una vuelta. Y si te sobra algo, súbelo tú también.
+
+Date una vuelta: https://miyagisanchez.com/mx?utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-13</p></details></div></article>
+<article class="post"><img src="art/b-porsiacaso.jpg" alt="Barda pintada de noche: Feria anual del clóset. Se presenta la ropa de «por si acaso» (el acaso nunca llegó)." loading="lazy">
+      <div><div class="pm"><b>lun 21 dic</b><span>BR-14 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Esa ropa que guardas por si acaso lleva años esperando.
+
+Tómale foto, el anuncio se escribe solo y que la estrene alguien más.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Esa ropa que guardas por si acaso lleva años esperando.
+
+Tómale foto, el anuncio se escribe solo y que la estrene alguien más.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-nolopones&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-14</p></details></div></article>
+<article class="post"><img src="art/l-joven.jpg" alt="Lámina de puesto: ¿Qué va a vender, joven? Pásele. Tómele foto y póngale precio." loading="lazy">
+      <div><div class="pm"><b>mar 22 dic</b><span>BR-15 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">¿Qué va a vender, joven? Pásele.
+
+Tómele foto a lo que ya no usa, póngale precio y el anuncio se escribe solo. Abrir su Puesto no cuesta.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">¿Qué va a vender, joven? Pásele.
+
+Tómele foto a lo que ya no usa, póngale precio y el anuncio se escribe solo. Abrir su Puesto no cuesta.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-15</p></details></div></article>
+<article class="post"><img src="art/b-fierro.jpg" alt="Barda pintada: Se compran colchones, tambores, refrigeradores… Mejor véndalo usted, y póngale usted el precio." loading="lazy">
+      <div><div class="pm"><b>mié 23 dic</b><span>BR-16 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Al del fierro viejo le das el refri por lo que él diga.
+
+En tu Puesto le tomas foto, el anuncio se escribe solo y el precio lo pones tú. La entrega la acuerdas con quien te compre.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Al del fierro viejo le das el refri por lo que él diga.
+
+En tu Puesto le tomas foto, el anuncio se escribe solo y el precio lo pones tú. La entrega la acuerdas con quien te compre.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-tiliches&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-16</p></details></div></article>
+<article class="post"><img src="art/l-tiliches.jpg" alt="Lámina de puesto: Gran remate del cuarto de tiliches, todo con una foto." loading="lazy">
+      <div><div class="pm"><b>sáb 26 dic</b><span>BR-17 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Ese cuarto donde va todo lo que «luego vemos». Y después de Navidad, un poquito más lleno.
+
+Tómale foto a cada cosa, el anuncio se escribe solo y que se vaya vaciando.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Ese cuarto donde va todo lo que «luego vemos». Y después de Navidad, un poquito más lleno.
+
+Tómale foto a cada cosa, el anuncio se escribe solo y que se vaya vaciando.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-tiliches&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-17</p></details></div></article>
+<article class="post"><img src="art/b-intercambio.jpg" alt="Barda pintada de noche: Temporada de posadas. El regalo del intercambio que no era para ti. Sin preguntas, sin rencores." loading="lazy">
+      <div><div class="pm"><b>dom 27 dic</b><span>BR-18 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Ya pasó el intercambio. Si el regalo no era para ti, a alguien más le va a encantar.
+
+Tómale foto y ponle precio. Sin preguntas, sin rencores.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Ya pasó el intercambio. Si el regalo no era para ti, a alguien más le va a encantar.
+
+Tómale foto y ponle precio. Sin preguntas, sin rencores.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-nolopones&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-18</p></details></div></article>
+<article class="post"><img src="art/b-volvio.jpg" alt="Barda pintada: Volvió… y ahora en tu cel. El marketplace del barrio. Tómale foto y ponle precio. Gratis, trato directo." loading="lazy">
+      <div><div class="pm"><b>lun 28 dic</b><span>BR-19 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Si ya vendías en el grupo de la colonia, en el tianguis o en el periódico, esto te va a sonar: una foto, tu precio, trato directo.
+
+Volvió el marketplace del barrio, y ahora tienes tu propio Puesto con link.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Si ya vendías en el grupo de la colonia, en el tianguis o en el periódico, esto te va a sonar: una foto, tu precio, trato directo.
+
+Volvió el marketplace del barrio, y ahora tienes tu propio Puesto con link.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-19</p></details></div></article>
+<article class="post"><img src="art/l-recien.jpg" alt="Lámina de puesto: Recién llegado al barrio. Lo que venden tus vecinos." loading="lazy">
+      <div><div class="pm"><b>mar 29 dic</b><span>BR-20 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Esta semana también llegaron cosas nuevas al barrio. Mira lo que venden tus vecinos y pon tu Puesto junto al suyo.
+
+Date una vuelta: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Esta semana también llegaron cosas nuevas al barrio. Mira lo que venden tus vecinos y pon tu Puesto junto al suyo.
+
+Date una vuelta: https://miyagisanchez.com/mx?utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-20</p></details></div></article>
+<article class="post"><img src="art/l-super.jpg" alt="Lámina de puesto: Súper Puesto, gratis. 15 cosas y 10 fotos con IA al mes." loading="lazy">
+      <div><div class="pm"><b>mié 30 dic</b><span>BR-21 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Gratis de verdad: 15 cosas publicadas, 10 fotos con IA y 30 respuestas automáticas al mes.
+
+Vende, renta por fecha o toma pedidos desde un solo link.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Gratis de verdad: 15 cosas publicadas, 10 fotos con IA y 30 respuestas automáticas al mes.
+
+Vende, renta por fecha o toma pedidos desde un solo link.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pasele&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-21</p></details></div></article>
+<article class="post"><img src="art/b-caminadora.jpg" alt="Barda pintada: Gran baile de despedida de la caminadora, tres años de perchero. Se presenta en tu Puesto, entrada libre." loading="lazy">
+      <div><div class="pm"><b>sáb 2 ene</b><span>BR-22 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Tres años de perchero merecen una despedida digna.
+
+Si este año no la vas a usar, que se la lleve alguien que sí va a correr. Tómale foto y el anuncio se escribe solo.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Tres años de perchero merecen una despedida digna.
+
+Si este año no la vas a usar, que se la lleve alguien que sí va a correr. Tómale foto y el anuncio se escribe solo.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-caminadora&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-22</p></details></div></article>
+<article class="post"><img src="art/l-tiliches.jpg" alt="Lámina de puesto: Gran remate del cuarto de tiliches, todo con una foto." loading="lazy">
+      <div><div class="pm"><b>dom 3 ene</b><span>BR-23 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Año nuevo, cuarto nuevo. Gran remate del cuarto de tiliches: una foto por cosa y tu precio.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Año nuevo, cuarto nuevo. Gran remate del cuarto de tiliches: una foto por cosa y tu precio.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-tiliches&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-23</p></details></div></article>
+<article class="post"><img src="../se-vende/creatives/f-pesas-4x5.jpg" alt="Cartulina: Pesas casi nuevas." loading="lazy">
+      <div><div class="pm"><b>lun 4 ene</b><span>BR-24 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">Pesas, barras, discos, bancos. Pesan demasiado para tenerlas de adorno.
+
+Tómales foto, publica y quedan a la venta hoy.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">Pesas, barras, discos, bancos. Pesan demasiado para tenerlas de adorno.
+
+Tómales foto, publica y quedan a la venta hoy.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-pesas&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-24</p></details></div></article>
+<article class="post"><img src="../se-vende/creatives/f-bici-4x5.jpg" alt="Cartulina: Bici casi nueva." loading="lazy">
+      <div><div class="pm"><b>mar 5 ene</b><span>BR-25 · FB 12:30 · IG 13:00</span></div>
+      <p class="cap">La compraste con todas las ganas y lleva dos años colgada en el patio.
+
+Tómale foto, el anuncio se escribe solo y que la estrene alguien con más ganas.
+
+Abre tu Puesto gratis: link en el perfil.</p>
+      <details><summary>Facebook text</summary><p class="cap">La compraste con todas las ganas y lleva dos años colgada en el patio.
+
+Tómale foto, el anuncio se escribe solo y que la estrene alguien con más ganas.
+
+Abre tu Puesto gratis: https://miyagisanchez.com/puesto?card=f-bici&amp;utm_source=facebook&amp;utm_medium=organic&amp;utm_campaign=barrio&amp;utm_content=br-25</p></details></div></article></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">07 · What changes in the schedule</span>
+  <h2>From a weekly cliff to a drip</h2>
+  <div class="grid">
+    <div class="card"><h3>Facebook + Instagram → feeder</h3><p>From Dec 7, feeder queues this calendar as room frees up (9 per channel, 1 kept for posts by hand). The current 11 posts to Dec 6 stay as they are. Instagram goes from 3 a week to daily; Facebook stays daily.</p></div>
+    <div class="card"><h3>TikTok + Reels → still by hand</h3><p>The llama series (E05–E08 still to write) keeps its 19:00 slot and its weekly load from <code>campaign/organico</code>. Next step if you want it: the llama episodes into a feeder campaign file too.</p></div>
+    <div class="card"><h3>Paid, when it comes back</h3><p>Re-run «Se vende» with a 4th ad set «Barrio» built from the organic winners. In paid copy, avoid «Marketplace» as a name (it's Meta's product name, and Meta's review may read it as implying we're them) and never name Segundamano (the brand still belongs to someone). Organic can say «el marketplace del barrio» freely.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">08 · Your calls</span>
+  <h2>Decisions</h2>
+  <ol class="ask">
+    <li><b>Approve the calendar and the art.</b> I commit the art to <code>MiyagiSanchez-Product</code> (Buffer reads it from GitHub raw, like today's creatives) and the calendar to feeder; Facebook and Instagram start Dec 7.</li>
+    <li><b>«Marketplace» in organic copy:</b> yes as I wrote it («el marketplace del barrio»), or keep it to «el clasificado»?</li>
+    <li><b>Real listings in posts:</b> may I ask 3–5 sellers for permission to feature their listing in a «Recién llegado» carousel?</li>
+    <li><b>The landing:</b> 9 people clicked and 0 opened a Puesto. A product look at <code>/puesto</code> (one photo → a live listing, before any account step) may matter more than any post. Worth a sprint?</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Sources: tally (<code>scripts/tally campaigns show se-vende</code>, 2 Dec) · Buffer via feeder's snapshot · miyagisanchez.com sitemap and /mx · Meta Ad Library, Mexico, active ads for "gotrendier" and the exact phrase "lo que ya no usas" (2 Dec 2026) ·
+  <a href="https://marketing4ecommerce.mx/segundamano-pionero-en-la-compra-y-venta-digital-anuncia-su-cierre-en-mexico/">Segundamano's closure (Marketing4eCommerce)</a> ·
+  <a href="https://www.xataka.com.mx/comercio-electronico/segundamano-se-va-mexico-uno-primeros-sitios-compra-venta-internet-finalizara-sus-operaciones-a-finales-marzo">Xataka México</a> ·
+  <a href="https://en.wikipedia.org/wiki/Segundamano">Segundamano (Wikipedia)</a> ·
+  <a href="https://www.tiendanube.com/mx/blog/gotrendier-mexico/">GoTrendier's fees (Tiendanube)</a>.
+  Built by <code>plan.py</code> + <code>page.py</code> in <code>campaign/barrio/</code>; the same data feeds feeder.
+</div></footer>
+</body>
+</html>

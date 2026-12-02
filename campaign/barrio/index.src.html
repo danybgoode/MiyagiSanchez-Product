@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace del barrio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Instrument+Sans:wght@400;500;600;700&family=Kaushan+Script&display=swap">
+<style>
+:root{
+  --bg:#E9E6DE; --card:#F7F5F0; --ink:#1B1A18; --ink2:#56524A; --line:#CFCAC0; --soft:#DEDAD0;
+  --pink:#D6145F; --teal:#16A39C; --blue:#1C4DA6; --red:#E2302D; --yellow:#FFD61F; --good:#1C7F47; --warn:#9A5B00;
+  --display:"Anton",Impact,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141413; --card:#1E1D1B; --ink:#EEEBE4; --ink2:#AAA59B; --line:#393733; --soft:#26251F;
+  --pink:#FF4D97; --teal:#3CC4CA; --blue:#7AA2FF; --red:#FF6B55; --good:#4FD08A; --warn:#F0B43C;}}
+:root[data-theme="dark"]{--bg:#141413; --card:#1E1D1B; --ink:#EEEBE4; --ink2:#AAA59B; --line:#393733; --soft:#26251F;
+  --pink:#FF4D97; --teal:#3CC4CA; --blue:#7AA2FF; --red:#FF6B55; --good:#4FD08A; --warn:#F0B43C;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 30px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+h1{font:400 clamp(44px,9vw,104px)/.92 var(--display);text-transform:uppercase;margin:10px 0 6px;letter-spacing:.005em}
+h1 em{font:400 .62em/1 "Kaushan Script",cursive;text-transform:none;color:var(--teal);display:block;margin-bottom:.1em}
+.lede{font-size:clamp(18px,2.2vw,22px);max-width:62ch;color:var(--ink2)}
+h2{font:400 clamp(30px,4.4vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 14px}
+h3{margin:0 0 6px;font-size:18px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.tldr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:26px}
+.tldr .card b{display:block;font:400 22px/1.05 var(--display);text-transform:uppercase;margin-bottom:6px}
+.big{font:400 46px/1 var(--display)}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}
+.funnel div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.funnel b{display:block;font:400 30px/1 var(--display)}
+.funnel span{font-size:12px;color:var(--ink2)}
+.funnel .zero b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.tw{overflow-x:auto}
+.tw table{min-width:680px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.copy{color:var(--good)} .avoid{color:var(--red)} .twist{color:var(--blue)}
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.gallery figure{margin:0} .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
+.gallery figcaption{font-size:12px;color:var(--ink2);margin-top:4px}
+.post{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.post img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.pm{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pm b{font:400 22px/1 var(--display);text-transform:uppercase}
+.pm span{font-size:13px;color:var(--ink2)} .pm i{color:var(--warn);font-style:normal;font-weight:600}
+.cap{white-space:pre-line;margin:6px 0 0;font-size:14.5px}
+details summary{cursor:pointer;color:var(--blue);font-size:13px;margin-top:6px}
+.week{font:400 24px/1 var(--display);text-transform:uppercase;margin:26px 0 4px;color:var(--pink)}
+.target td:nth-child(2),.target td:nth-child(3){font-weight:700;white-space:nowrap}
+.quote{border-left:4px solid var(--teal);padding:4px 0 4px 14px;margin:12px 0;font-size:18px}
+ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:3px 0}
+.ask li{margin:8px 0}
+a{color:var(--blue)}
+footer{padding:30px 0 60px;font-size:13px;color:var(--ink2)}
+code{font-size:.9em}
+@media (max-width:560px){.post{grid-template-columns:84px 1fr}.post img{width:84px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Miyagi Sánchez · organic campaign pitch · 2 Dec 2026 · Dec 7 → Jan 5</span>
+  <h1><em>Volvió… y en forma de Puesto</em>El marketplace del barrio</h1>
+  <p class="lede">The classifieds that every Mexican household grew up with are gone. The space they left is now Facebook Marketplace and a hundred WhatsApp groups. This campaign says it out loud: <b>the neighbourhood marketplace is back, and it fits in your phone.</b> One photo, your price, trato directo. Painted on a barda and an enamel lámina, because that's where the barrio has always advertised.</p>
+  <div class="tldr">
+    <div class="card"><b>What</b><!--N_POSTS--> posting days, <!--N_CH--> posts on Facebook + Instagram, 17 new pieces of art in the two parked styles (barda, lámina) plus 2 approved cartulinas. Every post sends people to post something or to look at what the neighbours already posted.</div>
+    <div class="card"><b>Why now</b>The paid test reached 526 people and opened 0 Puestos. Organic brought 3 visitors. Nobody yet knows what Miyagi is. Before spending more, the brand needs a story people already understand, and a page that looks alive.</div>
+    <div class="card"><b>The bet</b>Recognition beats features. «El clasificado volvió» lands in a second; «abre tu Puesto» doesn't. If organic opens 15 Puestos by Jan 5, the barda/lámina winners become the next paid ads.</div>
+    <div class="card"><b>Your call</b>Approve the calendar and the art, and I publish both: the art to the repo, the calendar to feeder. Facebook and Instagram start Dec 7; TikTok and Reels stay by hand.</div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <span class="eyebrow">01 · Where we stand</span>
+  <h2>Reach without recognition</h2>
+  <div class="grid">
+    <div class="card"><h3>Paid · «Se vende» (Meta, Dec 1–3)</h3>
+      <div class="funnel"><div><b>526</b><span>impressions</span></div><div><b>5</b><span>clicks</span></div><div><b>9</b><span>real visitors</span></div><div><b>1</b><span>read the photo step</span></div><div class="zero"><b>0</b><span>Puestos opened</span></div></div>
+      <p class="small">MXN 45 of 140 spent, almost all on one card (f-pasele). 60 more "visitors" on Dec 1 were Meta's ad-review browsers, already excluded by tally. Too little to judge creatives; enough to say the drop is <b>after</b> the click: people land, don't recognise what this is, and leave.</p></div>
+    <div class="card"><h3>Organic · FB, IG, TikTok (since Dec 1)</h3>
+      <div class="funnel"><div><b>3</b><span>visitors from social</span></div><div class="zero"><b>0</b><span>Puestos opened</span></div><div><b>11</b><span>posts in Buffer, to Dec 6</span></div></div>
+      <p>Loaded by hand once a week, so the queue ran out every Saturday. Buffer's free plan holds 10 per <b>channel</b> (not per account), and feeder now tops it up every 30 minutes, so the weekly cliff is gone.</p></div>
+    <div class="card"><h3>The product already has a barrio</h3>
+      <p>miyagisanchez.com/mx opens on «Lo que tu barrio vende, compra y recomienda»: <b>119 public listings and 38 shops</b> in the sitemap, «Recién llegado al barrio», a Vecindario page, categories (arte 41, moda 34, otros 17, hogar 14, servicios 11). That's the proof the campaign points at: people can see others already selling.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">02 · The market, and what the others actually run</span>
+  <h2>The classifieds slot is empty</h2>
+  <div class="grid">
+    <div class="card"><h3>Segundamano is gone</h3><p>Started as a printed classifieds paper in 1987, went digital in 2012, and closed in Mexico in 2023 after a 31% drop in visits. Vivanuncios is now mostly real estate. The generalist «compro, vendo, cambio» brand that everyone over 30 remembers has no heir, except Facebook Marketplace, which nobody loves.</p></div>
+    <div class="card"><h3>Facebook Marketplace owns the habit, not the love</h3><p>Every seller knows «¿sigue disponible?», the lowballers and the ghosting. That pain is already our llama series and the f-sigue card. Marketplace has no shop, no link of your own, no rentals by date, no orders.</p></div>
+    <div class="card"><h3>GoTrendier just walked into our lane</h3><p>Since Nov 5 its Mexican ads sell <b>home goods and entertainment</b>, not only fashion, with "upload a photo, set your price, 0% commission". The same promise as ours, word for word. So <b>0% is no moat</b> (we already decided it's small print), and «one photo» needs a face people remember. Ours: the barrio.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Their ads, live in Meta's Ad Library (Mexico, 2 Dec)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Advertiser</th><th>What the ad says (paraphrased)</th><th>For us</th></tr></thead>
+    <tbody>
+    <tr><td>GoTrendier</td><td>Turn the books, games and home things you don't use into money: photo, price, 0% commission. Video, app install.</td><td><span class="tag avoid">avoid</span> leading with 0% or "money". <span class="tag copy">copy</span> naming the specific objects in the house.</td></tr>
+    <tr><td>GoTrendier</td><td>Travel, go out, enjoy with the extra money from selling. 8–20 s videos.</td><td><span class="tag twist">twist</span> the money is never the hero for us; the object's farewell is (b-caminadora, b-intercambio).</td></tr>
+    <tr><td>Green Monkey</td><td>What you no longer use could be what your neighbour was looking for. Christmas version: give it a second life.</td><td><span class="tag copy">copy</span> the neighbour. It's our «Tu vecino lo anda buscando» (b-vecino) and «Recién llegado al barrio».</td></tr>
+    <tr><td>Metales Reciclables Villarreal</td><td>This week's price per kilo for copper, aluminium, iron; weighed in front of you, cash on the spot.</td><td><span class="tag copy">copy</span> radical transparency: «Súper Puesto» lists exactly what's free (l-super). <span class="tag twist">twist</span> the scrap truck sets the price; in your Puesto you do (b-fierro).</td></tr>
+    <tr><td>Estrenon, Troquer, Casa Roma</td><td>We buy what you don't use; book an appointment; paid on the spot.</td><td><span class="tag avoid">avoid</span> we're not a buyer. You keep the price and the buyer.</td></tr>
+    <tr><td>Pop Culture Bazar</td><td>Christmas bazaar: swap, sell, find treasures; one Sunday in Guadalajara.</td><td><span class="tag copy">copy</span> the event poster. That's literally the barda format: the sale as a party.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">03 · The idea</span>
+  <h2>Volvió el clasificado</h2>
+  <p class="quote">«Volvió… y en forma de Puesto.»</p>
+  <p>The line borrows the rhythm of the "came back in the shape of…" meme everybody in Latin America has shared, without using any show's images or names. It does three jobs at once: nostalgia (the clasificado, «se vende, trato directo, informes»), the category in one word people already say («marketplace»), and the product («Puesto»).</p>
+  <div class="grid">
+    <div class="card"><h3>Why barda and lámina, now</h3><p>The paid ads are cartulinas. Organic in the two parked materials gives us the <b>material test the «Se vende» plan wanted, for free</b>: same promise, three materials. Whatever wins organically by 2× becomes the next paid ad, unchanged (the rule already in the organic README).</p></div>
+    <div class="card"><h3>The voice</h3><ul class="tight"><li>Every post names <b>one tool</b>: the photo that writes the ad, your price, the chat that answers, rentals by date, orders, one link.</li><li>0% only as small print. No collectibles. «Trato directo» everywhere.</li><li>The joke lands on the object, never the person.</li><li>Every caption ends on an action: open a Puesto, or look at what the barrio is selling.</li></ul></div>
+    <div class="card"><h3>See what others are doing</h3><p>Three Sundays are «Recién llegado al barrio» posts that send people to <b>/mx</b>, not to sign-up: more than 100 things already for sale, from neighbours. Seeing other people sell is the strongest nudge to sell. When we have sellers' OK, these become carousels of real listings.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">04 · Goals, written before launch · read on Jan 6</span>
+  <h2>One number: people posting their stuff</h2>
+  <p>North star: <b>Puestos opened with a first listing</b> (<code>puesto_first_listing</code>, the same outcome paid is judged on), from organic Facebook and Instagram, Dec 7 → Jan 5. tally campaigns <code>org-facebook</code> and <code>org-instagram</code> already count it; links carry <code>utm_campaign=barrio</code>.</p>
+  <div class="tw"><table class="target">
+    <thead><tr><th>Measure</th><th>Floor</th><th>Target</th><th>Why this number</th></tr></thead>
+    <tbody>
+      <tr><td><b>Puestos opened with a first listing</b></td><td>5</td><td>15</td><td>From 0 today. 15 at a ~10% visit→Puesto rate needs ~150 visitors.</td></tr>
+      <tr><td>Listings published by those Puestos</td><td>15</td><td>40</td><td>The free Puesto holds 15; a seller who posts 3 things is a seller.</td></tr>
+      <tr><td>Visitors from organic FB + IG</td><td>60</td><td>150</td><td>50 posts; ~3 visits a post is modest for a small page.</td></tr>
+      <tr><td>Visits to /mx from «Recién llegado»</td><td>20</td><td>60</td><td>Tells us whether "see what others sell" pulls.</td></tr>
+      <tr><td>Posts published on time</td><td>48 / 50</td><td>50 / 50</td><td>The feeder stress test: no gaps, no duplicates, nothing late.</td></tr>
+    </tbody></table></div>
+  <p>Decision on Jan 6: the 3 art pieces with the most visits per post become the paid ad set «Barrio» (barda vs lámina vs the cartulina winner, same promise, same budget).</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">05 · The art · 17 new + 2 approved cartulinas</span>
+  <h2>Painted on the barrio's walls</h2>
+  <p>Rendered from the same code as «Se vende» v2 (<code>campaign/barrio/render.html</code>), so it matches the paid ads' world. Nine bardas (four from the parked set) and eight láminas (four parked). Like the cartulinas, these are drawn briefs; a real rotulista on a real wall is still the best post of the month when it happens.</p>
+  <div class="gallery"><!--GALLERY--></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">06 · The calendar · Facebook 12:30 · Instagram 13:00 · Reels keep 19:00</span>
+  <h2>Every day, Dec 7 → Jan 5</h2>
+  <p>No sales posts on Dec 12 (Guadalupe), Dec 24–25 or Dec 31 – Jan 1, the calendar the organic README already set. Arc: <b>Volvió</b> (Dec 7–11) → <b>posadas and aguinaldo</b> (Dec 13–23: rentals, orders, the intercambio gift) → <b>el regalo de tu tía, the tiliches</b> (Dec 26–30) → <b>propósitos</b> (Jan 2–5: the caminadora, pesas, bici). Posts marked <i style="color:var(--warn);font-style:normal;font-weight:600">dated</i> are skipped rather than posted late.</p>
+  <div id="cal"><!--CALENDAR--></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">07 · What changes in the schedule</span>
+  <h2>From a weekly cliff to a drip</h2>
+  <div class="grid">
+    <div class="card"><h3>Facebook + Instagram → feeder</h3><p>From Dec 7, feeder queues this calendar as room frees up (9 per channel, 1 kept for posts by hand). The current 11 posts to Dec 6 stay as they are. Instagram goes from 3 a week to daily; Facebook stays daily.</p></div>
+    <div class="card"><h3>TikTok + Reels → still by hand</h3><p>The llama series (E05–E08 still to write) keeps its 19:00 slot and its weekly load from <code>campaign/organico</code>. Next step if you want it: the llama episodes into a feeder campaign file too.</p></div>
+    <div class="card"><h3>Paid, when it comes back</h3><p>Re-run «Se vende» with a 4th ad set «Barrio» built from the organic winners. In paid copy, avoid «Marketplace» as a name (it's Meta's product name, and Meta's review may read it as implying we're them) and never name Segundamano (the brand still belongs to someone). Organic can say «el marketplace del barrio» freely.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">08 · Your calls</span>
+  <h2>Decisions</h2>
+  <ol class="ask">
+    <li><b>Approve the calendar and the art.</b> I commit the art to <code>MiyagiSanchez-Product</code> (Buffer reads it from GitHub raw, like today's creatives) and the calendar to feeder; Facebook and Instagram start Dec 7.</li>
+    <li><b>«Marketplace» in organic copy:</b> yes as I wrote it («el marketplace del barrio»), or keep it to «el clasificado»?</li>
+    <li><b>Real listings in posts:</b> may I ask 3–5 sellers for permission to feature their listing in a «Recién llegado» carousel?</li>
+    <li><b>The landing:</b> 9 people clicked and 0 opened a Puesto. A product look at <code>/puesto</code> (one photo → a live listing, before any account step) may matter more than any post. Worth a sprint?</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Sources: tally (<code>scripts/tally campaigns show se-vende</code>, 2 Dec) · Buffer via feeder's snapshot · miyagisanchez.com sitemap and /mx · Meta Ad Library, Mexico, active ads for "gotrendier" and the exact phrase "lo que ya no usas" (2 Dec 2026) ·
+  <a href="https://marketing4ecommerce.mx/segundamano-pionero-en-la-compra-y-venta-digital-anuncia-su-cierre-en-mexico/">Segundamano's closure (Marketing4eCommerce)</a> ·
+  <a href="https://www.xataka.com.mx/comercio-electronico/segundamano-se-va-mexico-uno-primeros-sitios-compra-venta-internet-finalizara-sus-operaciones-a-finales-marzo">Xataka México</a> ·
+  <a href="https://en.wikipedia.org/wiki/Segundamano">Segundamano (Wikipedia)</a> ·
+  <a href="https://www.tiendanube.com/mx/blog/gotrendier-mexico/">GoTrendier's fees (Tiendanube)</a>.
+  Built by <code>plan.py</code> + <code>page.py</code> in <code>campaign/barrio/</code>; the same data feeds feeder.
+</div></footer>
+</body>
+</html>

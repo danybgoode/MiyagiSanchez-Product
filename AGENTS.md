@@ -3,6 +3,9 @@
 > **Read this before touching anything here.** It is auto-loaded by Codex and (via `CLAUDE.md`) by
 > Claude. Keep it SHORT — a file long enough to skim is a file nobody reads twice.
 
+> **Campaigns (paid or organic):** before launching, scheduling or reporting on one, read the checklist in the owner's
+> private `~/dobby/tally/retros/2026-12-02-campaigns-and-tracking.md`, and add what you learn there.
+
 ## What is this?
 
 The **root repo**: product docs, process, and the delivery toolchain. It ships no product code and has

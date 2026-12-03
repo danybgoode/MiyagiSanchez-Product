@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made by Somebody</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Lilita+One&family=Oswald:wght@600&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: quiet working document; the drawn posters carry all the boldness. */
+:root{--bg:#EDF1EE;--card:#FAFCFA;--ink:#14211B;--ink2:#4B5C53;--line:#C9D3CC;--soft:#DFE7E1;--green:#1C6B40;--onGreen:#fff;--red:#B3261E;--amber:#885200;--blue:#1F4E9C;
+--head:"Space Grotesk",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#19211D;--ink:#E7EFEA;--ink2:#A2B2A9;--line:#33403A;--soft:#222C27;--green:#5CC48A;--onGreen:#08160E;--red:#FF8A80;--amber:#F2B75C;--blue:#8DB4FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101613;--card:#19211D;--ink:#E7EFEA;--ink2:#A2B2A9;--line:#33403A;--soft:#222C27;--green:#5CC48A;--onGreen:#08160E;--red:#FF8A80;--amber:#F2B75C;--blue:#8DB4FF;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-block:12px}
+nav a{color:var(--ink2);text-decoration:none;white-space:nowrap;font-weight:600;font-size:14px}nav a:hover{color:var(--green)}
+header{padding:44px 0 36px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font:700 clamp(40px,7vw,76px)/.98 var(--head);letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(26px,3.6vw,38px)/1.1 var(--head);letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h3{font:700 18px/1.3 var(--head);margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:19px;color:var(--ink2)}.meta,small,.note{font-size:13.5px;color:var(--ink2)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sub{margin-top:34px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.grid>*,.two>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}.pick{outline:2px solid var(--green)}
+ol.ans{padding-left:22px;margin:0;display:grid;gap:8px;max-width:70ch}ul{padding-left:20px;margin:6px 0 12px}li{margin:4px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:600px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--ink2);font-size:13px}#market td b,#plan td:first-child b{white-space:nowrap}#plan tr td:first-child b{white-space:normal}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}.ok{color:var(--green)}.no{color:var(--red)}.mid{color:var(--amber)}
+.bars{display:grid;gap:9px;margin:14px 0}.bar{display:grid;grid-template-columns:minmax(0,200px) 1fr 62px;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:16px;background:var(--green);border-radius:2px;min-width:2px}.bar.bad i{background:var(--red)}.bar b{font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px}.chips button[aria-pressed=true]{background:var(--green);color:var(--onGreen);border-color:var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.big{font:700 34px/1.1 var(--head);font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;font-size:14.5px;margin:8px 0}input[type=range]{width:100%;accent-color:var(--green)}input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100px}
+.letter{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;max-width:68ch}
+.ps{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.post{display:flex;flex-direction:column;gap:10px;min-width:0}.post .cap{white-space:pre-line;font-size:14.5px;margin:0}.post header{padding:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.dec{border:0;border-bottom:1px solid var(--line);padding:16px 0;margin:0}.dec legend{font:700 18px/1.35 var(--head);padding:0}.dec label{font-weight:500;display:flex;gap:10px;align-items:flex-start;margin:7px 0}.dec input{margin-top:5px;accent-color:var(--green)}
+.main{background:var(--green);color:var(--onGreen);border:0;border-radius:8px;padding:12px 20px;font-weight:700}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:90px}a{color:var(--blue)}
+/* posters (fixed colors: they are pictures) */
+.p{container-type:inline-size;aspect-ratio:4/5;width:100%;position:relative;overflow:hidden;border-radius:4px;color:#1b1b1b}
+.p *{box-sizing:border-box}
+.cork{background-color:#BF8D57;background-image:radial-gradient(#8f6234 1.1px,transparent 1.6px),radial-gradient(#dcb27c 1.3px,transparent 1.9px),radial-gradient(#a3733f 1px,transparent 1.5px);background-size:13px 17px,19px 13px,7px 11px;background-position:0 0,5px 7px,3px 2px}
+.sheet{position:absolute;inset:8% 10% 7%;background:#FCFBF4;box-shadow:0 1.2cqw 2.4cqw #0006;transform:rotate(var(--r,-1.4deg));display:flex;flex-direction:column;padding:8.5cqw 5cqw 0}
+.sheet:before{content:"";position:absolute;top:2.2cqw;left:50%;width:5cqw;height:5cqw;margin-left:-2.5cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d8f,#d02a1e 45%,#8c130b);box-shadow:.6cqw 1.4cqw 1.4cqw #0006}
+.sheet h4{font:400 var(--fs,17cqw)/.95 "Permanent Marker",cursive;margin:0 0 3cqw;text-align:center;}
+.sheet p{font:700 4.1cqw/1.35 "Courier Prime",monospace;white-space:pre-line;text-align:center;margin:auto 0;max-width:none}
+.tabs{display:flex;margin:2cqw -5cqw 0;border-top:.35cqw dashed #777;height:33cqw;flex:none}
+.tabs span{flex:1;border-right:.35cqw dashed #777;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;text-align:center;font:700 2.35cqw/1.25 "Courier Prime",monospace;white-space:nowrap}.tabs span:last-child{border:0}.tabs span.gone{background:#B98751;box-shadow:inset 0 1cqw 1cqw #0003;color:transparent}
+.dusk{background:linear-gradient(#23395B,#C9705A 62%,#F0B46E 78%,#2A2A2E 78%)}
+.mq{position:absolute;left:7%;right:7%;top:20%;border:2.2cqw solid #B4281E;background:#FFF9E4;box-shadow:0 0 12cqw #ffe9a866;padding:3cqw 1cqw}
+.mq b{display:block;font:600 10.4cqw/1 "Oswald",Impact,sans-serif;text-align:center;letter-spacing:.02em;border-bottom:.5cqw solid #bbb39a;padding:2cqw 0 1.6cqw;white-space:nowrap}.mq b:last-child{border:0}
+.cap2{position:absolute;left:24%;right:24%;top:10%;background:#B4281E;color:#FFF3C9;font:400 5.4cqw/1 "Lilita One",sans-serif;text-align:center;padding:2.6cqw 0;border-radius:3cqw 3cqw 0 0}
+.leg{position:absolute;top:60%;bottom:13%;width:3cqw;background:#3a3a40}
+.cat{background:#F3F5EC;color:#1D3A66;padding:7%;display:flex;flex-direction:column}
+.cat h4{font:700 9cqw/1 var(--head);margin:0;border-top:.8cqw solid;border-bottom:.3cqw solid;padding:2.6cqw 0}.cat svg{overflow:visible;flex:1;min-height:0;width:100%;stroke:#1D3A66;fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;margin:3cqw 0}
+.cat p{font:700 5cqw/1.25 "Courier Prime",monospace;margin:0;border-top:.3cqw solid;padding-top:2.6cqw;max-width:none}.cat small{font:700 3.1cqw/1.3 "Courier Prime",monospace;color:#1D3A66;margin-top:2cqw}
+.show{background:#FBFAF3;box-shadow:inset 0 0 0 10px #CF2C23;padding:11% 8%;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.show b{font:400 23cqw/.92 "Lilita One",sans-serif;color:#CF2C23}.show i{font:400 10cqw/1.1 "Permanent Marker",cursive;color:#1A3F8F}.show u{text-decoration:none;font:400 29cqw/1 "Anton",sans-serif;color:#1A3F8F}
+.road{background:linear-gradient(#A9CDE4 52%,#7F9C52 52%)}.plank{position:absolute;left:10%;right:10%;background:repeating-linear-gradient(#F4EDD8 0 9cqw,#EBE1C6 9cqw 9.6cqw);border:.6cqw solid #8a7350;font:400 9.4cqw/1.1 "Permanent Marker",cursive;white-space:nowrap;text-align:center;padding:4cqw 1cqw;color:#2b3f2b}.stake{position:absolute;left:47%;width:6%;top:30%;bottom:8%;background:#8a6a42}
+.ph{background:#D8DFDA;border:2px dashed #8FA096;display:grid;place-items:center;text-align:center;padding:10%;color:#33453B;font-weight:600}
+.phone{width:100%;max-width:310px;margin:0 auto;border:9px solid #1E2420;border-radius:30px;background:#FBFAF6;color:#1B1D1A;overflow:hidden;font:13px/1.45 var(--body);box-shadow:0 10px 30px #0002}
+.phone .bar{height:22px;background:#1E2420}.phone .in{padding:16px 14px 20px;display:grid;gap:12px}
+.phone h5{font:700 24px/1.05 var(--head);margin:0;letter-spacing:-.02em}.phone .k{font:700 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6A6F69}
+.phone .btn{display:block;text-align:center;background:#1C6B40;color:#fff;border-radius:8px;padding:10px;font-weight:700}.phone .ghost{background:#fff;color:#1B1D1A;border:1px solid #CFD3CC}
+.phone .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.phone .box{border:1px solid #D8DBD4;border-radius:8px;padding:9px;background:#fff}.phone .tick{display:flex;gap:6px}.phone .tick:before{content:"✓";color:#1C6B40;font-weight:700}
+.phone .fld{border:1px solid #CFD3CC;border-radius:6px;padding:8px;color:#8A8F88;background:#fff}.phone .mini{max-width:120px;margin:0 auto}.phone .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.phone .tile{aspect-ratio:1;border-radius:6px;background:#DCD6C8;display:flex;align-items:flex-end;padding:5px;font-size:10.5px;font-weight:600}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.name{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.name .card b.n{font:700 30px/1 var(--head);display:block;margin-bottom:6px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero .p{max-width:330px}.bar{grid-template-columns:minmax(0,120px) 1fr 56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Sections"><div class="wrap"><a href="#market">Market</a><a href="#promise">Promise</a><a href="#door">Marketplace</a><a href="#idea">Campaign</a><a href="#booth">Free booth</a><a href="#wayin">Landing</a><a href="#sellers">First sellers</a><a href="#posts">Posts</a><a href="#features">Feature library</a><a href="#emails">Emails</a><a href="#seo">SEO</a><a href="#plan">Build plan</a><a href="#decide">Your decisions</a></div></nav>
+<header><div class="wrap hero"><div>
+<p class="meta">Miyagi Sánchez · US marketplace plan · 3 December 2026</p>
+<h1>Made by somebody</h1>
+<p class="lede">US makers are angry at Etsy this month over AI. We can win some of them if we put our promise in writing, fix the marketplace, and fill it by hand before we ask anyone to visit.</p>
+<ol class="ans">
+<li><b>Who:</b> people who make paper goods, ceramics, textiles, candles and wood pieces.</li>
+<li><b>Campaign:</b> a community corkboard with tear-off flyers. It does for the US what bardas and rótulos do for Mexico.</li>
+<li><b>Address:</b> keep <code>/us</code>. Make <code>us.miyagisanchez.com</code> a short link to it, not a separate site.</li>
+<li><b>Stale front page:</b> rotate it daily and automatically, one item per shop.</li>
+<li><b>Posts:</b> four a week from 14 December, on new English accounts.</li>
+<li><b>Way in:</b> a free <b>Booth</b>, the English name for the Puesto, at <code>/us/booth</code>.</li>
+</ol></div><div id="heroP"></div></div></header>
+<main>
+<section id="market"><div class="wrap"><h2>You read the complaints correctly, and they just got louder</h2>
+<p>Two complaints have merged. Buyers say Etsy is full of AI images and resold goods. Sellers are now upset about what Etsy may do with their work.</p>
+<div class="two sub"><div><h3>What happened</h3><div class="tw"><table style="min-width:420px"><tbody>
+<tr><td><b>22 Oct</b></td><td>Etsy announces new AI listing rules. Most listings need one unedited photo.</td></tr>
+<tr><td><b>Late Oct</b></td><td>New terms let Etsy and partners use member content to “develop, train, test and improve” AI.</td></tr>
+<tr><td><b>Nov</b></td><td>Long-running shops close in public. Cognitive Surplus leaves after 13 years and 67,000 sales, Aaron Millard after 11,200 sales.</td></tr>
+<tr><td><b>23 Nov</b></td><td>Etsy’s CEO says it won’t train AI to copy sellers’ products. Other training is still allowed.</td></tr>
+<tr><td><b>16 Dec</b></td><td>The revised terms take effect.</td></tr></tbody></table></div></div>
+<div><h3>What unhappy Etsy buyers complain about</h3><p class="note">73 of 264 substantial 1–3 star US Google Play reviews (17 Jun – 28 Aug 2026) said the catalog isn’t really handmade. One review can name several problems.</p><div class="bars" id="cbars"></div></div></div>
+<div class="grid sub">
+<div class="card"><h3>Etsy is still growing</h3><p>Last quarter its sales rose 8.8% and active sellers rose 6.5% to 5.8 million. No source counts how many left. We need 30 of them, so a small, vocal group is enough.</p></div>
+<div class="card"><h3>Good values didn’t save Goimagine</h3><p>The strictly handmade marketplace closed in March 2026. It said it couldn’t reach the scale it needed, and commentators blamed low buyer traffic. In 2023 its founder put running costs at about $40,000 a month. Buyers are the hard part.</p></div>
+<div class="card"><h3>Shoppers say they prefer human-made</h3><p>In a June survey of 1,017 US adults, 68% picked “made by humans” over an identical item at the same price. 10% picked “made with AI”. That is what people say, not what they buy.</p></div></div>
+<div class="two sub"><div><h3>Where else they can go</h3><div class="tw"><table style="min-width:440px"><thead><tr><th>Option</th><th>Cost to the seller</th><th>Position on AI</th></tr></thead><tbody>
+<tr><td>Mayhem Marketplace</td><td>$5 a month, no sale fee</td><td>AI-made items banned</td></tr><tr><td>Marmalade</td><td>Not published</td><td>No AI, no dropshipping. A directory that links to makers’ own shops.</td></tr><tr><td>Ko-fi shop</td><td>5% plus processing</td><td>Blocks AI training bots</td></tr><tr><td>Amazon Handmade</td><td>15%</td><td>Doesn’t say</td></tr><tr><td>Shopify</td><td>Monthly plan plus processing</td><td>Unclear on training</td></tr><tr><td><b>Miyagi Sánchez</b></td><td><b>Stripe’s fee only</b></td><td><b class="no">Says nothing today</b></td></tr></tbody></table></div><p class="note">A 23 November review of ten alternatives found none with a blanket written promise not to train AI. That is the gap. Re-check it before we claim to be first.</p></div>
+<div class="card"><h3>What a sale costs the maker</h3><label for="amt">Order total, shipping included: $<input id="amt" type="number" min="1" max="2000" value="40"></label><label><input type="checkbox" id="ads"> The buyer came from an Etsy ad (15%)</label><div class="fees"><div><div class="note">Etsy keeps</div><div class="big no" id="fe"></div></div><div><div class="note">Stripe keeps, on Miyagi Sánchez</div><div class="big ok" id="fm"></div></div></div><p class="note">Etsy: $0.20 + 6.5% + 3% + $0.25. Stripe: 2.9% + $0.30, US cards. Etsy’s own fee page refused our automated check, so a person must confirm it before any post uses these numbers.</p></div></div>
+</div></section>
+
+<section id="promise"><div class="wrap"><h2>The promise has to be true before we post it</h2>
+<p>This audience reads terms of service. Ours say nothing about who owns a seller’s photos or about AI, and our US seller page leads with “AI” as a selling point.</p>
+<div class="two sub"><div><h3>Draft promise for the US terms and a <code>/us/promise</code> page</h3><div class="letter">Your photos, your words and your designs stay yours.
+
+We use them to show and sell your work. We don’t train AI on them, we don’t sell them, and we don’t let a partner do either.
+
+Our AI tools are optional. If you use one, what you give it is used to make that one result for you.
+
+Everything on the US board was made, designed or found by a person. We take down AI-made art and dropshipped goods. If you report something, a person answers within two business days.
+
+If we ever change this, we’ll ask you first.</div><p class="note">Have a lawyer read this before it goes into the terms.</p></div>
+<div><h3>What has to change to make it true</h3><div class="tw"><table style="min-width:440px"><thead><tr><th>Today</th><th>Change</th></tr></thead><tbody>
+<tr><td>Two US shops, Concrete Garden Candles and Curated Basics, were imported and nobody has claimed them.</td><td>Get a yes from each, or take them down. We can’t promise consent with these up.</td></tr>
+<tr><td>Catalog text extraction goes through Google’s key-based Gemini API.</td><td>Move it to Vertex AI like the shop builder, and confirm in Google’s and TypeSafe’s contracts that our data isn’t used for training.</td></tr>
+<tr><td>The US page says “readable by Claude, Gemini, and ChatGPT”.</td><td>Replace it with the promise. Let each US shop choose whether AI assistants can read it.</td></tr>
+<tr><td>US pages show “Protected purchase”, but buyer protection is still “planned” on our roadmap.</td><td>Say “Pay the maker directly”.</td></tr>
+<tr><td>Anything published appears in the marketplace at once.</td><td>The shop still opens at once. A person looks before it joins the US board.</td></tr></tbody></table></div><p class="note"><code>robots.txt</code> already tells AI training crawlers to stay out, so part of the promise is already true.</p></div></div></div></section>
+
+<section id="door"><div class="wrap"><h2>The marketplace is hidden, heavy and nearly empty</h2>
+<p>You were right on all three. I measured the live site today.</p>
+<div class="grid sub"><div><h3>Hidden: we chose this</h3><p>On 11 November we decided the header would sell “your own shop” and the marketplace would move to the footer. The home page has one link to <code>/us</code>, near the bottom. On a phone, a theme button and the language switch squeeze the search box to almost nothing.</p></div>
+<div><h3>Heavy: full-size photos</h3><p><code>/us/l</code> sends seven original photos, 8.4 MB in all. The <code>/us</code> home already resizes its photos. The listings page never got that fix, in either country.</p></div>
+<div><h3>Stale: two causes</h3><p>Unpinned items drop out of the weekly picks after 14 days, and the last US import was on 21 August, so the US page has no picks at all. Mexico’s picks are hand-pinned and stay until someone moves them.</p></div></div>
+<div class="sub"><h3>Seconds until the page finishes loading, slow phone connection</h3><div class="bars" id="sbars"></div><p class="note">One run per page: 1.6 Mbps, 150 ms delay, processor slowed 4×. On fast desktop internet the same pages finish in 0.5 to 3.4 seconds, so you feel this most on a phone.</p></div>
+<h3 class="sub">Should it have its own subdomain?</h3><div class="grid">
+<div class="card pick"><span class="tag ok">Recommended</span><h3 style="margin-top:8px">Keep /us and open the door</h3><p>“Shop” and “Sell” side by side in every header. US visitors on the home page see a “Shop the US board” link. <code>us.miyagisanchez.com</code> forwards to <code>/us</code>, so flyers and bios get a short address.</p><p class="note">Keeps everything Google has already indexed. It’s a small change.</p></div>
+<div class="card"><h3>A real subdomain</h3><p>A separate site at <code>us.miyagisanchez.com</code>. Google accepts both setups and lists no ranking gain for a subdomain. We already use subdomains for sellers’ own shops, so sign-in, cart, sitemap and redirects would need rework.</p><p class="note">Worth it only if the US gets its own team or brand.</p></div>
+<div class="card"><h3>Marketplace on the home page</h3><p>The shop builder moves to <code>/sell</code>. This is the strongest signal that we’re a marketplace, but it changes the page our Mexico plan is built around.</p><p class="note">Look again when the US board has 30 real shops.</p></div></div>
+<p class="note sub">Don’t send visitors to a country automatically by location. Google advises against it because its crawler visits mostly from the US.</p>
+<div class="two sub"><div><h3>How the front page should rotate</h3><ul><li>Changes every morning, with no admin work.</li><li>Any live item with a photo and a price can appear, whatever its age.</li><li>One item per shop per day, and new shops go first.</li><li>Then whatever has gone longest without being shown.</li><li>You can still pin an item. Pins expire after 7 days.</li><li>Shelves fill themselves: New this week, Under $25, Paper, Clay, Cloth.</li></ul><p>The same rules work for Mexico.</p></div>
+<div class="card"><h3>How long before the page repeats itself?</h3><label for="sh">Shops: <output id="sho"></output></label><input type="range" id="sh" min="1" max="60" value="30"><label for="it">Items per shop: <output id="ito"></output></label><input type="range" id="it" min="1" max="20" value="8"><div class="big" id="days"></div><p class="note" id="daysn"></p><p class="note">Today the US has 7 items from 3 shops, and one of those shops is ours.</p></div></div>
+</div></section>
+
+<section id="idea"><div class="wrap"><h2>The US version of the barda is the corkboard</h2>
+<p>Every laundromat, coffee shop and library has one. It’s local, a bit funny, and obviously put there by a person. We can also print it and pin it up for real. Pick a style to see it.</p>
+<div class="chips" id="ic"></div><p id="iw"></p><div class="ps" id="ip"></div>
+<p class="note sub">No artwork names Etsy. We name it only in plain comparisons, with a source and a date.</p></div></section>
+
+
+<section id="booth"><div class="wrap"><h2>What the free US offer is called, and what it includes</h2>
+<p>In Mexico the free tier is the <b>Puesto</b>, a market stall. The US has no name for it, and in the code it isn’t a tier at all. A US shop gets no limits, but it is given Mexico’s 90-day Plan Negocio trial, a plan the US doesn’t sell. Our pages call it a “basic shop”, which suggests a paid one.</p>
+<div class="name sub" id="names"></div>
+<p class="note">The Spanish US page, <code>/us/vende</code>, can keep saying <b>Puesto</b>. Booth and Puesto mean the same thing, so the two languages tell one story.</p>
+<div class="two sub"><div><h3>What a free booth includes</h3><div class="tw"><table style="min-width:440px"><tbody id="benefits"></tbody></table></div>
+<p class="note">The note column says what has to happen before we can promise each line.</p></div>
+<div><h3>Founding booths: the first 30 makers</h3><ul><li>We set up your first 10 items with you, from your list, your photos or your current shop.</li><li>A “Founding booth” mark on your page, kept for good.</li><li>An early place in the daily front-page rotation.</li><li>One post about you on our accounts, which you approve first.</li></ul>
+<h3 class="sub">How many items?</h3><p>Etsy charges $0.20 per listing, so “unlimited” is a strong line for makers with big catalogs. The Mexican Puesto stops at 15. In the US, each booth costs us the AI help, not the items. That is already capped per month at the lower amounts (50 chat answers, 20 AI photos).</p>
+<p><b>Recommendation:</b> unlimited items, current AI amounts, no trial. If extras like your own domain ever cost money, the booth itself stays free.</p></div></div></div></section>
+
+<section id="wayin"><div class="wrap"><h2>How a maker gets in</h2>
+<p>A post, a flyer or an invitation leads to one page, <code>miyagisanchez.com/us/booth</code>. Printed flyers use the short <code>us.miyagisanchez.com</code>. Every link records which poster sent the maker, so the landing can show that poster again.</p>
+<h3 class="sub">From the poster to the first buyer, and what is built today</h3><ol class="steps" id="journey"></ol>
+<p class="note">The dashboard is the hidden problem. A maker signs up in English, then manages the shop in mostly Spanish screens.</p>
+<h3 class="sub">Three versions of the landing page</h3><p>Pick one to see it on a phone.</p><div class="chips" id="lc"></div><div class="two"><div id="lp"></div><div id="lx"></div></div></div></section>
+<section id="sellers"><div class="wrap"><h2>Find the first 30 shops by hand</h2>
+<p>The US has no shop run by a real outside merchant yet. Posts can’t fix that, but personal invitations can. A follower who lands on seven items won’t come back.</p>
+<div class="two sub"><div><h3>Who to write to, in order</h3><ol><li><b>Makers who said publicly that they’re leaving.</b> They already have a following and a reason.</li><li><b>Illustrators, card makers and printmakers.</b> Their work is the easiest for AI to copy, and it’s cheap to ship.</li><li><b>Latino makers in the US.</b> Our name and the Spanish page at <code>/us/vende</code> are an advantage nobody else on that list has.</li><li><b>Vendors at winter and spring craft fairs.</b> Fair websites often publish vendor lists.</li></ol>
+<h3 class="sub">What they get</h3><ul><li>We set up their first 10 items with them.</li><li>A “Founding shop” mark and an early place on the front page.</li><li>One post about them, approved by them.</li><li>They keep every other shop they have.</li></ul></div>
+<div><h3>The invitation</h3><div class="letter">Hi [name],
+
+I saw your post about closing your shop, and I’m sorry. [One true sentence about their work.]
+
+I run Miyagi Sánchez, a small marketplace that just opened in the US. We take no cut of your sales, the money goes to your own Stripe account, and our terms say we don’t train AI on your work: [link].
+
+We’re new here, and we don’t have many buyers yet. We’re looking for 30 makers to start with. Keep your own site. If you send me ten items, I’ll set them up with you.
+
+Would you like to see what your page would look like?
+
+Daniel</div><p class="note">Write to each person individually, 10 a day. Cold email in the US needs a postal address and a way to opt out. Send it only after the promise page is live.</p></div></div></div></section>
+
+<section id="posts"><div class="wrap"><h2>Four posts a week, with a reason for each</h2>
+<div class="tw"><table><thead><tr><th>Day</th><th>Format</th><th>Job</th><th>Who makes it</th></tr></thead><tbody><tr><td><b>Monday</b></td><td>Corkboard flyer</td><td>Says what we believe</td><td>Drawn from code, like the bardas</td></tr><tr><td><b>Wednesday</b></td><td>Roadside marquee</td><td>Gets shared</td><td>One line and a template</td></tr><tr><td><b>Friday</b></td><td>Catalog page</td><td>Shows one feature</td><td>Comes from the feature library</td></tr><tr><td><b>Saturday</b></td><td>New on the board</td><td>Shows a real maker</td><td>Their photos or a hands-only video, with a written yes</td></tr></tbody></table></div>
+<div class="grid sub"><div><h3>Instagram and Threads</h3><p>New US account in English. Daily Spanish posts run on the current one until 5 January, and mixing languages would hurt both. Threads is for conversations with makers.</p></div><div><h3>Pinterest</h3><p>This is the buyer channel. Pins keep bringing searches for months, while a feed post fades in days. Every live item becomes a pin, with the maker’s permission.</p></div><div><h3>TikTok and Reels, from January</h3><p>Hands making things, filmed by the makers. Start when five shops can send clips.</p></div></div>
+<p class="note sub">Our Buffer account allows three channels, and all three are used for Mexico. The US needs a bigger plan or a few minutes a day of posting by hand.</p>
+<h3 class="sub" id="ch"></h3><p>Every Monday, Wednesday and Friday post is written. Saturday posts wait for real people. Nothing goes out on 25 December or 1 January.</p>
+<div class="chips" id="pf"></div><div class="ps" id="pl"></div><p><button class="main" id="more" type="button">Show all weeks</button></p></div></section>
+
+<section id="features"><div class="wrap"><h2>You’re right: there’s content here for ages</h2><p id="fs"></p>
+<div class="chips" id="ff"></div><div class="tw"><table><thead><tr><th>Feature</th><th>US</th><th>Opening line, US</th><th>Opening line, Mexico</th></tr></thead><tbody id="ft"></tbody></table></div>
+<div class="two sub"><div><h3>Four posts from each feature</h3><ol><li><b>The annoyance</b> it removes, in one line.</li><li><b>The screen</b>, recorded in 10 seconds.</li><li><b>How to</b>, in three steps.</li><li><b>A real shop</b> using it.</li></ol></div><div><h3>New releases feed it automatically</h3><p>We already write a plain-language summary for every release, and Telegram shows it to you. When a release changes something a seller or buyer can see, that summary also becomes a draft post in this library. You approve it, and feeder schedules it.</p></div></div></div></section>
+
+
+<section id="emails"><div class="wrap"><h2>Merchant emails: Mexico and the US are mostly the same, and mostly Spanish</h2>
+<p>I read all 75 email templates in the Storefront and the send log for the last 40 days. Only the claim and welcome emails have an English version. Every order, offer, message and return email is in Spanish, with Mexico dates and Mexico City time. A US maker’s first sale would arrive as “✓ Venta completada”.</p>
+<div class="tw sub"><table><thead><tr><th>Email</th><th>When</th><th>Mexico</th><th>US</th><th>What’s wrong</th></tr></thead><tbody id="mails"></tbody></table></div>
+<div class="two sub"><div><h3>What the send log shows</h3><ul><li><b>Pascal Rauscher Bags</b> opened on 2 December. In two days it got a welcome, “tu plan de noviembre” and a reminder. The monthly email doesn’t check whether the shop existed in the month it reports on.</li><li><b>Mi Puesto</b> (3 December) got “Tu tienda Mi Puesto ya está en Miyagi Sánchez”. A Puesto is called a tienda in its first email.</li><li>12 shops got “te quedan 5 días del Plan Negocio” on 30 November. Most are our own test shops. The “ended” email goes out on about 5 December.</li></ul></div>
+<div><h3>A US booth sequence</h3><ol class="ans"><li><b>Day 0, welcome:</b> “Your booth is open.” One next step: add three things. No AI bullets.</li><li><b>When a person approves it:</b> “You’re on the board,” with the link to share.</li><li><b>Day 3, no items yet:</b> “Send us your list and we’ll set it up with you.” Sent from a person.</li><li><b>First message, offer or order:</b> the existing emails, in English, in dollars.</li><li><b>Monthly, later:</b> who looked at your booth.</li></ol>
+<p class="note">For Mexico: a Puesto welcome of its own, and the account welcome stops promising the trial to Puestos.</p></div></div></div></section>
+
+<section id="seo"><div class="wrap"><h2>SEO: the basics are in place. Shared links and the listings pages are not.</h2>
+<p>Checked on 20 live pages, the sitemap and <code>robots.txt</code> today. Sitemap (196 addresses) and robots are fine, http goes to https, most pages have their own title and canonical. Product pages carry price and availability for Google.</p>
+<div class="tw sub"><table><thead><tr><th>Severity</th><th>Finding</th><th>Fix</th></tr></thead><tbody id="seotab"></tbody></table></div>
+<p class="note">Search Console has been verified since 1 December. Its first read: 143 pages indexed, 241 not, and 26 empty filter pages counted as soft 404s.</p></div></section>
+<section id="plan"><div class="wrap"><h2>One epic, four slices, then the campaign</h2><p>This follows the light process: one epic, no feature flags, shipped to production. Everything in it serves something the campaign says.</p>
+<div class="tw"><table><thead><tr><th>When</th><th>What ships</th><th>Which promise it makes true</th></tr></thead><tbody>
+<tr><td><b>4–8 Dec</b><br>Open the door</td><td>Resized photos on the listings pages, US and Mexico. Shop and Sell in the header. Theme button out of the way. Leftover Spanish removed from US pages. <code>us.</code> short link. Daily rotation. The SEO fixes. Monthly-email bug.</td><td>“Come look.”</td></tr>
+<tr><td><b>7–11 Dec</b><br>Put it in writing</td><td>The promise in the terms and on its own page. The Booth: <code>/us/booth</code> landing, no Mexican trial on US shops, the new welcome emails. Text extraction moved to Vertex AI. Maker’s confirmation when publishing, a report link, and a human check before the US board.</td><td>“Your work is yours.” “Get a free booth.”</td></tr>
+<tr><td><b>9–15 Dec</b><br>English for makers</td><td>The seller dashboard in English (72 of 117 screens have Spanish text). The order, offer, message and return emails in English and dollars, with the buyer’s and seller’s own dates. The first real card purchase in dollars.</td><td>Every promise, once a maker signs up.</td></tr>
+<tr><td><b>12–16 Dec</b><br>Build the board</td><td>US home redesigned as the board: maker’s name on every item, self-filling shelves, founding shops. Try every “check first” feature on a US test shop.</td><td>“Made by somebody.”</td></tr>
+<tr><td><b>From 11 Dec</b></td><td>Invitations start once the promise and <code>/us/booth</code> are live, 10 a day. Founding makers are set up with us, so the Spanish dashboard matters less until 15 December.</td><td></td></tr>
+<tr><td><b>14 Dec – 6 Mar</b></td><td>The 12-week calendar above.</td><td></td></tr></tbody></table></div>
+<p class="note">This is too late for holiday sales. The reason to hurry is 16 December, when the new Etsy terms start and makers are deciding.</p>
+<h3 class="sub">How we’ll know by 8 March</h3><div class="tw"><table><thead><tr><th>Measure</th><th>Today</th><th>Floor</th><th>Target</th></tr></thead><tbody>
+<tr><td><b>US shops a real buyer reached</b> in the last 28 days (message, buy tap or paid order)</td><td>0</td><td>3</td><td>10</td></tr>
+<tr><td>US shops run by their maker, with 5 or more items live</td><td>0</td><td>10</td><td>30</td></tr><tr><td>Items on the US board</td><td>7</td><td>75</td><td>240</td></tr><tr><td><code>/us/l</code> finishes loading, same slow-phone test</td><td>48 s</td><td>8 s</td><td>5 s</td></tr></tbody></table></div>
+<p class="note">The floors and targets are my estimates, since we have no US history. Thirty shops from about 300 invitations means one in ten says yes. Links carry <code>utm_campaign=us-board</code>, and tally scores each channel.</p>
+<p><b>Check on 11 January:</b> if fewer than 5 shops have said yes after 100 invitations, stop posting and change the offer.</p></div></section>
+
+<section id="decide"><div class="wrap"><h2>Your decisions</h2><p>My recommendation is already selected. Change what you like, then copy your answers and paste them to me. Your choices are saved in this browser.</p><form id="df"></form>
+<label for="nt">Anything else</label><textarea id="nt"></textarea><p style="margin-top:14px"><button class="main" id="cp" type="button">Copy my answers</button> <span id="cs" role="status"></span></p><textarea id="out" hidden readonly aria-label="Your answers"></textarea></div></section>
+<section><div class="wrap"><h3>Sources</h3><p class="note">Etsy’s terms and sellers: <a href="https://fortune.com/2026/12/01/etsy-ai-terms-sellers-leaving-holiday-shopping/">Fortune</a>, <a href="https://www.inquirer.com/business/etsy-artists-vendors-sellers-ai-policy-train-protest-20261121.html">New York Times via Inquirer</a>, <a href="https://www.entrepreneur.com/business-news/heres-why-popular-etsy-sellers-are-leaving-right-before-the-holiday-rush-its-terrifying">Entrepreneur</a>, <a href="https://www.thestreet.com/latest-news/etsy-ai-training-clause-sellers-quit">TheStreet</a>, <a href="https://www.abc.net.au/news/2026-10-31/etsy-marketplace-updates-ai-guidelines-after-complaints/107328308">ABC</a>. Reviews: <a href="https://unstar.app/blog/is-etsy-still-handmade-ai-listings-dropshipping-reviews-2026">Unstar</a>. Results: <a href="https://www.sec.gov/Archives/edgar/data/0001370637/000137063726000090/q326shareholderletter.htm">Etsy Q3 letter</a>. Fees: <a href="https://checkoutpage.com/blog/etsy-fees">Checkout Page</a>. Alternatives: <a href="https://www.ecommerceceo.com/best-etsy-alternatives/">Ecommerce CEO</a> (earns affiliate fees), <a href="https://marmaladehandmade.com/">Marmalade</a>. Goimagine: <a href="https://www.valueaddedresource.net/goimagine-closing/">Value Added Resource</a>. Survey: <a href="https://www.pr.com/press-release/971818">SegmentOS press release</a>. Site structure: <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites">Google Search Central</a>. Social channels: <a href="https://help.erank.com/blog/best-social-media-platforms-for-etsy-sellers/">eRank</a>, <a href="https://84pins.com/best-social-media-for-organic-reach/">84pins</a> (both are vendors). Our own numbers: live site, production database and Storefront code, 3 December 2026. I found good coverage in the press but could not read the Reddit seller threads directly.</p></div></section>
+</main>
+<script>/*DATA*/</script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ART={pen:'<path d="M40 150h120M40 125h120M40 100h70"/><path d="M120 95 175 40l14 14-55 55-20 6z"/>',tag:'<path d="M50 60h70l45 45-60 60-55-55z"/><circle cx="75" cy="85" r="8"/><path d="M75 85C55 40 30 50 25 30"/>',drawer:'<rect x="35" y="60" width="130" height="50"/><path d="M25 110h150v45H25zM85 133h30M50 75h30v20H50zM90 75h30v20H90z"/>',parcel:'<path d="M35 75 100 45l65 30v65l-65 30-65-30zM35 75l65 30 65-30M100 105v65M67 60l65 30v25"/>',pattern:'<path d="M60 40h80l20 30-20 15v75H60V85L40 70z"/><path stroke-dasharray="6 6" d="M68 50h64l15 20-15 10v72H68V80L52 70z"/>',coupon:'<path stroke-dasharray="7 6" d="M30 60h140v80H30z"/><circle cx="60" cy="100" r="14"/><path d="M95 85h55M95 100h55M95 115h35"/>',frame:'<path d="M35 45h130v110H35zM47 57h106v86H47zM50 135l35-40 22 25 15-15 28 30"/><circle cx="125" cy="78" r="8"/>',stool:'<ellipse cx="100" cy="65" rx="45" ry="13"/><path d="M62 72 45 165M138 72l17 93M100 78v87M55 120h90"/>',window:'<path d="M35 70h130v95H35zM35 70l12-30h106l12 30M67 40l-4 30M100 40v30M133 40l4 30M50 85h45v50H50zM115 85h35v80h-35z"/>',door:'<path d="M60 35h80v135H60zM72 50h56v35H72zM72 98h56v55H72zM40 170h120"/><circle cx="122" cy="92" r="4"/>'};
+const P={
+ board(h,b,t,i=0){const lw=Math.max(...h.split(' ').map(x=>x.length)),fs=Math.min(19,86/lw,h.length>20?10:h.length>12?12:19);return `<div class="p cork"><div class="sheet" style="--fs:${fs}cqw;--r:${[-1.4,1.1,-.6][i%3]}deg"><h4>${esc(h)}</h4><p>${esc(b)}</p><div class="tabs">${[0,1,2,3,4,5,6].map(n=>`<span ${n===(i*2+1)%7||n===(i*3+4)%7?'class="gone" aria-hidden="true"':''}>${esc(t)}<br>miyagisanchez.com/us</span>`).join('')}</div></div></div>`},
+ marquee(l){return `<div class="p dusk"><div class="leg" style="left:24%"></div><div class="leg" style="right:24%"></div><div class="cap2">Miyagi Sánchez</div><div class="mq">${l.split('|').map(x=>`<b style="font-size:${Math.min(10.4,150/Math.max(...l.split('|').map(y=>y.length)))}cqw">${esc(x)}</b>`).join('')}</div></div>`},
+ plate(h,a,l,i=0){return `<div class="p cat"><h4>${esc(h)}</h4><svg viewBox="15 25 170 150" role="img" aria-label="Line drawing: ${esc(h)}">${ART[a]}</svg><p>${esc(l)}</p><small>Fig. ${i+1} · miyagisanchez.com/us</small></div>`},
+ show(a,b,c){return `<div class="p show"><i>${a}</i><b>${b}</b><u>${c}</u></div>`},
+ road(a,b,c){return `<div class="p road"><div class="stake"></div><div class="plank" style="top:14%;transform:rotate(-2deg)">${a}</div><div class="plank" style="top:36%;transform:rotate(1.5deg)">${b}</div><div class="plank" style="top:58%;transform:rotate(-1deg)">${c}</div></div>`}};
+$('heroP').innerHTML=P.board(...BOARD[0].slice(0,3),0);
+const bars=(el,rows,max,unit,bad)=>el.innerHTML=rows.map(([l,v])=>`<div class="bar ${bad&&v>10?'bad':''}"><span>${l}</span><i style="width:${v/max*100}%"></i><b>${v}${unit}</b></div>`).join('');
+bars($('cbars'),[['AI listings, images or text',61],['Dropshipping, resale, mass-made',23],['Asks for a filter or says reports do nothing',19],['“Like Temu / Amazon”',17],['Craft patterns',13]],73,'');
+bars($('sbars'),[['Mexico listings',53.2],['US listings',48.0],['Mexico home',6.3],['Shop builder home',3.6],['US seller page',3.5],['US home',3.4]],53.2,' s',true);
+const money=n=>'$'+n.toFixed(2);function fee(){const a=Math.max(0,+$('amt').value||0);$('fe').textContent=money(.2+a*.065+a*.03+.25+($('ads').checked?Math.min(100,a*.15):0));$('fm').textContent=money(a*.029+.3)}$('amt').oninput=$('ads').onchange=fee;fee();
+function sim(){const s=+$('sh').value,i=+$('it').value,n=s*i,per=Math.min(12,s),d=Math.floor(n/per);$('sho').textContent=s;$('ito').textContent=i;$('days').textContent=d+(d===1?' day':' days');$('daysn').textContent=`${n} items, showing ${per} a day, at most one per shop.${s<12?' Too few shops to fill the 12 places.':''}`}$('sh').oninput=$('it').oninput=sim;sim();
+const IDEAS={
+ 'Corkboard':['<b>Recommended as the lead.</b> It can be funny, angry or kind, and the tear-off tab is a ready-made call to action. A printed version goes on real boards with a QR code.',()=>[0,2,3].map(i=>P.board(...BOARD[i].slice(0,3),i))],
+ 'Roadside marquee':['<b>Recommended for Wednesdays.</b> Church and diner signs already compete to be the funniest on the road. One template makes endless posts.',()=>[0,3,9].map(i=>P.marquee(MARQUEE[i][0]))],
+ 'Mail-order catalog':['<b>Recommended for Fridays.</b> Old catalogs sold things by explaining them clearly. That makes a feature worth looking at.',()=>[0,3,9].map((i,n)=>P.plate(...PLATES[i].slice(0,3),n))],
+ 'Grocery paper sign':['<b>Keep in reserve.</b> It’s the closest relative of the rótulo and great for price-led posts. It sells the deal more than the maker.',()=>[P.show('Fresh today!','HAND THROWN MUGS','$28'),P.show('This week only','CROOKED BOWLS','2 / $40'),P.show('Locally grown','QUILTS','ASK')]],
+ 'Farm stand':['<b>Keep for spring.</b> The honesty box says “we trust each other” better than any badge. It suits food, plants and local pickup.',()=>[P.road('EGGS','HONEY','QUILTS'),P.road('SLOW DOWN','POTTERY','AHEAD'),P.road('NOBODY HERE','LEAVE MONEY','TAKE A MUG')]]};
+function chips(el,opts,cur,fn){el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o===cur);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(o)};el.append(b)});fn(cur)}
+chips($('ic'),Object.keys(IDEAS),'Corkboard',o=>{$('iw').innerHTML=IDEAS[o][0];$('ip').innerHTML=IDEAS[o][1]().join('')});
+const GATE={promise:['Needs the promise live','mid'],test:['Try on a US shop first','mid'],fees:['Confirm Etsy’s fees first','mid'],rotation:['Needs daily rotation live','mid'],shops:['Needs real shops','mid'],person:['Needs a maker’s yes','mid'],none:['Ready','ok']};
+const posts=[],at=(w,d)=>new Date(2026,11,14+w*7+d,12);
+for(let w=0;w<12;w++){const b=BOARD[w],m=MARQUEE[w],p=PLATES[w];
+ posts.push({w,d:at(w,0),k:'Corkboard',art:P.board(b[0],b[1],b[2],w),c:b[3],g:b[4]});
+ posts.push({w,d:at(w,2),k:'Marquee',art:P.marquee(m[0]),c:m[1],g:m[2]});
+ if(p)posts.push({w,d:at(w,4),k:'Catalog page',art:P.plate(p[0],p[1],p[2],PLATES.slice(0,w).filter(Boolean).length),c:p[3],g:p[4]});
+ posts.push({w,d:at(w,5),k:'New on the board',art:'<div class="p ph">The maker’s own photo or a 10-second video of their hands</div>',c:['Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?','[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?'][w%2],g:'person'})}
+$('ch').textContent=`The calendar: ${posts.length} posts in 12 weeks`;
+let all=false,kind='All';function draw(){const L=posts.filter(p=>(kind==='All'||p.k===kind)&&(all||p.w<3||kind!=='All'));$('pl').innerHTML=L.map(p=>`<article class="post">${p.art}<header><b>${p.d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><span>${p.k}</span><span class="tag ${GATE[p.g][1]}">${GATE[p.g][0]}</span></header><p class="cap">${esc(p.c)}</p></article>`).join('');$('more').hidden=all||kind!=='All'}
+chips($('pf'),['All','Corkboard','Marquee','Catalog page','New on the board'],'All',o=>{kind=o;draw()});$('more').onclick=()=>{all=true;draw()};
+const ST={ready:['Ready','ok'],check:['Check first','mid'],mx:['Mexico only','no']},cnt=k=>FEATURES.filter(f=>f[2]===k).length,usN=cnt('ready')+cnt('check');
+$('fs').innerHTML=`This list has ${FEATURES.length} features we’ve barely talked about. At four posts each, that’s <b>${FEATURES.length*4} posts for Mexico</b> and <b>${usN*4} for the US</b>. At one feature post a week, the US list lasts ${Math.floor(usN*4/52)} years. ${cnt('ready')} are promised on our US pages today, ${cnt('check')} are built but untested on a US shop, and ${cnt('mx')} are Mexico only for now.`;
+chips($('ff'),['All','Ready','Check first','Mexico only'],'All',o=>{$('ft').innerHTML=FEATURES.filter(f=>o==='All'||ST[f[2]][0]===o).map(f=>`<tr><td><b>${f[0]}</b><br><small>${f[1]}</small></td><td><span class="tag ${ST[f[2]][1]}">${ST[f[2]][0]}</span></td><td>${f[3]||'—'}</td><td lang="es">${f[4]||'—'}</td></tr>`).join('')});
+
+const NAMES=[['Booth','Recommended','Every maker knows the craft-fair booth, and most have paid for one. “Get a free booth” says what it is and what it costs.','Your booth: miyagisanchez.com/us/s/clayhouse'],
+['Table','','What you rent at a flea market or a church fair. Plainer and friendlier, but “a table” also means a spreadsheet and a dinner table.','Get a free table at the fair'],
+['Stall','','Closest to Puesto word for word. To Americans it sounds British, or like a farmers’ market.','Open your stall'],
+['Shop','','What everyone says, and what Etsy calls it. Nothing to explain, nothing to remember.','Open a free shop']];
+$('names').innerHTML=NAMES.map(n=>`<div class="card ${n[1]?'pick':''}">${n[1]?'<span class="tag ok">Recommended</span>':''}<b class="n" style="margin-top:8px">${n[0]}</b><p>${n[2]}</p><p class="note">“${n[3]}”</p></div>`).join('');
+const S2={ready:['Ready','ok'],part:['Partly','mid'],build:['To build','no'],dec:['Your decision','mid']};
+const tag=k=>`<span class="tag ${S2[k][1]}">${S2[k][0]}</span>`;
+const BEN=[['No listing fee, no monthly fee, no cut of the sale','ready','US shops have no paid plan. Stripe charges its card fee.'],
+['Paid straight into your own Stripe account','ready','Proven in test mode. The first real charge in dollars is still owed.'],
+['As many items as you want','dec','Today a US shop has no item limit.'],
+['Your booth’s own page and link','ready','miyagisanchez.com/us/s/yourname'],
+['A spot on the US board, rotated daily','build','Needs the daily rotation and a human check.'],
+['Start from one photo, your list or your current shop’s link','ready','Already in English on /us/sell.'],
+['Messages and offers with buyers','part','Built. The emails about them are in Spanish.'],
+['Personalized orders, digital files, services and local pickup','part','Built, untested on a US shop.'],
+['Your work stays yours: no AI training','build','Needs the promise in the terms.'],
+['A person answers','ready','Reply to any email.']];
+$('benefits').innerHTML=BEN.map(b=>`<tr><td><b>${b[0]}</b></td><td>${tag(b[1])}</td><td class="note">${b[2]}</td></tr>`).join('');
+const JOUR=[['Sees a post, a flyer or an invitation','ready'],['Taps the link in the bio, scans the QR code or the short address','build'],['Lands on /us/booth, which shows the poster again','build'],['Creates an account (email or Google, in English)','ready'],['Starts from a photo, a list or a shop link','ready'],['Connects Stripe','ready'],['Gets a welcome email that leads with AI agents','part'],['Manages the booth in a dashboard that is mostly Spanish','part'],['A person checks it and it goes on the board','build'],['A buyer writes, offers or pays, and the email arrives in Spanish','build']];
+$('journey').innerHTML=JOUR.map((j,i)=>`<li><span><b>${i+1}.</b> ${j[0]}</span>${tag(j[1])}</li>`).join('');
+const poster='<div class="mini">'+P.board('LOST','Handmade.\nLast seen around 2014.','made by somebody',0)+'</div>';
+const LAND={
+'Founding desk':['<b>Recommended until the 30th founding booth.</b> It matches the invitation letter. A person replies to each maker, which also gives us the human check. Few makers, a lot of care.',
+`<div class="phone"><div class="bar"></div><div class="in"><span class="k">Founding booths · 30 places</span><h5>We’re looking for 30 makers.</h5><p style="margin:0">Paper, clay, cloth, wood, wax. A free booth, no cut of your sales, and a person who sets up your first ten things with you.</p><div class="fld">Your name</div><div class="fld">What do you make?</div><div class="fld">Where do you sell now? (a link)</div><div class="fld">Email</div><span class="btn">Ask for a booth</span><div class="box"><b>What happens next</b><br>1. We reply within a day.<br>2. We set up your first ten items with you.<br>3. A person checks it, and it goes on the board.</div><div class="box"><b>Your work stays yours.</b> We don’t train AI on it, and nobody else can either. <span style="color:#1F4E9C">Read the promise</span></div><span class="btn ghost">Rather start yourself? Open a booth</span></div></div>`,
+[['Founding form and an admin list of requests','build','Like the US operators form, which already exists.'],['Reply within a day','part','Daniel, with drafts from me.'],['Promise box','build',''],['“Start yourself” goes to the self-serve flow','ready','']]],
+'The flyer':['<b>For February, once self-serve works end to end in English.</b> The page continues the poster the maker tore off. Four ways to start, then the facts.',
+`<div class="phone"><div class="bar"></div><div class="in">${poster}<span class="k" style="text-align:center">You found the board</span><h5>Get a free booth.</h5><p style="margin:0">For people who make things. No listing fee, no monthly fee, no cut of the sale.</p><div class="row"><span class="box">One photo</span><span class="box">Your list</span><span class="box">Your shop link</span><span class="box">By hand</span></div><div class="box"><div class="tick">Paid into your own Stripe</div><div class="tick">Messages and offers</div><div class="tick">A spot on the board</div><div class="tick">Your work stays yours</div></div><div class="box">On a $40 order:<br>the big handmade site keeps about <b>$4.25</b><br>we keep <b>$0</b>. Stripe keeps <b>$1.46</b>.</div><span class="btn">Open my booth</span></div></div>`,
+[['The poster the link came from','build','Read from the link, like the Puesto’s cartulina.'],['Four ways to start','ready','Same builder as /us/sell.'],['Fee comparison','part','Etsy’s fees need a person to confirm them.'],['Open my booth → account → booth','part','Works today. Dashboard and emails need English.']]],
+'The board first':['<b>Not yet.</b> It shows buyers and makers the board before asking for anything. That is the strongest proof, once there are 30 shops to show. Today it would show seven items.',
+`<div class="phone"><div class="bar"></div><div class="in"><span class="k">The US board</span><h5>Made by somebody.</h5><div class="tiles"><span class="tile">Mug · Dana, Ohio</span><span class="tile">Quilt · Rosa, Texas</span><span class="tile">Print · Lee, Maine</span><span class="tile">Spoon · Sam, Oregon</span></div><span class="btn ghost">See the whole board</span><div class="box"><b>You make things too?</b><br>Get a free booth. No cut of the sale.</div><span class="btn">Get a booth</span></div></div>`,
+[['Maker’s name and town on every item','build',''],['Enough shops to fill it','build','Needs 30 founding booths first.']]]};
+chips($('lc'),Object.keys(LAND),'Founding desk',o=>{const L=LAND[o];$('lp').innerHTML=L[1];$('lx').innerHTML=`<p>${L[0]}</p><h3>What it needs</h3><ol class="steps">${L[2].map(x=>`<li><span>${x[0]}${x[2]?`<br><small>${x[2]}</small>`:''}</span>${tag(x[1])}</li>`).join('')}</ol>`});
+const MAILS=[['Account welcome','Anyone creates an account','Sent','Same email','One email in both languages. It promises “3 months free” to everyone, including Puestos (which never get a trial) and US makers (we sell no US plan).'],
+['Shop created','A shop opens','Sent','English','Leads with “Your AI agents can help manage your shop.” Six bullets, no single next step. The US version says “basic shop”. A Puesto is called a “tienda”.'],
+['“You’re one step away” (day 1, 3, 7)','A kept shop isn’t published','Sent','English','Good: one step, one button. Arrives a day after the welcome.'],
+['Monthly plan check-in','1st week of the month','Sent','Not sent','Sent “your November plan” to a shop opened on 2 December.'],
+['Free months ending (15 days, 5 days, end)','Before the Negocio trial ends','Sent','Not sent','Fine for Mexico. US shops get the trial anyway, with no email about it.'],
+['New offer, counter, accepted, reminders (12)','Offers','Sent','Spanish','No English version.'],
+['New order, sale completed, buyer paid (8)','Orders','Sent','Spanish','Spanish, Mexico City time. “The payment appears in your Stripe account in 2–7 business days.”'],
+['New message','A buyer writes','Sent','Spanish','“💬 Un comprador te escribió.”'],
+['Question the shop chat couldn’t answer','Shop chat','Sent','Spanish','The buyer’s answer links to /s/shop with no country, which goes to Mexico.'],
+['Returns and refunds (6)','Returns','Sent','Spanish','Written for bank-transfer refunds, a Mexico method.']];
+$('mails').innerHTML=MAILS.map(m=>`<tr><td><b>${m[0]}</b></td><td class="note">${m[1]}</td><td>${m[2]}</td><td><span class="tag ${m[3]==='English'?'ok':m[3]==='Spanish'?'no':'mid'}">${m[3]}</span></td><td>${m[4]}</td></tr>`).join('');
+const SEO=[['High','US shop pages share a Spanish card: the “Abre tu Puesto gratis” image, marked es_MX. Mexico shop pages also show the Puesto card instead of the shop.','Share image = the shop’s cover or first item. Locale from the shop’s country.'],
+['High','The listings pages (/us/l, /mx/l) take about 50 seconds on a slow phone and the main image appears after 30.','Resized photos (first slice).'],
+['High','Category pages can’t rank. /mx/l?category=deportes has the same title as /mx and points Google to /mx/l. The listings pages have no H1 and no share image.','Each category with items: its own title, heading and address. Empty ones: noindex.'],
+['Medium','www.miyagisanchez.com serves the whole site a second time instead of redirecting. Its canonical tags limit the damage.','Permanent redirect to miyagisanchez.com.'],
+['Medium','Shop pages have no structured data. Some descriptions are 10 characters long, and a US listing’s is 1,709.','Organization or LocalBusiness on shops. Descriptions cut at 155 characters, with a fallback.'],
+['Medium','llms.txt and the account welcome say a new shop gets 3 months of Plan Negocio, with prices in pesos. They say nothing about the US.','A US section: the Booth.'],
+['Low','The home page has no canonical tag. /vecindario has none and no share image. Some titles run 88–111 characters.','Add them, shorten the titles.'],
+['Low','Broken links show “Not found” in English with no language set. /precios still shows a localhost share image.','A styled 404 per market.']];
+$('seotab').innerHTML=SEO.map(x=>`<tr><td><span class="tag ${x[0]==='High'?'no':x[0]==='Medium'?'mid':'ok'}">${x[0]}</span></td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+const D=[['Campaign line and style','“Made by somebody” on the corkboard, with marquee and catalog pages','Keep the line, change the style','Neither, show me other ideas'],
+['Marketplace address','Keep /us and forward us.miyagisanchez.com to it','Build a separate subdomain site','Put the marketplace on the home page'],
+['US board rule','Made, designed or found by a person. No AI-made art, no dropshipping.','Anyone can list, with AI-made items labeled','No rule for now'],
+['The two imported US shops','Ask both this week and hide them on 9 December unless they say yes','Hide them now','Leave them up'],
+['AI assistants reading US shops','Each shop chooses, off by default','Each shop chooses, on by default','Leave it on for everyone'],
+['Social accounts','New US accounts: Instagram, Threads and Pinterest','Post in English on the current accounts','Instagram only'],
+['Who sends the invitations','I draft 10 a day and you send them','You write them yourself','Wait until the board looks better'],
+['Name of the free US offer','Booth','Table','Stall','Keep “shop”'],
+['How many items in a free booth','Unlimited, current AI amounts, no trial','Same limits as the Puesto: 15 items, 10 AI photos, 30 answers','Unlimited for the 30 founding booths, Puesto limits after'],
+['Landing page','Founding desk now, the flyer version from February','The flyer version only','The board first'],
+['Emails and dashboard in English','In this epic, before the first invitation is accepted','After the campaign starts','Only the emails, the dashboard later'],
+['Build','Approve all four slices and add the epic to the roadmap','Only the marketplace fixes first','Not yet, I have changes']];
+let sv={};try{sv=JSON.parse(localStorage.getItem('us-board')||'{}')}catch{}
+$('df').innerHTML=D.map((d,i)=>`<fieldset class="dec"><legend>${d[0]}</legend>${d.slice(1).map((o,j)=>`<label><input type="radio" name="d${i}" value="${j}" ${(sv['d'+i]??0)==j?'checked':''}><span>${o}${j?'':' <span class="tag ok">Recommended</span>'}</span></label>`).join('')}</fieldset>`).join('');$('nt').value=sv.n||'';
+const save=()=>{const o={n:$('nt').value};D.forEach((_,i)=>o['d'+i]=+$('df').querySelector(`[name=d${i}]:checked`).value);try{localStorage.setItem('us-board',JSON.stringify(o))}catch{}return o};$('df').onchange=$('nt').oninput=save;
+$('cp').onclick=async()=>{const o=save(),t='US board decisions:\n'+D.map((d,i)=>`${i+1}. ${d[0]}: ${d[o['d'+i]+1]}`).join('\n')+(o.n?'\nNotes: '+o.n:'');try{await navigator.clipboard.writeText(t);$('cs').textContent='Copied. Paste it to me in the chat.'}catch{$('out').hidden=false;$('out').value=t;$('out').select();$('cs').textContent='Copy the text below.'}};
+</script></body></html>

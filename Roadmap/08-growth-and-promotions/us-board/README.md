@@ -72,6 +72,7 @@ Etsy's new terms start 16 December 2026 and makers are looking for a second plac
 
 ### Found while building (2026-12-04)
 - All three US shops on the board are unclaimed, our own Miyagi Sánchez Press included. On 9 December decision 4 hides them all and the board is empty, unless Press is claimed first.
+- `/us/promise` says we only use AI providers whose terms say they don't train on what we send. The code cannot prove a contract: read Google's and TypeSafe's terms together with the lawyer's review.
 - An item needs a photo to be on the front page. Miyagi Sánchez Press has one item and no photo, so claiming the shop is not enough: without a photo the board has no items from 9 December.
 - «No new failures» was partly false in sprint 3: the script that filtered the offline test run skipped a failure when the next one was a network error. It hid two real ones from sprint 3, both fixed in #552.
 

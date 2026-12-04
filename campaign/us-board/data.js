@@ -53,7 +53,7 @@ const BOARD = [
  ['FOUND!','Handmade.\nIt was here the whole time.\nThank you for looking.','see the board','In December we put up a LOST poster. These are the people who answered it.','shops'],
 ];
 const MARQUEE = [
- ['NO ROBOTS|WERE TRAINED|ON THIS QUILT','What you make stays yours. We don’t train AI on your photos, words or designs, and we only use AI tools whose terms say they don’t either. It’s in writing.','none'],
+ ['NO ROBOTS|WERE TRAINED|ON THIS QUILT','What you make stays yours. We don’t train AI on your photos, words or designs. It’s in writing.','none'],
  ['LAST MINUTE|GIFT? ASK A|MAKER NICELY','If it can’t arrive in time, ask for a photo of it being made. It’s a better card than most cards.','none'],
  ['NEW YEAR|SAME HANDS','Whatever you’re making in January, we hope the kiln behaves.','none'],
  ['HER MUGS ARE|LIMITED. SO ARE|OUR LETTRS','Small batches run out. Letters too.','none'],

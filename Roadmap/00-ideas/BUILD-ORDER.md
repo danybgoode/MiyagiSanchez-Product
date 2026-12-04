@@ -5,7 +5,7 @@
 
 # Build order — generated status board
 
-> **Generated 2026-12-03 — do not hand-edit.** Epic status SSOT = the epic `README.md` frontmatter
+> **Generated 2026-12-04 — do not hand-edit.** Epic status SSOT = the epic `README.md` frontmatter
 > `status:` field (set at epic close). To change what this shows, edit that field (or a seed for the
 > funnel), then run `node scripts/build-order.mjs`. This board and the Notion "Marketplace Roadmap"
 > DB are both *derived views* — never hand-edit the board.
@@ -14,7 +14,7 @@
 
 - [Panfleto — the first premium shop](../../03-selling-and-shops/panfleto-premium-shop/README.md) — 03 Selling & Shops · 5/8 stories · risk: High · Wave 1
 - [Miyagi Partners proposition and recruiting portal v3](../../08-growth-and-promotions/miyagi-partners-recruiting-v3/README.md) — 08 Growth · 8/8 stories · risk: High · Wave 1
-- [US board: a free Booth for makers, and a front page that moves](../../08-growth-and-promotions/us-board/README.md) — 08 Growth · 0/17 stories
+- [US board: a free Booth for makers, and a front page that moves](../../08-growth-and-promotions/us-board/README.md) — 08 Growth · 6/17 stories
 - [ReportHub as the Notion replacement](../../09-platform-infra/reporthub-as-notion/README.md) — 09 Platform-infra · 5/7 stories · risk: High · #5
 
 ## 📋 Ready to build (scaffolded, not started) (3)

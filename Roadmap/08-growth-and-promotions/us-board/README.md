@@ -70,6 +70,12 @@ Etsy's new terms start 16 December 2026 and makers are looking for a second plac
 12. All four slices approved; light Golden Frijoles, no feature flags, shipped to production.
 <!-- One paragraph: the outcome this epic delivers and for whom. Plain product language, no tech. -->
 
+### Found while building (2026-12-03)
+- **The backend fell over under a burst of requests** (my own test runs, which hit production by default). Every catalog read ran one query per shop, 66 in all, and the home page asked for 17 category counts at once. Fixed in #264 and #547. Do not send campaign traffic before both are live.
+- The pitch's «$4.25 on a $40 order» includes a card-processing rate I could not confirm on the other site's own pages. The landing and posters use $2.80, from the two fees it publishes. The calendar captions still say $4.25 and must change before they are scheduled.
+- Two posters offered to set up a maker's first ten items. Decision 10 rules that out; `lib/booth.ts` has the new wording, the calendar does not yet.
+- The terms of use were not changed. The promise lives at `/us/promise`; putting it in the terms waits for a lawyer, as the pitch said.
+
 ## Platform-first note
 Everything reuses the markets registry (`lib/markets.ts`), the plan states (`lib/plan.ts`), the home curation (`lib/home-curation.ts`), the image loader (`lib/image-loader.ts`) and the email senders (`lib/email.ts`). Booth is a plan state like Puesto, not a new data model.
 <!-- Does the platform's own system of record already model this? Which primitive backs it?

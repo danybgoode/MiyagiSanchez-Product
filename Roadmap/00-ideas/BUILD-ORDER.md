@@ -14,7 +14,7 @@
 
 - [Panfleto — the first premium shop](../../03-selling-and-shops/panfleto-premium-shop/README.md) — 03 Selling & Shops · 5/8 stories · risk: High · Wave 1
 - [Miyagi Partners proposition and recruiting portal v3](../../08-growth-and-promotions/miyagi-partners-recruiting-v3/README.md) — 08 Growth · 8/8 stories · risk: High · Wave 1
-- [US board: a free Booth for makers, and a front page that moves](../../08-growth-and-promotions/us-board/README.md) — 08 Growth · 6/17 stories
+- [US board: a free Booth for makers, and a front page that moves](../../08-growth-and-promotions/us-board/README.md) — 08 Growth · 11/17 stories
 - [ReportHub as the Notion replacement](../../09-platform-infra/reporthub-as-notion/README.md) — 09 Platform-infra · 5/7 stories · risk: High · #5
 
 ## 📋 Ready to build (scaffolded, not started) (3)

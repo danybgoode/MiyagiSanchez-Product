@@ -70,6 +70,10 @@ Etsy's new terms start 16 December 2026 and makers are looking for a second plac
 12. All four slices approved; light Golden Frijoles, no feature flags, shipped to production.
 <!-- One paragraph: the outcome this epic delivers and for whom. Plain product language, no tech. -->
 
+### Found while building (2026-12-04)
+- All three US shops on the board are unclaimed, our own Miyagi Sánchez Press included. On 9 December decision 4 hides them all and the board is empty, unless Press is claimed first.
+- Sprint 4 waits for Daniel's feedback on the ad art (top of `sprint-4.md`).
+
 ### Found while building (2026-12-03)
 - **The backend fell over under a burst of requests** (my own test runs, which hit production by default). Every catalog read ran one query per shop, 66 in all, and the home page asked for 17 category counts at once. Fixed in #264 and #547. Do not send campaign traffic before both are live.
 - The pitch's «$4.25 on a $40 order» includes a card-processing rate I could not confirm on the other site's own pages. The landing and posters use $2.80, from the two fees it publishes. The calendar captions still say $4.25 and must change before they are scheduled.

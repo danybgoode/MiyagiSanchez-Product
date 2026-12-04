@@ -3,7 +3,7 @@ epic: us-board
 sprint: 3
 title: "English for makers"
 risk: high
-phase: Shaping
+phase: In review
 stories_total: 3
 stories:
   - id: S3.1
@@ -30,7 +30,7 @@ stories:
 ---
 # US board: a free Booth for makers, and a front page that moves — Sprint 3: English for makers
 
-**Status:** ⬜ not started
+**Status:** 🟨 in review: storefront #549 (S3.1, S3.2). S3.3 owed to Daniel
 
 ## Stories
 
@@ -50,6 +50,10 @@ stories:
 **Risk:** high
 
 > **Correction (2026-12-03).** The pitch said 72 of 117 dashboard screens have Spanish text. That counted the source, before the English layer (`SellerCopyBoundary`, about 2,600 phrases) replaces it. The real gap is the phrases its extractor never collects: JSX `label=` and `description=` props (54 distinct), and sentences built in `lib/`. Measure an English seller's rendered pages before sizing S3.1.
+
+## What changed from the plan
+- S3.1 was not mostly translation. Our readiness rule asked US shops for Mexican shipping, so every US product would have published as catalog only. Fixed: a US shop with Stripe sells, shipping with its own carrier.
+- Mexico-only tools are hidden from US shops rather than translated.
 
 ## Sprint QA
 - **deterministic gate:** `tsc --noEmit` + `npm run build` + Playwright `api` green before merge

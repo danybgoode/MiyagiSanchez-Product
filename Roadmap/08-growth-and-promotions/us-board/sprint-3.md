@@ -49,6 +49,8 @@ stories:
 **Acceptance:** Owed to Daniel: a real card charge on a US booth, refunded after.
 **Risk:** high
 
+> **Correction (2026-12-03).** The pitch said 72 of 117 dashboard screens have Spanish text. That counted the source, before the English layer (`SellerCopyBoundary`, about 2,600 phrases) replaces it. The real gap is the phrases its extractor never collects: JSX `label=` and `description=` props (54 distinct), and sentences built in `lib/`. Measure an English seller's rendered pages before sizing S3.1.
+
 ## Sprint QA
 - **deterministic gate:** `tsc --noEmit` + `npm run build` + Playwright `api` green before merge
 - **browser smoke owed:** yes, to Daniel: the first real USD card charge

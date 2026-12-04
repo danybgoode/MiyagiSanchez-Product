@@ -3,7 +3,7 @@ epic: us-board
 sprint: 2
 title: "Put it in writing"
 risk: high
-phase: Shaping
+phase: In review
 stories_total: 5
 stories:
   - id: S2.1
@@ -44,7 +44,7 @@ stories:
 ---
 # US board: a free Booth for makers, and a front page that moves — Sprint 2: Put it in writing
 
-**Status:** ⬜ not started
+**Status:** 🟨 in review: storefront #547, backend #264. S2.5 not started
 
 ## Stories
 

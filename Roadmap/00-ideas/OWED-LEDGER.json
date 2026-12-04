@@ -1,11 +1,11 @@
 {
-  "total": 86,
+  "total": 85,
   "files": 79,
   "byCategory": {
     "money-path": 18,
     "auth-path": 15,
     "admin-only": 4,
-    "other": 49
+    "other": 48
   },
-  "generatedAt": "2026-11-06"
+  "generatedAt": "2026-12-04"
 }

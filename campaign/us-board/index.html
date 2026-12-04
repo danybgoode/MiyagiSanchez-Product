@@ -59,10 +59,11 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 .tabs span{flex:1;border-top:.35cqw dashed #8a8578;border-right:.35cqw dashed #8a8578;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;text-align:center;font:700 2.35cqw/1.25 "Courier Prime",monospace;white-space:nowrap;color:#262420}.tabs span:last-child{border-right:0}
 .tabs span.gone{color:transparent;border:0;align-self:flex-start;height:12%;clip-path:polygon(0 0,100% 0,100% 50%,88% 78%,74% 46%,60% 88%,46% 56%,30% 96%,16% 60%,0 84%)}
 .dusk{background:linear-gradient(#23395B,#C9705A 62%,#F0B46E 78%,#2A2A2E 78%)}
+.dusk::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .mq{position:absolute;left:7%;right:7%;top:20%;border:2.2cqw solid #B4281E;background:#FFF9E4;box-shadow:0 0 12cqw #ffe9a866;padding:3cqw 1cqw}
 .mq b{display:block;font:600 10.4cqw/1 "Oswald",Impact,sans-serif;text-align:center;letter-spacing:.02em;border-bottom:.5cqw solid #bbb39a;padding:2cqw 0 1.6cqw;white-space:nowrap}.mq b:last-child{border:0}
 .cap2{position:absolute;left:24%;right:24%;top:10%;background:#B4281E;color:#FFF3C9;font:400 5.4cqw/1 "Lilita One",sans-serif;text-align:center;padding:2.6cqw 0;border-radius:3cqw 3cqw 0 0}
-.leg{position:absolute;top:60%;bottom:13%;width:3cqw;background:#3a3a40}
+.leg{position:absolute;top:30%;bottom:13%;width:3cqw;background:#3a3a40}
 .cat{background-color:#F3F5EC;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.5),transparent 60%);box-shadow:inset 0 0 6cqw rgba(120,100,60,.18);color:#1D3A66;padding:7%;display:flex;flex-direction:column}
 .cat h4{font:700 9cqw/1 var(--head);margin:0;border-top:.8cqw solid;border-bottom:.3cqw solid;padding:2.6cqw 0}.cat svg{overflow:visible;flex:1;min-height:0;width:100%;stroke:#1D3A66;fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;margin:3cqw 0}
 .cat p{font:700 5cqw/1.25 "Courier Prime",monospace;margin:0;border-top:.3cqw solid;padding-top:2.6cqw;max-width:none}.cat small{font:700 3.1cqw/1.3 "Courier Prime",monospace;color:#1D3A66;margin-top:2cqw}
@@ -82,6 +83,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav aria-label="Sections"><div class="wrap"><a href="#market">Market</a><a href="#promise">Promise</a><a href="#door">Marketplace</a><a href="#idea">Campaign</a><a href="#booth">Free booth</a><a href="#wayin">Landing</a><a href="#sellers">First sellers</a><a href="#posts">Posts</a><a href="#features">Feature library</a><a href="#emails">Emails</a><a href="#seo">SEO</a><a href="#plan">Build plan</a><a href="#decide">Your decisions</a></div></nav>
+<!-- Pitch approved 2026-12-03. The calendar, features and invitation are kept current; the rest is the pitch as approved. -->
 <header><div class="wrap hero"><div>
 <p class="meta">Miyagi Sánchez · US marketplace plan · 3 December 2026</p>
 <h1>Made by somebody</h1>
@@ -170,16 +172,18 @@ If we ever change this, we’ll ask you first.</div><p class="note">Have a lawye
 <section id="sellers"><div class="wrap"><h2>Find the first 30 shops by hand</h2>
 <p>The US has no shop run by a real outside merchant yet. Posts can’t fix that, but personal invitations can. A follower who lands on seven items won’t come back.</p>
 <div class="two sub"><div><h3>Who to write to, in order</h3><ol><li><b>Makers who said publicly that they’re leaving.</b> They already have a following and a reason.</li><li><b>Illustrators, card makers and printmakers.</b> Their work is the easiest for AI to copy, and it’s cheap to ship.</li><li><b>Latino makers in the US.</b> Our name and the Spanish page at <code>/us/vende</code> are an advantage nobody else on that list has.</li><li><b>Vendors at winter and spring craft fairs.</b> Fair websites often publish vendor lists.</li></ol>
-<h3 class="sub">What they get</h3><ul><li>We set up their first 10 items with them.</li><li>A “Founding shop” mark and an early place on the front page.</li><li>One post about them, approved by them.</li><li>They keep every other shop they have.</li></ul></div>
+<h3 class="sub">What they get</h3><ul><li>A free booth they open themselves, from a link, a photo or a list.</li><li>A place on the front page: new shops go first.</li><li>One post about them, approved by them.</li><li>They keep every other shop they have.</li></ul></div>
 <div><h3>The invitation</h3><div class="letter">Hi [name],
 
 I saw your post about closing your shop, and I’m sorry. [One true sentence about their work.]
 
-I run Miyagi Sánchez, a small marketplace that just opened in the US. We take no cut of your sales, the money goes to your own Stripe account, and our terms say we don’t train AI on your work: [link].
+I run Miyagi Sánchez, a small marketplace that just opened in the US. We take no cut of your sales, the money goes to your own Stripe account, and we put in writing that we don’t train AI on your work: miyagisanchez.com/us/promise
 
-We’re new here, and we don’t have many buyers yet. We’re looking for 30 makers to start with. Keep your own site. If you send me ten items, I’ll set them up with you.
+We’re new here, and we don’t have many buyers yet. Keep your own site and every other shop you have.
 
-Would you like to see what your page would look like?
+If you’re curious, paste your shop’s link here and you’ll see your booth before you sign up: miyagisanchez.com/us/booth
+
+If it’s not for you, no reply needed.
 
 Daniel</div><p class="note">Write to each person individually, 10 a day. Cold email in the US needs a postal address and a way to opt out. Send it only after the promise page is live.</p></div></div></div></section>
 
@@ -226,7 +230,8 @@ Daniel</div><p class="note">Write to each person individually, 10 a day. Cold em
 <section><div class="wrap"><h3>Sources</h3><p class="note">Etsy’s terms and sellers: <a href="https://fortune.com/2026/12/01/etsy-ai-terms-sellers-leaving-holiday-shopping/">Fortune</a>, <a href="https://www.inquirer.com/business/etsy-artists-vendors-sellers-ai-policy-train-protest-20261121.html">New York Times via Inquirer</a>, <a href="https://www.entrepreneur.com/business-news/heres-why-popular-etsy-sellers-are-leaving-right-before-the-holiday-rush-its-terrifying">Entrepreneur</a>, <a href="https://www.thestreet.com/latest-news/etsy-ai-training-clause-sellers-quit">TheStreet</a>, <a href="https://www.abc.net.au/news/2026-10-31/etsy-marketplace-updates-ai-guidelines-after-complaints/107328308">ABC</a>. Reviews: <a href="https://unstar.app/blog/is-etsy-still-handmade-ai-listings-dropshipping-reviews-2026">Unstar</a>. Results: <a href="https://www.sec.gov/Archives/edgar/data/0001370637/000137063726000090/q326shareholderletter.htm">Etsy Q3 letter</a>. Fees: <a href="https://checkoutpage.com/blog/etsy-fees">Checkout Page</a>. Alternatives: <a href="https://www.ecommerceceo.com/best-etsy-alternatives/">Ecommerce CEO</a> (earns affiliate fees), <a href="https://marmaladehandmade.com/">Marmalade</a>. Goimagine: <a href="https://www.valueaddedresource.net/goimagine-closing/">Value Added Resource</a>. Survey: <a href="https://www.pr.com/press-release/971818">SegmentOS press release</a>. Site structure: <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites">Google Search Central</a>. Social channels: <a href="https://help.erank.com/blog/best-social-media-platforms-for-etsy-sellers/">eRank</a>, <a href="https://84pins.com/best-social-media-for-organic-reach/">84pins</a> (both are vendors). Our own numbers: live site, production database and Storefront code, 3 December 2026. I found good coverage in the press but could not read the Reddit seller threads directly.</p></div></section>
 </main>
 <script>// «Made by somebody» — US campaign data. One source for the pitch page; after approval the same posts feed feeder.
-// us: 'ready' = promised on the live /us pages today · 'check' = built, not yet tried on a US shop · 'mx' = Mexico only today
+// us: 'ready' = promised on the live /us pages today · 'check' = read end to end in the code for a US shop on 2026-12-04
+// (faults found were fixed, sprint-4.md has the table), one signed-in try left · 'mx' = does not work for a US shop yet
 const FEATURES = [
  ['Open a shop from one sentence','Start','ready','Say what you make. See a shop. Keep it or close the tab.','Di qué vendes. Mira tu tienda. Quédatela o cierra la página.'],
  ['Start from a photo','Start','ready','One photo of your table is enough to start.','Con una foto de tu mesa ya empezaste.'],
@@ -235,26 +240,26 @@ const FEATURES = [
  ['Build it by hand','Start','ready','No AI required. A form, your words, your photos.','Sin IA también se puede: tus palabras y tus fotos.'],
  ['Money straight to your own Stripe','Money','ready','The money never stops at our house.','El dinero llega directo a tu cuenta.'],
  ['0% platform commission','Money','ready','We take nothing from the sale. Stripe charges its card fee.','No cobramos por venta. El procesador cobra lo suyo.'],
- ['Discount codes','Money','check','A code for the people who came to your last fair.','Un código para quien ya te compró una vez.'],
+ ['Discount codes','Money','check','A percent-off code for the people who came to your last fair.','Un código para quien ya te compró una vez.'],
  ['Know what you really earned','Money','check','Sold $40. Earned how much? Now you know.','Vendiste $400. ¿Y cuánto te quedó?'],
- ['Sell by subscription','Money','check','A print a month, for people who already love your prints.','Que te compren cada mes sin volver a pedirlo.'],
- ['Support button','Money','check','Some people just want you to keep making things.','Hay quien solo quiere que sigas haciéndolo.'],
+ ['Sell by subscription','Money','mx','A print a month, for people who already love your prints.','Que te compren cada mes sin volver a pedirlo.'],
+ ['Support button','Money','mx','Some people just want you to keep making things.','Hay quien solo quiere que sigas haciéndolo.'],
  ['Make an offer','Selling','ready','Haggle without twelve messages.','Regateo sin veinte mensajes.'],
  ['Offer rules','Selling','check','Say yes to good offers while you are at the wheel.','Acepta las buenas ofertas aunque estés trabajando.'],
  ['Personalized orders','Selling','check','“Make it out to Grandma.” There is a box for that.','«Que diga: para mi abue». Hay un espacio para eso.'],
  ['Messages with the buyer','Selling','check','Ask the person who made it.','Pregúntale a quien lo hizo.'],
  ['Digital files','Selling','ready','Sell the pattern. Sleep through the delivery.','Vende el archivo y duerme mientras se entrega.'],
- ['Rentals by date','Selling','check','Rent the looms, the tables, the photo booth.','Renta por fecha, con el total ya calculado.'],
+ ['Rentals by date','Selling','mx','Rent the looms, the tables, the photo booth.','Renta por fecha, con el total ya calculado.'],
  ['Event tickets with a seat limit','Selling','check','Eight seats at the wheel. Not nine.','Ocho lugares son ocho lugares.'],
  ['Services','Selling','ready','Your repair bench belongs on the board too.','Tu oficio también va en el tablero.'],
  ['Local pickup','Delivery','ready','Skip the box. Hand it over.','Sin caja: entrégalo en la mano.'],
  ['Ship your own way','Delivery','ready','Your carrier, your tape, your price.','Tu paquetería y tu precio.'],
  ['Your shop’s Wall','Your shop','check','A shop that shows what happened this week.','Una tienda que cuenta qué pasó esta semana.'],
  ['Collections','Your shop','check','Put the blue ones together.','Junta los azules.'],
- ['Your own domain','Your shop','check','Your name in the address bar.','Tu nombre en la barra de direcciones.'],
+ ['Your own domain','Your shop','mx','Your name in the address bar.','Tu nombre en la barra de direcciones.'],
  ['Put your shop on your website','Your shop','check','Keep your site. Add a shop to it.','Deja tu página como está y ponle tienda.'],
- ['Giveaways','Your shop','check','Give one away. Meet forty people.','Regala uno y conoce a cuarenta.'],
- ['Alerts where you look','Your shop','check','Orders by email, push or Telegram. You pick.','Avisos por correo, push o Telegram. Tú eliges.'],
+ ['Giveaways','Your shop','mx','Give one away. Meet forty people.','Regala uno y conoce a cuarenta.'],
+ ['Alerts where you look','Your shop','mx','Orders by email, push or Telegram. You pick.','Avisos por correo, push o Telegram. Tú eliges.'],
  ['Connect your own AI assistant','Your shop','check','Off unless you connect it.','Conecta tu Claude, ChatGPT o Gemini si quieres.'],
  ['Printed edition','Print','mx','(Idea) A paper catalog of people who make things.','Sal en la edición impresa.'],
  ['Catalog link, PDF and Meta catalog','Share','mx','','Un link de catálogo para mandar por WhatsApp.'],
@@ -265,21 +270,21 @@ const FEATURES = [
 ];
 // board: [heading, body, tab, caption, gate]
 const BOARD = [
- ['LOST','Handmade.\nLast seen around 2014.\nAnswers to “I made this myself.”\nMay be stuck behind 40 pages of the same lamp.','made by somebody','Have you seen it?\n\nWe’re starting a small board for things a person actually made or found. If that’s you, there’s room. If that’s what you shop for, come look.','promise'],
+ ['LOST','Handmade.\nLast seen around 2014.\nAnswers to “I made this myself.”\nMay be stuck behind 40 pages of the same lamp.','made by somebody','Have you seen it?\n\nWe’re starting a small board for things a person actually made or found. If that’s you, there’s room. If that’s what you shop for, come look.','none'],
  ['FOUND','One person who made the thing.\nHas paint on both elbows.\nVery happy to talk about it.\nClaim at the board.','talk to a maker','On most sites you buy from a listing. On the board, you buy from somebody, and you can write to them before you do.','test'],
- ['WANTED','Potters. Printmakers. Quilters.\nWhoever makes the tiny hats for cats.\nMust own hands.','open a shop','We’re looking for our first US shops: paper, clay, cloth, wood, wax.\n\nWe’re small and new here, and we’ll say so. You keep your other shops, and we set up your first ten items with you.','none'],
- ['MISSING','$4.25.\nLast seen leaving a $40 order.\nIf found, return to the person who made the mug.','keep the sale','Listing fee, transaction fee, payment fee. On a $40 order it adds up to about $4.25 on the biggest handmade site, before ads.\n\nHere the platform takes nothing. Stripe charges its card fee, about $1.46 on the same order.','fees'],
- ['ROOMMATE WANTED','Quiet ceramics seeks shelf-mates.\nBig window, lots of light.\nNo dropshippers.','share the shelf','The front page shows one thing per shop, and it changes every day. Nobody gets the whole window.','rotation'],
- ['LESSONS','How to read terms of service.\nFirst lesson free:\n“Your work is yours.”\nEnd of course.','read ours','We put it in writing: your photos, words and designs stay yours, and we don’t train AI on them or let anyone else do it. It takes a minute to read.','promise'],
- ['QUILTER SEEKS BUYERS','Influences: Grandma, bad weather, a 1974 sewing machine.\nNo flakes.','hear her out','Every shop on the board has a person behind it. This week, go read an About page before you look at a price.','none'],
- ['MOVING?','We’ll carry boxes.\nBring your product list.\nWe set up the first ten with you.\nPizza not included.','move your shop','Got a spreadsheet, a PDF or a link to your current store? That’s enough to start. You check every item before anyone sees it.','test'],
+ ['WANTED','Potters. Printmakers. Quilters.\nWhoever makes the tiny hats for cats.\nMust own hands.','open a booth','We’re looking for our first US makers: paper, clay, cloth, wood, wax.\n\nWe’re small and new here, and we’ll say so. The booth is free, you open it yourself, and you keep every other shop you have.','none'],
+ ['MISSING','$2.80.\nLast seen leaving a $40 order.\nIf found, return to the person who made the mug.','keep the sale','On a $40 order, the biggest handmade site keeps $2.80: a $0.20 listing fee plus 6.5%. Ads are extra.\n\nWe keep $0. Card processing is extra on both.\n\n(Their fees, read December 3, 2026.)','none'],
+ ['ROOMMATE WANTED','Quiet ceramics seeks shelf-mates.\nBig window, lots of light.\nNo dropshippers.','share the shelf','The front page shows one thing per maker at a time. Four items or four hundred, you get one spot in the window, and so does everybody else.','none'],
+ ['LESSONS','How to read terms of service.\nFirst lesson free:\n“Your work is yours.”\nEnd of course.','read ours','We put it in writing: your photos, words and designs stay yours. We don’t train AI on them, and we don’t sell them to anybody who does. It takes a minute to read.','none'],
+ ['QUILTER SEEKS BUYERS','Influences: Grandma, bad weather, a 1974 sewing machine.\nNo flakes.','hear her out','Every item on the board has a maker’s name on it. This week, read the name before you look at the price.','none'],
+ ['MOVING?','Bring your product list.\nOr just the link to your shop.\nYou check every box before it opens.\nPizza not included.','move your shop','Got a spreadsheet, a PDF or a link to your current store? That’s enough to start. You check every item before anyone sees it.','none'],
  ['HAVE YOU SEEN THIS VALENTINE?','Cut by hand.\nSlightly crooked.\nThat’s how you know.','find one','Six days. Cards, prints and small things from people who cut them out themselves. Ask the maker if it will arrive in time.','none'],
- ['FREE TO GOOD HOME','One shop page.\nHouse-trained.\nNo monthly fee. No cut of the sale.\nNeeds photos.','take one','Opening a shop costs nothing and running it costs nothing. Stripe charges its card fee when you sell.','none'],
+ ['FREE TO GOOD HOME','One booth.\nHouse-trained.\nNo monthly fee. No cut of the sale.\nNeeds photos.','take one','Opening a booth costs nothing and running it costs nothing. Stripe charges its card fee when you sell.','none'],
  ['ROOM FOR RENT','In somebody’s kitchen:\none shelf, morning light.\nPrefers a mug with a thumbprint in it.','fill the shelf','Somebody’s thumb was right there. That’s the whole pitch.','none'],
  ['FOUND!','Handmade.\nIt was here the whole time.\nThank you for looking.','see the board','In December we put up a LOST poster. These are the people who answered it.','shops'],
 ];
 const MARQUEE = [
- ['NO ROBOTS|WERE TRAINED|ON THIS QUILT','What you make here stays yours. No AI training on your photos, words or designs, by us or by anybody we work with. It’s in our terms.','promise'],
+ ['NO ROBOTS|WERE TRAINED|ON THIS QUILT','What you make stays yours. We don’t train AI on your photos, words or designs. It’s in writing.','none'],
  ['LAST MINUTE|GIFT? ASK A|MAKER NICELY','If it can’t arrive in time, ask for a photo of it being made. It’s a better card than most cards.','none'],
  ['NEW YEAR|SAME HANDS','Whatever you’re making in January, we hope the kiln behaves.','none'],
  ['HER MUGS ARE|LIMITED. SO ARE|OUR LETTRS','Small batches run out. Letters too.','none'],
@@ -299,19 +304,19 @@ const PLATES = [
  ['The Offer','tag','Yes, no, or meet in the middle.','A buyer makes an offer on the item. You accept, decline or counter. The conversation and the number stay in one place.','test'],
  ['The Cash Drawer','drawer','Your Stripe account. Not ours.','When a card payment goes through, it’s made to your own Stripe account, on the payout schedule you set there. We never hold it for you.','none'],
  ['The Parcel','parcel','Your carrier, your tape.','Ship the way you already ship, hand it over in person, or sell something with nothing to ship. We don’t add a markup to postage.','none'],
- ['The Pattern','pattern','Sell the file. Keep the pen.','Patterns, zines and printables count as made things, when a person made them. Sell the download next to the finished piece.','test'],
- ['The Coupon','coupon','For the people who found you first.','Make a discount code for last month’s fair, for repeat buyers or for your newsletter, and see how many times it was used.','test'],
+ ['The Pattern','pattern','Sell the file. Keep the pen.','Patterns, zines and printables count as made things, when a person made them. Sell the download next to the finished piece.','none'],
+ ['The Coupon','coupon','For the people who found you first.','Make a percent-off code for last month’s fair, for repeat buyers or for your newsletter, and see how many times it was used.','test'],
  ['The Wall','frame','What happened in the studio this week.','Your shop page can show more than a grid of products: a note, a new piece, the story behind a set. People come back to see what changed.','test'],
  ['The Workshop Seat','stool','Eight stools. Eight tickets.','Teaching a class? Set the number of seats. When they’re gone, the listing says sold out, so nobody turns up without a stool.','test'],
  ['The Shop in Your Window','window','Keep your site. Add a shop.','Already have a website you like? Put your items or a buy button on it. Your site stays the front door.','test'],
- ['The Name on the Door','door','yourname.com','Connect your own domain, so the address people remember is yours.','test'],
+ ['The Shelf','shelf','Put the blue ones together.','Group your items into collections: by glaze, by size, by “things my sister keeps trying to take home”. Buyers can browse them one shelf at a time.','test'],
 ];
 </script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const ART={pen:'<path d="M40 150h120M40 125h120M40 100h70"/><path d="M120 95 175 40l14 14-55 55-20 6z"/>',tag:'<path d="M50 60h70l45 45-60 60-55-55z"/><circle cx="75" cy="85" r="8"/><path d="M75 85C55 40 30 50 25 30"/>',drawer:'<rect x="35" y="60" width="130" height="50"/><path d="M25 110h150v45H25zM85 133h30M50 75h30v20H50zM90 75h30v20H90z"/>',parcel:'<path d="M35 75 100 45l65 30v65l-65 30-65-30zM35 75l65 30 65-30M100 105v65M67 60l65 30v25"/>',pattern:'<path d="M60 40h80l20 30-20 15v75H60V85L40 70z"/><path stroke-dasharray="6 6" d="M68 50h64l15 20-15 10v72H68V80L52 70z"/>',coupon:'<path stroke-dasharray="7 6" d="M30 60h140v80H30z"/><circle cx="60" cy="100" r="14"/><path d="M95 85h55M95 100h55M95 115h35"/>',frame:'<path d="M35 45h130v110H35zM47 57h106v86H47zM50 135l35-40 22 25 15-15 28 30"/><circle cx="125" cy="78" r="8"/>',stool:'<ellipse cx="100" cy="65" rx="45" ry="13"/><path d="M62 72 45 165M138 72l17 93M100 78v87M55 120h90"/>',window:'<path d="M35 70h130v95H35zM35 70l12-30h106l12 30M67 40l-4 30M100 40v30M133 40l4 30M50 85h45v50H50zM115 85h35v80h-35z"/>',door:'<path d="M60 35h80v135H60zM72 50h56v35H72zM72 98h56v55H72zM40 170h120"/><circle cx="122" cy="92" r="4"/>'};
+const ART={pen:'<path d="M40 150h120M40 125h120M40 100h70"/><path d="M120 95 175 40l14 14-55 55-20 6z"/>',tag:'<path d="M50 60h70l45 45-60 60-55-55z"/><circle cx="75" cy="85" r="8"/><path d="M75 85C55 40 30 50 25 30"/>',drawer:'<rect x="35" y="60" width="130" height="50"/><path d="M25 110h150v45H25zM85 133h30M50 75h30v20H50zM90 75h30v20H90z"/>',parcel:'<path d="M35 75 100 45l65 30v65l-65 30-65-30zM35 75l65 30 65-30M100 105v65M67 60l65 30v25"/>',pattern:'<path d="M60 40h80l20 30-20 15v75H60V85L40 70z"/><path stroke-dasharray="6 6" d="M68 50h64l15 20-15 10v72H68V80L52 70z"/>',coupon:'<path stroke-dasharray="7 6" d="M30 60h140v80H30z"/><circle cx="60" cy="100" r="14"/><path d="M95 85h55M95 100h55M95 115h35"/>',frame:'<path d="M35 45h130v110H35zM47 57h106v86H47zM50 135l35-40 22 25 15-15 28 30"/><circle cx="125" cy="78" r="8"/>',stool:'<ellipse cx="100" cy="65" rx="45" ry="13"/><path d="M62 72 45 165M138 72l17 93M100 78v87M55 120h90"/>',window:'<path d="M35 70h130v95H35zM35 70l12-30h106l12 30M67 40l-4 30M100 40v30M133 40l4 30M50 85h45v50H50zM115 85h35v80h-35z"/>',shelf:'<path d="M30 90h140M30 160h140M40 90v12M160 90v12M40 160v10M160 160v10"/><path d="M45 88V58h28v30M73 66c12-2 12 16 0 14M90 88c-6-14 0-30 12-32 12 2 18 18 12 32M128 88l6-38h14l6 38M48 158c-8-18 4-30 20-30s28 12 20 30M104 158v-34h22v34M140 158c-4-20 2-26 12-26s16 6 12 26"/>',door:'<path d="M60 35h80v135H60zM72 50h56v35H72zM72 98h56v55H72zM40 170h120"/><circle cx="122" cy="92" r="4"/>'};
 const P={
- board(h,b,t,i=0){const lw=Math.max(...h.split(' ').map(x=>x.length)),fs=Math.min(19,86/lw,h.length>20?10:h.length>12?12:19);return `<div class="p cork"><div class="sheet" style="--fs:${fs}cqw;--r:${[-1.4,1.1,-.6][i%3]}deg"><div class="paper"><h4>${esc(h)}</h4><p>${esc(b)}</p></div><div class="tabs">${[0,1,2,3,4,5,6].map(n=>`<span ${n===(i*2+1)%7||n===(i*3+4)%7?'class="gone" aria-hidden="true"':''}>${esc(t)}<br>miyagisanchez.com/us</span>`).join('')}</div></div></div>`},
+ board(h,b,t,i=0){const lw=Math.max(...h.split(' ').map(x=>x.length)),fs=Math.min(19,86/lw,h.length>12?10:19);return `<div class="p cork"><div class="sheet" style="--fs:${fs}cqw;--r:${[-1.4,1.1,-.6][i%3]}deg"><div class="paper"><h4>${esc(h)}</h4><p>${esc(b)}</p></div><div class="tabs">${[0,1,2,3,4,5,6].map(n=>`<span ${n===(i*2+1)%7||n===(i*3+4)%7?'class="gone" aria-hidden="true"':''}>${esc(t)}<br>miyagisanchez.com/us</span>`).join('')}</div></div></div>`},
  marquee(l){return `<div class="p dusk"><div class="leg" style="left:24%"></div><div class="leg" style="right:24%"></div><div class="cap2">Miyagi Sánchez</div><div class="mq">${l.split('|').map(x=>`<b style="font-size:${Math.min(10.4,150/Math.max(...l.split('|').map(y=>y.length)))}cqw">${esc(x)}</b>`).join('')}</div></div>`},
  plate(h,a,l,i=0){return `<div class="p cat"><h4>${esc(h)}</h4><svg viewBox="15 25 170 150" role="img" aria-label="Line drawing: ${esc(h)}">${ART[a]}</svg><p>${esc(l)}</p><small>Fig. ${i+1} · miyagisanchez.com/us</small></div>`},
  show(a,b,c){return `<div class="p show"><i>${a}</i><b>${b}</b><u>${c}</u></div>`},
@@ -330,7 +335,7 @@ const IDEAS={
  'Farm stand':['<b>Keep for spring.</b> The honesty box says “we trust each other” better than any badge. It suits food, plants and local pickup.',()=>[P.road('EGGS','HONEY','QUILTS'),P.road('SLOW DOWN','POTTERY','AHEAD'),P.road('NOBODY HERE','LEAVE MONEY','TAKE A MUG')]]};
 function chips(el,opts,cur,fn){el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o===cur);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(o)};el.append(b)});fn(cur)}
 chips($('ic'),Object.keys(IDEAS),'Corkboard',o=>{$('iw').innerHTML=IDEAS[o][0];$('ip').innerHTML=IDEAS[o][1]().join('')});
-const GATE={promise:['Needs the promise live','mid'],test:['Try on a US shop first','mid'],fees:['Confirm Etsy’s fees first','mid'],rotation:['Needs daily rotation live','mid'],shops:['Needs real shops','mid'],person:['Needs a maker’s yes','mid'],none:['Ready','ok']};
+const GATE={test:['One signed-in try left','mid'],shops:['Needs real shops','mid'],person:['Needs a maker’s yes','mid'],none:['Ready','ok']};
 const posts=[],at=(w,d)=>new Date(2026,11,14+w*7+d,12);
 for(let w=0;w<12;w++){const b=BOARD[w],m=MARQUEE[w],p=PLATES[w];
  posts.push({w,d:at(w,0),k:'Corkboard',art:P.board(b[0],b[1],b[2],w),c:b[3],g:b[4]});
@@ -340,9 +345,9 @@ for(let w=0;w<12;w++){const b=BOARD[w],m=MARQUEE[w],p=PLATES[w];
 $('ch').textContent=`The calendar: ${posts.length} posts in 12 weeks`;
 let all=false,kind='All';function draw(){const L=posts.filter(p=>(kind==='All'||p.k===kind)&&(all||p.w<3||kind!=='All'));$('pl').innerHTML=L.map(p=>`<article class="post">${p.art}<header><b>${p.d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><span>${p.k}</span><span class="tag ${GATE[p.g][1]}">${GATE[p.g][0]}</span></header><p class="cap">${esc(p.c)}</p></article>`).join('');$('more').hidden=all||kind!=='All'}
 chips($('pf'),['All','Corkboard','Marquee','Catalog page','New on the board'],'All',o=>{kind=o;draw()});$('more').onclick=()=>{all=true;draw()};
-const ST={ready:['Ready','ok'],check:['Check first','mid'],mx:['Mexico only','no']},cnt=k=>FEATURES.filter(f=>f[2]===k).length,usN=cnt('ready')+cnt('check');
-$('fs').innerHTML=`This list has ${FEATURES.length} features we’ve barely talked about. At four posts each, that’s <b>${FEATURES.length*4} posts for Mexico</b> and <b>${usN*4} for the US</b>. At one feature post a week, the US list lasts ${Math.floor(usN*4/52)} years. ${cnt('ready')} are promised on our US pages today, ${cnt('check')} are built but untested on a US shop, and ${cnt('mx')} are Mexico only for now.`;
-chips($('ff'),['All','Ready','Check first','Mexico only'],'All',o=>{$('ft').innerHTML=FEATURES.filter(f=>o==='All'||ST[f[2]][0]===o).map(f=>`<tr><td><b>${f[0]}</b><br><small>${f[1]}</small></td><td><span class="tag ${ST[f[2]][1]}">${ST[f[2]][0]}</span></td><td>${f[3]||'—'}</td><td lang="es">${f[4]||'—'}</td></tr>`).join('')});
+const ST={ready:['Ready','ok'],check:['One try left','mid'],mx:['Not in the US yet','no']},cnt=k=>FEATURES.filter(f=>f[2]===k).length,usN=cnt('ready')+cnt('check');
+$('fs').innerHTML=`This list has ${FEATURES.length} features we’ve barely talked about. At four posts each, that’s <b>${FEATURES.length*4} posts for Mexico</b> and <b>${usN*4} for the US</b>. At one feature post a week, the US list lasts ${Math.floor(usN*4/52)} years. ${cnt('ready')} are promised on our US pages today, ${cnt('check')} work for a US shop in the code and need one signed-in try, and ${cnt('mx')} don’t work in the US yet.`;
+chips($('ff'),['All','Ready','One try left','Not in the US yet'],'All',o=>{$('ft').innerHTML=FEATURES.filter(f=>o==='All'||ST[f[2]][0]===o).map(f=>`<tr><td><b>${f[0]}</b><br><small>${f[1]}</small></td><td><span class="tag ${ST[f[2]][1]}">${ST[f[2]][0]}</span></td><td>${f[3]||'—'}</td><td lang="es">${f[4]||'—'}</td></tr>`).join('')});
 
 const NAMES=[['Booth','Recommended','Every maker knows the craft-fair booth, and most have paid for one. “Get a free booth” says what it is and what it costs.','Your booth: miyagisanchez.com/us/s/clayhouse'],
 ['Table','','What you rent at a flea market or a church fair. Plainer and friendlier, but “a table” also means a spreadsheet and a dinner table.','Get a free table at the fair'],

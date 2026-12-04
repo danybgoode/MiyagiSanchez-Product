@@ -3,16 +3,16 @@
 > **GENERATED — do not hand-edit.** `node scripts/owed-ledger.mjs`.
 > Re-derived from the spec tree on every run, never from a maintained list.
 
-_Generated: 2026-11-06_
+_Generated: 2026-12-04_
 
-**86 check(s) owed across 79 spec file(s).**
+**85 check(s) owed across 79 spec file(s).**
 
 | Category | Count | What it means |
 |---|---|---|
 | money-path | 18 | Touches checkout, payment or order state — run these first |
 | auth-path | 15 | Needs a real signed-in session a script cannot mint against production |
 | admin-only | 4 | Behind an admin surface |
-| other | 49 | Everything the rules could not confidently place — **not a bin, a to-triage list** |
+| other | 48 | Everything the rules could not confidently place — **not a bin, a to-triage list** |
 
 ## money-path (18)
 
@@ -60,7 +60,7 @@ _Generated: 2026-11-06_
 - `apps/storefront/e2e/admin-seleccion.browser.spec.ts:10` — The full pin → drag → homepage-reflects flow is owed to Daniel on prod.
 - `apps/storefront/e2e/promoter-commission.spec.ts:22` — NOT covered (owed to Daniel — sprint-3.md smoke): the dashboard + admin settlement
 
-## other (49)
+## other (48)
 
 - `apps/storefront/e2e/agent-connector.spec.ts:19` — NOT covered (owed to Daniel — sprint-2.md smoke walkthrough steps 2–4): the live
 - `apps/storefront/e2e/agent-prompt.browser.spec.ts:15` — owed to Daniel.
@@ -69,7 +69,6 @@ _Generated: 2026-11-06_
 - `apps/storefront/e2e/conversation-ledger-api.spec.ts:12` — (owed to Daniel) — stated in the PR.
 - `apps/storefront/e2e/cross-channel-trust.browser.spec.ts:18` — there. The live custom-domain + subdomain cosmetic look is owed to Daniel.
 - `apps/storefront/e2e/custom-domain-paywall.spec.ts:31` — NOT covered here (owed to Daniel — sprint-1.md smoke walkthrough): the live
-- `apps/storefront/e2e/custom-domain-paywall.spec.ts:131` — anonymously). Live card purchase is owed to Daniel (sprint-2.md smoke).
 - `apps/storefront/e2e/custom-domain-paywall.spec.ts:171` — NOT covered here (owed to Daniel — sprint-3.md smoke): the live coupon
 - `apps/storefront/e2e/domain-coupon.spec.ts:29` — NOT covered here (owed to Daniel — sprint-1.md smoke walkthrough): the live
 - `apps/storefront/e2e/growth-track-api.spec.ts:9` — 200-skipped / 202-forwarded paths are owed to Daniel (Sprint 1 smoke —
@@ -93,7 +92,7 @@ _Generated: 2026-11-06_
 - `apps/storefront/e2e/promoter-cadence.spec.ts:34` — assertion) is owed to Daniel — see sprint-2.md.
 - `apps/storefront/e2e/promoter-close-migration.spec.ts:12` — (a real quote closed, cash + net-remittance variants) is owed to Daniel —
 - `apps/storefront/e2e/promoter-close.spec.ts:22` — NOT covered (owed to Daniel — sprint-4.md smoke): the live card charge on a
-- `apps/storefront/e2e/promoter-close.spec.ts:164` — NOT covered here (owed to Daniel — sprint-1.md smoke walkthrough, and the
+- `apps/storefront/e2e/promoter-close.spec.ts:176` — NOT covered here (owed to Daniel — sprint-1.md smoke walkthrough, and the
 - `apps/storefront/e2e/promoter-landing-mobile.browser.spec.ts:8` — on-screen-keyboard viewport, safe-area insets) stay owed to Daniel.
 - `apps/storefront/e2e/promoter-program.spec.ts:28` — NOT covered (owed to Daniel — sprint-1.md smoke walkthrough): the live discount
 - `apps/storefront/e2e/promoter-transfer.spec.ts:25` — NOT covered (owed to Daniel — sprint-4.md smoke): a real transfer → approve →
@@ -103,7 +102,7 @@ _Generated: 2026-11-06_
 - `apps/storefront/e2e/relationship-stewardship.spec.ts:13` — NOT covered here (owed to Daniel — sprint-2.md's smoke walkthrough): the
 - `apps/storefront/e2e/scorecard-endpoint-routes.spec.ts:18` — are owed to Daniel as the Sprint 1 smoke walkthrough (step 2).
 - `apps/storefront/e2e/seller-acquisition-mobile.browser.spec.ts:7` — insets) still evade headless viewport checks and stay owed to Daniel (see sprint-4.md walkthrough).
-- `apps/storefront/e2e/seller-mode.spec.ts:102` — sprint's stated "owed to Daniel" browser smokes (sprint-6.md);
+- `apps/storefront/e2e/seller-mode.spec.ts:105` — sprint's stated "owed to Daniel" browser smokes (sprint-6.md);
 - `apps/storefront/e2e/seller-unclaimed-s3.browser.spec.ts:21` — Until that fixture exists the 375px sub-nav check is owed to Daniel.
 - `apps/storefront/e2e/shop-ping.spec.ts:7` — The live Telegram send is owed to Daniel; this asserts the deterministic seam
 - `apps/storefront/e2e/shop-settings-returns.browser.spec.ts:17` — MS_TEST_SELLER_EMAIL. The live save round-trip is owed to Daniel.

@@ -59,10 +59,11 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 .tabs span{flex:1;border-top:.35cqw dashed #8a8578;border-right:.35cqw dashed #8a8578;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;text-align:center;font:700 2.35cqw/1.25 "Courier Prime",monospace;white-space:nowrap;color:#262420}.tabs span:last-child{border-right:0}
 .tabs span.gone{color:transparent;border:0;align-self:flex-start;height:12%;clip-path:polygon(0 0,100% 0,100% 50%,88% 78%,74% 46%,60% 88%,46% 56%,30% 96%,16% 60%,0 84%)}
 .dusk{background:linear-gradient(#23395B,#C9705A 62%,#F0B46E 78%,#2A2A2E 78%)}
+.dusk::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .mq{position:absolute;left:7%;right:7%;top:20%;border:2.2cqw solid #B4281E;background:#FFF9E4;box-shadow:0 0 12cqw #ffe9a866;padding:3cqw 1cqw}
 .mq b{display:block;font:600 10.4cqw/1 "Oswald",Impact,sans-serif;text-align:center;letter-spacing:.02em;border-bottom:.5cqw solid #bbb39a;padding:2cqw 0 1.6cqw;white-space:nowrap}.mq b:last-child{border:0}
 .cap2{position:absolute;left:24%;right:24%;top:10%;background:#B4281E;color:#FFF3C9;font:400 5.4cqw/1 "Lilita One",sans-serif;text-align:center;padding:2.6cqw 0;border-radius:3cqw 3cqw 0 0}
-.leg{position:absolute;top:60%;bottom:13%;width:3cqw;background:#3a3a40}
+.leg{position:absolute;top:30%;bottom:13%;width:3cqw;background:#3a3a40}
 .cat{background-color:#F3F5EC;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.5),transparent 60%);box-shadow:inset 0 0 6cqw rgba(120,100,60,.18);color:#1D3A66;padding:7%;display:flex;flex-direction:column}
 .cat h4{font:700 9cqw/1 var(--head);margin:0;border-top:.8cqw solid;border-bottom:.3cqw solid;padding:2.6cqw 0}.cat svg{overflow:visible;flex:1;min-height:0;width:100%;stroke:#1D3A66;fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;margin:3cqw 0}
 .cat p{font:700 5cqw/1.25 "Courier Prime",monospace;margin:0;border-top:.3cqw solid;padding-top:2.6cqw;max-width:none}.cat small{font:700 3.1cqw/1.3 "Courier Prime",monospace;color:#1D3A66;margin-top:2cqw}
@@ -82,6 +83,7 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);border-r
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav aria-label="Sections"><div class="wrap"><a href="#market">Market</a><a href="#promise">Promise</a><a href="#door">Marketplace</a><a href="#idea">Campaign</a><a href="#booth">Free booth</a><a href="#wayin">Landing</a><a href="#sellers">First sellers</a><a href="#posts">Posts</a><a href="#features">Feature library</a><a href="#emails">Emails</a><a href="#seo">SEO</a><a href="#plan">Build plan</a><a href="#decide">Your decisions</a></div></nav>
+<!-- Pitch approved 2026-12-03. The calendar, features and invitation are kept current; the rest is the pitch as approved. -->
 <header><div class="wrap hero"><div>
 <p class="meta">Miyagi Sánchez · US marketplace plan · 3 December 2026</p>
 <h1>Made by somebody</h1>
@@ -170,16 +172,18 @@ If we ever change this, we’ll ask you first.</div><p class="note">Have a lawye
 <section id="sellers"><div class="wrap"><h2>Find the first 30 shops by hand</h2>
 <p>The US has no shop run by a real outside merchant yet. Posts can’t fix that, but personal invitations can. A follower who lands on seven items won’t come back.</p>
 <div class="two sub"><div><h3>Who to write to, in order</h3><ol><li><b>Makers who said publicly that they’re leaving.</b> They already have a following and a reason.</li><li><b>Illustrators, card makers and printmakers.</b> Their work is the easiest for AI to copy, and it’s cheap to ship.</li><li><b>Latino makers in the US.</b> Our name and the Spanish page at <code>/us/vende</code> are an advantage nobody else on that list has.</li><li><b>Vendors at winter and spring craft fairs.</b> Fair websites often publish vendor lists.</li></ol>
-<h3 class="sub">What they get</h3><ul><li>We set up their first 10 items with them.</li><li>A “Founding shop” mark and an early place on the front page.</li><li>One post about them, approved by them.</li><li>They keep every other shop they have.</li></ul></div>
+<h3 class="sub">What they get</h3><ul><li>A free booth they open themselves, from a link, a photo or a list.</li><li>A place on the front page: new shops go first.</li><li>One post about them, approved by them.</li><li>They keep every other shop they have.</li></ul></div>
 <div><h3>The invitation</h3><div class="letter">Hi [name],
 
 I saw your post about closing your shop, and I’m sorry. [One true sentence about their work.]
 
-I run Miyagi Sánchez, a small marketplace that just opened in the US. We take no cut of your sales, the money goes to your own Stripe account, and our terms say we don’t train AI on your work: [link].
+I run Miyagi Sánchez, a small marketplace that just opened in the US. We take no cut of your sales, the money goes to your own Stripe account, and we put in writing that we don’t train AI on your work: miyagisanchez.com/us/promise
 
-We’re new here, and we don’t have many buyers yet. We’re looking for 30 makers to start with. Keep your own site. If you send me ten items, I’ll set them up with you.
+We’re new here, and we don’t have many buyers yet. Keep your own site and every other shop you have.
 
-Would you like to see what your page would look like?
+If you’re curious, paste your shop’s link here and you’ll see your booth before you sign up: miyagisanchez.com/us/booth
+
+If it’s not for you, no reply needed.
 
 Daniel</div><p class="note">Write to each person individually, 10 a day. Cold email in the US needs a postal address and a way to opt out. Send it only after the promise page is live.</p></div></div></div></section>
 
@@ -228,9 +232,9 @@ Daniel</div><p class="note">Write to each person individually, 10 a day. Cold em
 <script>/*DATA*/</script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const ART={pen:'<path d="M40 150h120M40 125h120M40 100h70"/><path d="M120 95 175 40l14 14-55 55-20 6z"/>',tag:'<path d="M50 60h70l45 45-60 60-55-55z"/><circle cx="75" cy="85" r="8"/><path d="M75 85C55 40 30 50 25 30"/>',drawer:'<rect x="35" y="60" width="130" height="50"/><path d="M25 110h150v45H25zM85 133h30M50 75h30v20H50zM90 75h30v20H90z"/>',parcel:'<path d="M35 75 100 45l65 30v65l-65 30-65-30zM35 75l65 30 65-30M100 105v65M67 60l65 30v25"/>',pattern:'<path d="M60 40h80l20 30-20 15v75H60V85L40 70z"/><path stroke-dasharray="6 6" d="M68 50h64l15 20-15 10v72H68V80L52 70z"/>',coupon:'<path stroke-dasharray="7 6" d="M30 60h140v80H30z"/><circle cx="60" cy="100" r="14"/><path d="M95 85h55M95 100h55M95 115h35"/>',frame:'<path d="M35 45h130v110H35zM47 57h106v86H47zM50 135l35-40 22 25 15-15 28 30"/><circle cx="125" cy="78" r="8"/>',stool:'<ellipse cx="100" cy="65" rx="45" ry="13"/><path d="M62 72 45 165M138 72l17 93M100 78v87M55 120h90"/>',window:'<path d="M35 70h130v95H35zM35 70l12-30h106l12 30M67 40l-4 30M100 40v30M133 40l4 30M50 85h45v50H50zM115 85h35v80h-35z"/>',door:'<path d="M60 35h80v135H60zM72 50h56v35H72zM72 98h56v55H72zM40 170h120"/><circle cx="122" cy="92" r="4"/>'};
+const ART={pen:'<path d="M40 150h120M40 125h120M40 100h70"/><path d="M120 95 175 40l14 14-55 55-20 6z"/>',tag:'<path d="M50 60h70l45 45-60 60-55-55z"/><circle cx="75" cy="85" r="8"/><path d="M75 85C55 40 30 50 25 30"/>',drawer:'<rect x="35" y="60" width="130" height="50"/><path d="M25 110h150v45H25zM85 133h30M50 75h30v20H50zM90 75h30v20H90z"/>',parcel:'<path d="M35 75 100 45l65 30v65l-65 30-65-30zM35 75l65 30 65-30M100 105v65M67 60l65 30v25"/>',pattern:'<path d="M60 40h80l20 30-20 15v75H60V85L40 70z"/><path stroke-dasharray="6 6" d="M68 50h64l15 20-15 10v72H68V80L52 70z"/>',coupon:'<path stroke-dasharray="7 6" d="M30 60h140v80H30z"/><circle cx="60" cy="100" r="14"/><path d="M95 85h55M95 100h55M95 115h35"/>',frame:'<path d="M35 45h130v110H35zM47 57h106v86H47zM50 135l35-40 22 25 15-15 28 30"/><circle cx="125" cy="78" r="8"/>',stool:'<ellipse cx="100" cy="65" rx="45" ry="13"/><path d="M62 72 45 165M138 72l17 93M100 78v87M55 120h90"/>',window:'<path d="M35 70h130v95H35zM35 70l12-30h106l12 30M67 40l-4 30M100 40v30M133 40l4 30M50 85h45v50H50zM115 85h35v80h-35z"/>',shelf:'<path d="M30 90h140M30 160h140M40 90v12M160 90v12M40 160v10M160 160v10"/><path d="M45 88V58h28v30M73 66c12-2 12 16 0 14M90 88c-6-14 0-30 12-32 12 2 18 18 12 32M128 88l6-38h14l6 38M48 158c-8-18 4-30 20-30s28 12 20 30M104 158v-34h22v34M140 158c-4-20 2-26 12-26s16 6 12 26"/>',door:'<path d="M60 35h80v135H60zM72 50h56v35H72zM72 98h56v55H72zM40 170h120"/><circle cx="122" cy="92" r="4"/>'};
 const P={
- board(h,b,t,i=0){const lw=Math.max(...h.split(' ').map(x=>x.length)),fs=Math.min(19,86/lw,h.length>20?10:h.length>12?12:19);return `<div class="p cork"><div class="sheet" style="--fs:${fs}cqw;--r:${[-1.4,1.1,-.6][i%3]}deg"><div class="paper"><h4>${esc(h)}</h4><p>${esc(b)}</p></div><div class="tabs">${[0,1,2,3,4,5,6].map(n=>`<span ${n===(i*2+1)%7||n===(i*3+4)%7?'class="gone" aria-hidden="true"':''}>${esc(t)}<br>miyagisanchez.com/us</span>`).join('')}</div></div></div>`},
+ board(h,b,t,i=0){const lw=Math.max(...h.split(' ').map(x=>x.length)),fs=Math.min(19,86/lw,h.length>12?10:19);return `<div class="p cork"><div class="sheet" style="--fs:${fs}cqw;--r:${[-1.4,1.1,-.6][i%3]}deg"><div class="paper"><h4>${esc(h)}</h4><p>${esc(b)}</p></div><div class="tabs">${[0,1,2,3,4,5,6].map(n=>`<span ${n===(i*2+1)%7||n===(i*3+4)%7?'class="gone" aria-hidden="true"':''}>${esc(t)}<br>miyagisanchez.com/us</span>`).join('')}</div></div></div>`},
  marquee(l){return `<div class="p dusk"><div class="leg" style="left:24%"></div><div class="leg" style="right:24%"></div><div class="cap2">Miyagi Sánchez</div><div class="mq">${l.split('|').map(x=>`<b style="font-size:${Math.min(10.4,150/Math.max(...l.split('|').map(y=>y.length)))}cqw">${esc(x)}</b>`).join('')}</div></div>`},
  plate(h,a,l,i=0){return `<div class="p cat"><h4>${esc(h)}</h4><svg viewBox="15 25 170 150" role="img" aria-label="Line drawing: ${esc(h)}">${ART[a]}</svg><p>${esc(l)}</p><small>Fig. ${i+1} · miyagisanchez.com/us</small></div>`},
  show(a,b,c){return `<div class="p show"><i>${a}</i><b>${b}</b><u>${c}</u></div>`},
@@ -249,7 +253,7 @@ const IDEAS={
  'Farm stand':['<b>Keep for spring.</b> The honesty box says “we trust each other” better than any badge. It suits food, plants and local pickup.',()=>[P.road('EGGS','HONEY','QUILTS'),P.road('SLOW DOWN','POTTERY','AHEAD'),P.road('NOBODY HERE','LEAVE MONEY','TAKE A MUG')]]};
 function chips(el,opts,cur,fn){el.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o===cur);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(o)};el.append(b)});fn(cur)}
 chips($('ic'),Object.keys(IDEAS),'Corkboard',o=>{$('iw').innerHTML=IDEAS[o][0];$('ip').innerHTML=IDEAS[o][1]().join('')});
-const GATE={promise:['Needs the promise live','mid'],test:['Try on a US shop first','mid'],fees:['Confirm Etsy’s fees first','mid'],rotation:['Needs daily rotation live','mid'],shops:['Needs real shops','mid'],person:['Needs a maker’s yes','mid'],none:['Ready','ok']};
+const GATE={test:['One signed-in try left','mid'],shops:['Needs real shops','mid'],person:['Needs a maker’s yes','mid'],none:['Ready','ok']};
 const posts=[],at=(w,d)=>new Date(2026,11,14+w*7+d,12);
 for(let w=0;w<12;w++){const b=BOARD[w],m=MARQUEE[w],p=PLATES[w];
  posts.push({w,d:at(w,0),k:'Corkboard',art:P.board(b[0],b[1],b[2],w),c:b[3],g:b[4]});
@@ -259,9 +263,9 @@ for(let w=0;w<12;w++){const b=BOARD[w],m=MARQUEE[w],p=PLATES[w];
 $('ch').textContent=`The calendar: ${posts.length} posts in 12 weeks`;
 let all=false,kind='All';function draw(){const L=posts.filter(p=>(kind==='All'||p.k===kind)&&(all||p.w<3||kind!=='All'));$('pl').innerHTML=L.map(p=>`<article class="post">${p.art}<header><b>${p.d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b><span>${p.k}</span><span class="tag ${GATE[p.g][1]}">${GATE[p.g][0]}</span></header><p class="cap">${esc(p.c)}</p></article>`).join('');$('more').hidden=all||kind!=='All'}
 chips($('pf'),['All','Corkboard','Marquee','Catalog page','New on the board'],'All',o=>{kind=o;draw()});$('more').onclick=()=>{all=true;draw()};
-const ST={ready:['Ready','ok'],check:['Check first','mid'],mx:['Mexico only','no']},cnt=k=>FEATURES.filter(f=>f[2]===k).length,usN=cnt('ready')+cnt('check');
-$('fs').innerHTML=`This list has ${FEATURES.length} features we’ve barely talked about. At four posts each, that’s <b>${FEATURES.length*4} posts for Mexico</b> and <b>${usN*4} for the US</b>. At one feature post a week, the US list lasts ${Math.floor(usN*4/52)} years. ${cnt('ready')} are promised on our US pages today, ${cnt('check')} are built but untested on a US shop, and ${cnt('mx')} are Mexico only for now.`;
-chips($('ff'),['All','Ready','Check first','Mexico only'],'All',o=>{$('ft').innerHTML=FEATURES.filter(f=>o==='All'||ST[f[2]][0]===o).map(f=>`<tr><td><b>${f[0]}</b><br><small>${f[1]}</small></td><td><span class="tag ${ST[f[2]][1]}">${ST[f[2]][0]}</span></td><td>${f[3]||'—'}</td><td lang="es">${f[4]||'—'}</td></tr>`).join('')});
+const ST={ready:['Ready','ok'],check:['One try left','mid'],mx:['Not in the US yet','no']},cnt=k=>FEATURES.filter(f=>f[2]===k).length,usN=cnt('ready')+cnt('check');
+$('fs').innerHTML=`This list has ${FEATURES.length} features we’ve barely talked about. At four posts each, that’s <b>${FEATURES.length*4} posts for Mexico</b> and <b>${usN*4} for the US</b>. At one feature post a week, the US list lasts ${Math.floor(usN*4/52)} years. ${cnt('ready')} are promised on our US pages today, ${cnt('check')} work for a US shop in the code and need one signed-in try, and ${cnt('mx')} don’t work in the US yet.`;
+chips($('ff'),['All','Ready','One try left','Not in the US yet'],'All',o=>{$('ft').innerHTML=FEATURES.filter(f=>o==='All'||ST[f[2]][0]===o).map(f=>`<tr><td><b>${f[0]}</b><br><small>${f[1]}</small></td><td><span class="tag ${ST[f[2]][1]}">${ST[f[2]][0]}</span></td><td>${f[3]||'—'}</td><td lang="es">${f[4]||'—'}</td></tr>`).join('')});
 
 const NAMES=[['Booth','Recommended','Every maker knows the craft-fair booth, and most have paid for one. “Get a free booth” says what it is and what it costs.','Your booth: miyagisanchez.com/us/s/clayhouse'],
 ['Table','','What you rent at a flea market or a church fair. Plainer and friendlier, but “a table” also means a spreadsheet and a dinner table.','Get a free table at the fair'],

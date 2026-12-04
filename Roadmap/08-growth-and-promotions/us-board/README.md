@@ -72,7 +72,8 @@ Etsy's new terms start 16 December 2026 and makers are looking for a second plac
 
 ### Found while building (2026-12-04)
 - All three US shops on the board are unclaimed, our own Miyagi Sánchez Press included. On 9 December decision 4 hides them all and the board is empty, unless Press is claimed first.
-- Sprint 4 waits for Daniel's feedback on the ad art (top of `sprint-4.md`).
+- An item needs a photo to be on the front page. Miyagi Sánchez Press has one item and no photo, so claiming the shop is not enough: without a photo the board has no items from 9 December.
+- «No new failures» was partly false in sprint 3: the script that filtered the offline test run skipped a failure when the next one was a network error. It hid two real ones from sprint 3, both fixed in #552.
 
 ### Found while building (2026-12-03)
 - **The backend fell over under a burst of requests** (my own test runs, which hit production by default). Every catalog read ran one query per shop, 66 in all, and the home page asked for 17 category counts at once. Fixed in #264 and #547. Do not send campaign traffic before both are live.

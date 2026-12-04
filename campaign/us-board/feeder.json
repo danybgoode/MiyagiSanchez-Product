@@ -1,0 +1,817 @@
+{
+ "account": "miyagius",
+ "timezone": "America/New_York",
+ "late_grace_hours": 6,
+ "min_gap_hours": 2,
+ "_source": "miyagisanchez-product/campaign/us-board (schedule.mjs). Generated: edit data.js and run it again.",
+ "channels": {
+  "instagram": "auto",
+  "threads": "auto"
+ },
+ "posts": [
+  {
+   "id": "cork-01",
+   "at": "2026-12-14 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-01.jpg",
+     "alt": "A paper flyer pinned to a corkboard: LOST · Handmade. Last seen around 2014. Answers to “I made this myself.” May be stuck behind 40 pages of the same lamp."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Have you seen it?\n\nWe’re starting a small board for things a person actually made or found. If that’s you, there’s room. If that’s what you shop for, come look.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Have you seen it?\n\nWe’re starting a small board for things a person actually made or found. If that’s you, there’s room. If that’s what you shop for, come look.\n\nhttps://miyagisanchez.com/us/booth?poster=lost&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-01",
+     "at": "2026-12-14 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-01",
+   "at": "2026-12-16 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-01.jpg",
+     "alt": "A roadside letter sign at dusk: NO ROBOTS · WERE TRAINED · ON THIS QUILT"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "What you make stays yours. We don’t train AI on your photos, words or designs, and we only use AI tools whose terms say they don’t either. It’s in writing.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "What you make stays yours. We don’t train AI on your photos, words or designs, and we only use AI tools whose terms say they don’t either. It’s in writing.\n\nhttps://miyagisanchez.com/us/promise?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-01",
+     "at": "2026-12-16 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-01",
+   "at": "2026-12-18 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-01.jpg",
+     "alt": "A page from an old mail-order catalog: The Order Form · “Make it out to Grandma.”"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Let buyers add a name, a date or a note to the order. You decide what to ask and how long it can be. No more digging through messages for the spelling of Aunt Siobhan.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Let buyers add a name, a date or a note to the order. You decide what to ask and how long it can be. No more digging through messages for the spelling of Aunt Siobhan.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-01",
+     "at": "2026-12-18 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-01",
+   "at": "2026-12-19 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-02",
+   "at": "2026-12-21 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-02.jpg",
+     "alt": "A paper flyer pinned to a corkboard: FOUND · One person who made the thing. Has paint on both elbows. Very happy to talk about it. Claim at the board."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "On most sites you buy from a listing. On the board, you buy from somebody, and you can write to them before you do.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "On most sites you buy from a listing. On the board, you buy from somebody, and you can write to them before you do.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-02",
+     "at": "2026-12-21 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-02",
+   "at": "2026-12-23 12:00",
+   "strict": true,
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-02.jpg",
+     "alt": "A roadside letter sign at dusk: LAST MINUTE · GIFT? ASK A · MAKER NICELY"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "If it can’t arrive in time, ask for a photo of it being made. It’s a better card than most cards.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "If it can’t arrive in time, ask for a photo of it being made. It’s a better card than most cards.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-02",
+     "at": "2026-12-23 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-02",
+   "at": "2026-12-26 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-03",
+   "at": "2026-12-28 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-03.jpg",
+     "alt": "A paper flyer pinned to a corkboard: WANTED · Potters. Printmakers. Quilters. Whoever makes the tiny hats for cats. Must own hands."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "We’re looking for our first US makers: paper, clay, cloth, wood, wax.\n\nWe’re small and new here, and we’ll say so. The booth is free, you open it yourself, and you keep every other shop you have.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "We’re looking for our first US makers: paper, clay, cloth, wood, wax.\n\nWe’re small and new here, and we’ll say so. The booth is free, you open it yourself, and you keep every other shop you have.\n\nhttps://miyagisanchez.com/us/booth?poster=wanted&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-03",
+     "at": "2026-12-28 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-03",
+   "at": "2026-12-30 12:00",
+   "strict": true,
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-03.jpg",
+     "alt": "A roadside letter sign at dusk: NEW YEAR · SAME HANDS"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Whatever you’re making in January, we hope the kiln behaves.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Whatever you’re making in January, we hope the kiln behaves.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-03",
+     "at": "2026-12-30 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-03",
+   "at": "2027-01-02 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-04",
+   "at": "2027-01-04 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-04.jpg",
+     "alt": "A paper flyer pinned to a corkboard: MISSING · $2.80. Last seen leaving a $40 order. If found, return to the person who made the mug."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "On a $40 order, the biggest handmade site keeps $2.80: a $0.20 listing fee plus 6.5%. Ads are extra.\n\nWe keep $0. Card processing is extra on both.\n\n(Their fees, read December 3, 2026.)\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "On a $40 order, the biggest handmade site keeps $2.80: a $0.20 listing fee plus 6.5%. Ads are extra.\n\nWe keep $0. Card processing is extra on both.\n\n(Their fees, read December 3, 2026.)\n\nhttps://miyagisanchez.com/us/booth?poster=missing&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-04",
+     "at": "2027-01-04 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-04",
+   "at": "2027-01-06 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-04.jpg",
+     "alt": "A roadside letter sign at dusk: HER MUGS ARE · LIMITED. SO ARE · OUR LETTRS"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Small batches run out. Letters too.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Small batches run out. Letters too.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-04",
+     "at": "2027-01-06 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-04",
+   "at": "2027-01-08 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-04.jpg",
+     "alt": "A page from an old mail-order catalog: The Offer · Yes, no, or meet in the middle."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "A buyer makes an offer on the item. You accept, decline or counter. The conversation and the number stay in one place.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "A buyer makes an offer on the item. You accept, decline or counter. The conversation and the number stay in one place.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-04",
+     "at": "2027-01-08 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-04",
+   "at": "2027-01-09 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-05",
+   "at": "2027-01-11 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-05.jpg",
+     "alt": "A paper flyer pinned to a corkboard: ROOMMATE WANTED · Quiet ceramics seeks shelf-mates. Big window, lots of light. No dropshippers."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "The front page shows one thing per maker at a time. Four items or four hundred, you get one spot in the window, and so does everybody else.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "The front page shows one thing per maker at a time. Four items or four hundred, you get one spot in the window, and so does everybody else.\n\nhttps://miyagisanchez.com/us/booth?poster=roommate&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-05",
+     "at": "2027-01-11 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-05",
+   "at": "2027-01-13 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-05.jpg",
+     "alt": "A roadside letter sign at dusk: MAKE AN OFFER · SHE MAY LAUGH · SHE MAY SAY YES"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "You can make an offer right on the item. The maker says yes, no, or meets you halfway.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "You can make an offer right on the item. The maker says yes, no, or meets you halfway.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-05",
+     "at": "2027-01-13 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-05",
+   "at": "2027-01-15 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-05.jpg",
+     "alt": "A page from an old mail-order catalog: The Cash Drawer · Your Stripe account. Not ours."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "When a card payment goes through, it’s made to your own Stripe account, on the payout schedule you set there. We never hold it for you.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "When a card payment goes through, it’s made to your own Stripe account, on the payout schedule you set there. We never hold it for you.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-05",
+     "at": "2027-01-15 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-05",
+   "at": "2027-01-16 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-06",
+   "at": "2027-01-18 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-06.jpg",
+     "alt": "A paper flyer pinned to a corkboard: LESSONS · How to read terms of service. First lesson free: “Your work is yours.” End of course."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "We put it in writing: your photos, words and designs stay yours. We don’t train AI on them, and we don’t sell them to anybody who does. It takes a minute to read.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "We put it in writing: your photos, words and designs stay yours. We don’t train AI on them, and we don’t sell them to anybody who does. It takes a minute to read.\n\nhttps://miyagisanchez.com/us/promise?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-06",
+     "at": "2027-01-18 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-06",
+   "at": "2027-01-20 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-06.jpg",
+     "alt": "A roadside letter sign at dusk: SMALL SHOP · STRONG OPINIONS · ABOUT GLAZE"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Ask a potter about glaze. Clear your afternoon.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Ask a potter about glaze. Clear your afternoon.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-06",
+     "at": "2027-01-20 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-06",
+   "at": "2027-01-22 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-06.jpg",
+     "alt": "A page from an old mail-order catalog: The Parcel · Your carrier, your tape."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Ship the way you already ship, hand it over in person, or sell something with nothing to ship. We don’t add a markup to postage.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Ship the way you already ship, hand it over in person, or sell something with nothing to ship. We don’t add a markup to postage.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-06",
+     "at": "2027-01-22 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-06",
+   "at": "2027-01-23 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-07",
+   "at": "2027-01-25 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-07.jpg",
+     "alt": "A paper flyer pinned to a corkboard: QUILTER SEEKS BUYERS · Influences: Grandma, bad weather, a 1974 sewing machine. No flakes."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Every item on the board has a maker’s name on it. This week, read the name before you look at the price.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Every item on the board has a maker’s name on it. This week, read the name before you look at the price.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-07",
+     "at": "2027-01-25 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-07",
+   "at": "2027-01-27 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-07.jpg",
+     "alt": "A roadside letter sign at dusk: ASK THE MAKER · SHE IS · RIGHT THERE"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Will it fit? Is the blue more green? Write to the person who made it.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Will it fit? Is the blue more green? Write to the person who made it.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-07",
+     "at": "2027-01-27 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-07",
+   "at": "2027-01-29 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-07.jpg",
+     "alt": "A page from an old mail-order catalog: The Pattern · Sell the file. Keep the pen."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Patterns, zines and printables count as made things, when a person made them. Sell the download next to the finished piece.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Patterns, zines and printables count as made things, when a person made them. Sell the download next to the finished piece.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-07",
+     "at": "2027-01-29 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-07",
+   "at": "2027-01-30 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-08",
+   "at": "2027-02-01 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-08.jpg",
+     "alt": "A paper flyer pinned to a corkboard: MOVING? · Bring your product list. Or just the link to your shop. You check every box before it opens. Pizza not included."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Got a spreadsheet, a PDF or a link to your current store? That’s enough to start. You check every item before anyone sees it.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Got a spreadsheet, a PDF or a link to your current store? That’s enough to start. You check every item before anyone sees it.\n\nhttps://miyagisanchez.com/us/booth?poster=moving&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-08",
+     "at": "2027-02-01 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-08",
+   "at": "2027-02-03 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-08.jpg",
+     "alt": "A roadside letter sign at dusk: HE CARVED IT · HE WILL TELL YOU · ALL ABOUT IT"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "You’ve been warned.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "You’ve been warned.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-08",
+     "at": "2027-02-03 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-08",
+   "at": "2027-02-05 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-08.jpg",
+     "alt": "A page from an old mail-order catalog: The Coupon · For the people who found you first."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Make a percent-off code for last month’s fair, for repeat buyers or for your newsletter, and see how many times it was used.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Make a percent-off code for last month’s fair, for repeat buyers or for your newsletter, and see how many times it was used.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-08",
+     "at": "2027-02-05 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-08",
+   "at": "2027-02-06 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-09",
+   "at": "2027-02-08 12:00",
+   "strict": true,
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-09.jpg",
+     "alt": "A paper flyer pinned to a corkboard: HAVE YOU SEEN THIS VALENTINE? · Cut by hand. Slightly crooked. That’s how you know."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Six days. Cards, prints and small things from people who cut them out themselves. Ask the maker if it will arrive in time.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Six days. Cards, prints and small things from people who cut them out themselves. Ask the maker if it will arrive in time.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-09",
+     "at": "2027-02-08 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-09",
+   "at": "2027-02-10 12:00",
+   "strict": true,
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-09.jpg",
+     "alt": "A roadside letter sign at dusk: ROSES ARE RED · THIS ONE · IS FELT"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Four days to Valentine’s. This one won’t wilt.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Four days to Valentine’s. This one won’t wilt.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-09",
+     "at": "2027-02-10 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-09",
+   "at": "2027-02-12 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-09.jpg",
+     "alt": "A page from an old mail-order catalog: The Wall · What happened in the studio this week."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Your shop page can show more than a grid of products: a note, a new piece, the story behind a set. People come back to see what changed.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Your shop page can show more than a grid of products: a note, a new piece, the story behind a set. People come back to see what changed.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-09",
+     "at": "2027-02-12 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-09",
+   "at": "2027-02-13 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-10",
+   "at": "2027-02-15 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-10.jpg",
+     "alt": "A paper flyer pinned to a corkboard: FREE TO GOOD HOME · One booth. House-trained. No monthly fee. No cut of the sale. Needs photos."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Opening a booth costs nothing and running it costs nothing. Stripe charges its card fee when you sell.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Opening a booth costs nothing and running it costs nothing. Stripe charges its card fee when you sell.\n\nhttps://miyagisanchez.com/us/booth?poster=free&utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-10",
+     "at": "2027-02-15 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-10",
+   "at": "2027-02-17 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-10.jpg",
+     "alt": "A roadside letter sign at dusk: IT IS CROOKED · BECAUSE A PERSON · WAS THERE"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Perfect is easy now. Crooked takes somebody.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Perfect is easy now. Crooked takes somebody.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-10",
+     "at": "2027-02-17 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-10",
+   "at": "2027-02-19 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-10.jpg",
+     "alt": "A page from an old mail-order catalog: The Workshop Seat · Eight stools. Eight tickets."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Teaching a class? Set the number of seats. When they’re gone, the listing says sold out, so nobody turns up without a stool.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Teaching a class? Set the number of seats. When they’re gone, the listing says sold out, so nobody turns up without a stool.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-10",
+     "at": "2027-02-19 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-10",
+   "at": "2027-02-20 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-11",
+   "at": "2027-02-22 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-11.jpg",
+     "alt": "A paper flyer pinned to a corkboard: ROOM FOR RENT · In somebody’s kitchen: one shelf, morning light. Prefers a mug with a thumbprint in it."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Somebody’s thumb was right there. That’s the whole pitch.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Somebody’s thumb was right there. That’s the whole pitch.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-11",
+     "at": "2027-02-22 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-11",
+   "at": "2027-02-24 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-11.jpg",
+     "alt": "A roadside letter sign at dusk: BUY THE BOWL · MEET THE · BOWL LADY"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Every item links to the person behind it.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Every item links to the person behind it.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-11",
+     "at": "2027-02-24 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-11",
+   "at": "2027-02-26 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-11.jpg",
+     "alt": "A page from an old mail-order catalog: The Shop in Your Window · Keep your site. Add a shop."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Already have a website you like? Put your items or a buy button on it. Your site stays the front door.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Already have a website you like? Put your items or a buy button on it. Your site stays the front door.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-11",
+     "at": "2027-02-26 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-11",
+   "at": "2027-02-27 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "Meet [name], who makes [thing] in [town].\n\nAsk them: what did you get wrong the first ten times?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  },
+  {
+   "id": "cork-12",
+   "at": "2027-03-01 12:00",
+   "hold": true,
+   "_why": "needs real US shops to show",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/cork-12.jpg",
+     "alt": "A paper flyer pinned to a corkboard: FOUND! · Handmade. It was here the whole time. Thank you for looking."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "In December we put up a LOST poster. These are the people who answered it.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "In December we put up a LOST poster. These are the people who answered it.\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=cork-12",
+     "at": "2027-03-01 12:30"
+    }
+   }
+  },
+  {
+   "id": "marquee-12",
+   "at": "2027-03-03 12:00",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/marquee-12.jpg",
+     "alt": "A roadside letter sign at dusk: THANK YOU · FOR READING · A SIGN"
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "That’s it. That’s the post. (There’s also a shop.)\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "That’s it. That’s the post. (There’s also a shop.)\n\nhttps://miyagisanchez.com/us?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=marquee-12",
+     "at": "2027-03-03 12:30"
+    }
+   }
+  },
+  {
+   "id": "plate-12",
+   "at": "2027-03-05 12:00",
+   "hold": true,
+   "_why": "one signed-in try on a US shop first (Roadmap us-board sprint-4.md)",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/us-board/art/plate-12.jpg",
+     "alt": "A page from an old mail-order catalog: The Shelf · Put the blue ones together."
+    }
+   ],
+   "channels": {
+    "instagram": {
+     "text": "Group your items into collections: by glaze, by size, by “things my sister keeps trying to take home”. Buyers can browse them one shelf at a time.\n\nLink in bio.\n\n#madebysomebody #handmade"
+    },
+    "threads": {
+     "text": "Group your items into collections: by glaze, by size, by “things my sister keeps trying to take home”. Buyers can browse them one shelf at a time.\n\nhttps://miyagisanchez.com/us/booth?utm_source=threads&utm_medium=organic&utm_campaign=us-board&utm_content=plate-12",
+     "at": "2027-03-05 12:30"
+    }
+   }
+  },
+  {
+   "id": "maker-12",
+   "at": "2027-03-06 12:00",
+   "hold": true,
+   "_why": "needs a maker, their photo and their yes",
+   "_idea": "[Name] made this on [day]. There are [number].\n\nAsk them: which one would you keep?",
+   "channels": {
+    "instagram": {},
+    "threads": {}
+   }
+  }
+ ]
+}

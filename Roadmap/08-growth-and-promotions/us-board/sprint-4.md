@@ -32,6 +32,8 @@ stories:
 
 **Status:** ⬜ not started
 
+> **⏸ Gate before this sprint starts: Daniel's feedback on the ad art (asked 2026-12-03).** He wants to refine the art of the ads first. Do not start S4.1 or schedule any post until he has given it. Show him the corkboard, marquee and catalog posters (`campaign/us-board/index.html`) and the live one on `/us/booth`. The same posters are drawn in two places, so a change goes to both: `campaign/us-board/` and `lib/booth.ts` + `BoardFlyer`.
+
 ## Stories
 
 ### Story 4.1 — The US home is the board

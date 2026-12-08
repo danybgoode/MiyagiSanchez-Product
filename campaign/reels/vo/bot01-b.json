@@ -1,0 +1,65 @@
+{
+ "id": "bot01-b",
+ "text": "¡Saludos pa' todos los que ya abrieron su Puesto!",
+ "voice": "Fenrir",
+ "seconds": 5.40805,
+ "dry": 3.08805,
+ "echoFrom": 2.02,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¡Saludos",
+   "w": "saludos",
+   "start": 0.08,
+   "end": 0.56
+  },
+  {
+   "word": "para",
+   "w": "para",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "word": "todos",
+   "w": "todos",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "word": "los",
+   "w": "los",
+   "start": 1.04,
+   "end": 1.28
+  },
+  {
+   "word": "que",
+   "w": "que",
+   "start": 1.28,
+   "end": 1.42
+  },
+  {
+   "word": "ya",
+   "w": "ya",
+   "start": 1.42,
+   "end": 1.58
+  },
+  {
+   "word": "abrieron",
+   "w": "abrieron",
+   "start": 1.58,
+   "end": 1.84
+  },
+  {
+   "word": "su",
+   "w": "su",
+   "start": 1.84,
+   "end": 2.04
+  },
+  {
+   "word": "puesto!",
+   "w": "puesto",
+   "start": 2.04,
+   "end": 2.3
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "tag",
+ "text": "¡Abre tu Puesto gratis! Miyagi Sánchez.",
+ "voice": "Fenrir",
+ "seconds": 8.304535,
+ "dry": 5.984535,
+ "echoFrom": 3.48,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "Abre",
+   "w": "abre",
+   "start": 0.08,
+   "end": 0.5
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 0.5,
+   "end": 0.86
+  },
+  {
+   "word": "puesto",
+   "w": "puesto",
+   "start": 0.86,
+   "end": 1.46
+  },
+  {
+   "word": "gratis,",
+   "w": "gratis",
+   "start": 1.46,
+   "end": 2.64
+  },
+  {
+   "word": "Millaghi",
+   "w": "millaghi",
+   "start": 2.64,
+   "end": 3.5
+  },
+  {
+   "word": "Sanchez!",
+   "w": "sanchez",
+   "start": 3.5,
+   "end": 4.6
+  }
+ ]
+}

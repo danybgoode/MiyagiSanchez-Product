@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!-- The reels' stage: 1080×1920, one frame per call of window.frame(t). render.mjs serves campaign/ over localhost (so
+     the barrio signs in ../barrio/render.html can be painted layer by layer from here) and screenshots each frame. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Kaushan+Script&family=Instrument+Sans:wght@400;600;700&display=block">
+<style>
+:root{--pink:#D6145F;--yel:#FFD400;--tq:#2EC4C9;--navy:#1B2A6B;--red:#E63B2E;--cream:#F5EBD8;--ink:#1B1A18;
+  --l1:#FF2E88;--l2:#FFD400;--l3:#00E0C6;--l4:#7C5CFF;
+  --sign:"Bungee",Impact,sans-serif;--hand:"Kaushan Script",cursive;--disp:"Anton",Impact,sans-serif;--body:"Instrument Sans",Arial,sans-serif}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0E0B14}
+.L{position:absolute;inset:0}
+#bg img,#bg iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;object-fit:cover;transform-origin:50% 50%}
+.c{position:absolute;left:0;right:0;text-align:center}
+/* rótulo lettering: yellow, red 3D, navy edge */
+.ro{font-family:var(--sign);color:var(--yel);-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;
+  text-shadow:6px 6px 0 var(--red),12px 12px 0 var(--navy);line-height:.98;text-transform:uppercase}
+.neon{font-family:var(--sign);text-transform:uppercase;line-height:1.02}
+.cap{position:absolute;left:70px;right:150px;top:1290px;text-align:center;font:700 76px/1.1 var(--body);color:#fff;
+  -webkit-text-stroke:10px #000;paint-order:stroke fill;letter-spacing:-.5px}
+.cap b{color:var(--yel)}
+/* papel picado: the barrio's party bunting */
+.pp{position:absolute;left:-20px;right:-20px;top:0;height:200px;pointer-events:none}
+.pp .str{position:absolute;left:0;right:0;top:22px;height:3px;background:#3b2b1a}
+.pp .f{position:absolute;top:22px;width:150px;height:150px;transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,80% 84%,70% 100%,60% 84%,50% 100%,40% 84%,30% 100%,20% 84%,10% 100%,0 84%);
+  -webkit-mask:radial-gradient(circle at 50% 42%,transparent 0 17px,#000 18px),radial-gradient(circle,transparent 0 6px,#000 7px) 0 0/38px 38px;
+  -webkit-mask-composite:source-in;mask-composite:intersect;opacity:.95}
+/* LED speaker towers */
+.tw{position:absolute;bottom:0;width:120px;display:flex;flex-direction:column;gap:10px;padding:10px}
+.tw i{display:block;height:34px;border-radius:6px}
+.spk{position:absolute;border-radius:50%;background:radial-gradient(circle,#333 0 18%,#111 19% 40%,#222 41% 62%,#0a0a0a 63%);box-shadow:0 0 0 10px #181818}
+/* the sello: the sign every reel ends on */
+.wall{position:absolute;inset:0;background:#EEE7D8}
+.wall:before{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wall:after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+.plaque{position:absolute;left:70px;right:70px;border-radius:44px;background:var(--tq);border:14px solid var(--red);box-shadow:0 0 0 9px var(--navy),18px 22px 0 rgba(27,26,24,.28)}
+.bulbs{position:absolute;inset:-46px;pointer-events:none}
+.bulbs i{position:absolute;width:22px;height:22px;border-radius:50%;margin:-11px 0 0 -11px}
+.chip{display:inline-block;font:400 40px/1 var(--sign);color:#fff;background:var(--navy);padding:18px 26px;border-radius:12px;text-transform:uppercase}
+.tool{display:inline-flex;align-items:center;gap:20px;background:#fff;color:var(--ink);font:700 54px/1.1 var(--body);padding:22px 34px;border-radius:999px;box-shadow:0 14px 0 rgba(0,0,0,.35)}
+.tool .ok{width:56px;height:56px;border-radius:50%;background:#1C7F47;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px}
+.phone{position:absolute;border-radius:70px;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 4px #333}
+.halftone{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.35;background:radial-gradient(circle,#000 0 38%,transparent 40%) 0 0/14px 14px}
+</style></head><body>
+<div id="stage"><div id="bg" class="L"></div><div id="fx" class="L"></div></div>
+<script src="stage.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+ "id": "lista-q3",
+ "text": "¿Haces postres?",
+ "voice": "Fenrir",
+ "seconds": 3.107574,
+ "dry": 3.107574,
+ "echoFrom": 0.56,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0.08,
+   "end": 0.58
+  },
+  {
+   "word": "postres?",
+   "w": "postres",
+   "start": 0.58,
+   "end": 1.48
+  }
+ ]
+}

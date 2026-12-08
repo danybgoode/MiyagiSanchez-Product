@@ -1,0 +1,41 @@
+{
+ "id": "lista-q1",
+ "text": "¿Rentas mesas, sillas y tablones?",
+ "voice": "Fenrir",
+ "seconds": 4.555215,
+ "dry": 4.555215,
+ "echoFrom": 2.16,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "Rentas,",
+   "w": "rentas",
+   "start": 0.08,
+   "end": 1.08
+  },
+  {
+   "word": "mesas,",
+   "w": "mesas",
+   "start": 1.08,
+   "end": 1.54
+  },
+  {
+   "word": "sillas",
+   "w": "sillas",
+   "start": 1.54,
+   "end": 1.82
+  },
+  {
+   "word": "y",
+   "w": "y",
+   "start": 1.82,
+   "end": 2.18
+  },
+  {
+   "word": "tablones.",
+   "w": "tablones",
+   "start": 2.18,
+   "end": 3.38
+  }
+ ]
+}

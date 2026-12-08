@@ -1,0 +1,47 @@
+{
+ "id": "lista-close",
+ "text": "Es gratis. ¡Empieza a vender hoy!",
+ "voice": "chatterbox-clone",
+ "seconds": 6.225351,
+ "dry": 3.993356,
+ "echoFrom": 2.4,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "Es",
+   "w": "es",
+   "start": 0,
+   "end": 0.36
+  },
+  {
+   "word": "gratis.",
+   "w": "gratis",
+   "start": 0.36,
+   "end": 1.06
+  },
+  {
+   "word": "Empieza",
+   "w": "empieza",
+   "start": 1.36,
+   "end": 1.96
+  },
+  {
+   "word": "a",
+   "w": "a",
+   "start": 1.96,
+   "end": 2.18
+  },
+  {
+   "word": "vender",
+   "w": "vender",
+   "start": 2.18,
+   "end": 2.42
+  },
+  {
+   "word": "hoy.",
+   "w": "hoy",
+   "start": 2.42,
+   "end": 2.82
+  }
+ ]
+}

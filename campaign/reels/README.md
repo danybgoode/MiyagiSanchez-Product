@@ -18,7 +18,7 @@ out/          renders (ignored repo-wide)            videos/   approved reels, c
 
 ```sh
 npm install                       # playwright-core only (uses the Chromium headless shell already in ~/Library/Caches/ms-playwright)
-node voice.mjs [id …]             # needs GEMINI_KEY and GROQ_CLOUD (env, or ../../../horroroftoday/.env.local)
+node voice.mjs [id …]             # local by default (.venv: Chatterbox + MLX Whisper, no keys); VOICE_BACKEND=gemini for the cloud
 node render.mjs [id …]            # out/<id>.mp4 + out/preview/<id>.mp4 (720p, for the review page)
 node render.mjs bot01 --at=1,5,9  # single frames in .cache/ to check the design without a full render
 cp out/<id>.mp4 videos/            # only once the owner approves it

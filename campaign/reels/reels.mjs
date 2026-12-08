@@ -16,6 +16,11 @@ export const STILLS = {
   sonidero: `${REF}Gemini_Generated_Image_r5ukugr5ukugr5uk.jpeg`,
   tia: `${REF}Gemini_Generated_Image_l2q6ujl2q6ujl2q6.jpeg`,
 };
+import fs from 'node:fs';
+const VO = new URL('./vo/', import.meta.url).pathname;
+const line = id => JSON.parse(fs.readFileSync(`${VO}${id}.json`, 'utf8'));
+const words = id => line(id).words;
+const speech = id => { const w = words(id); return w[w.length - 1].end; };   // seconds until the last word ends
 const beatOf = (track, k, from) => { const B = 60 / TRACKS[track].bpm; return +(from + k * B).toFixed(3); };
 
 // Every reel ends on the same sign (the sello) and the same spoken tag: the brand's sound.
@@ -46,27 +51,31 @@ export const REELS = {
     };
   })(),
 
-  // «¡Saludos!»: the sonidero's dedications, each one naming one tool of the Puesto.
-  sal01: (() => {
+  // «Pase de lista»: the MC calls the trades one by one, and the answer is always the same: «¡Abre tu Puesto!».
+  // Owner's pick (8 Dec 2026, concept A). Cues come from the recorded lines (vo/*.json), snapped up to the beat, so a
+  // re-recorded line cannot push the picture off the music.
+  lista01: (() => {
     const tr = 'T3', B = 60 / TRACKS[tr].bpm, from = +(TRACKS[tr].drops[0] - 0.02).toFixed(3);
-    const a = 0.2, b = +(9 * B).toFixed(3), c = +(17 * B).toFixed(3), sello = +(25 * B).toFixed(3), end = +(33 * B).toFixed(3);
+    const up = x => +(Math.ceil(x / B - 1e-6) * B).toFixed(3);          // next beat at or after x
+    const A_TEMPO = 1.18, a = 0.15, aEnd = a + speech('lista-a') / A_TEMPO;
+    const trades = [
+      { q: 'lista-q1', ask: '¿Rentas mesas,|sillas y tablones?', art: 'rentas' },
+      { q: 'lista-q2', ask: '¿Vendes ropa?', art: 'ropa' },
+      { q: 'lista-q3', ask: '¿Haces postres?', art: 'postres' },
+    ];
+    let t = up(aEnd + 0.2);
+    for (const tr of trades) { tr.at = t; tr.hook = up(t + speech(tr.q) + 0.1); t = up(tr.hook + speech('lista-hook') + 0.2); }
+    const close = t, sello = up(close + speech('lista-close') + 0.35), end = +(sello + 8 * B).toFixed(3);
+    const aw = words('lista-a').map(w => +(a + w.start / A_TEMPO).toFixed(3)), cw = words('lista-close').map(w => +(close + w.start).toFixed(3));
     return {
-      id: 'sal01', title: '¡Saludos!', track: tr, from, B, dur: end, sello, still: 'sonidero',
-      lines: [
-        { at: a, who: '¡Pa\' la señora de las sillas!', tool: 'ya renta por fecha', icon: '🪑' },
-        { at: b, who: '¡Pa\' don Beto, el de las bicis!', tool: 'su Puesto ya contesta solito', icon: '🚲' },
-        { at: c, who: '¡Y pa\' la de los pasteles!', tool: 'ya cobra con tarjeta', icon: '🎂' },
-      ],
-      voice: [['sal01-a', a], ['sal01-b', b], ['sal01-c', c], ['tag', sello + 0.08, 1.12]],
-      sfx: [['horn', 0.0, 0.45], ['zap', b - 0.05, 0.6], ['zap', c - 0.05, 0.6], ['zap', sello - 0.05, 0.7], ['slam', sello, 0.8]],
-      captions: [
-        [a + 0.08, a + 1.36, '¡Saludos, saludos!'], [a + 1.4, a + 3.1, 'Pa\' la señora de las sillas,'], [a + 3.2, a + 5.2, 'que ya renta por fecha'],
-        [b + 0.08, b + 2.2, 'Pa\' don Beto, el de las bicis:'], [b + 2.32, b + 5.0, 'su Puesto ya contesta solito'],
-        [c + 0.08, c + 2.2, '¡Y pa\' la de los pasteles,'], [c + 2.3, c + 4.8, 'que ya cobra con tarjeta!'],
-        [sello + 0.15, sello + 1.4, '¡Abre tu Puesto gratis!'], [sello + 2.4, sello + 9, 'Miyagi Sánchez'],
-      ],
-      cover: 1.6, ai: true,
-      caption: '¡Saludos, saludos! 🔊 Pa\' todo el barrio que ya vende en su Puesto.\n\nRenta por fecha, contesta solito, cobra con tarjeta. Abre el tuyo gratis: link en el perfil.\n\n#sonidero #saludos #cumbia #emprendedoresmexicanos #cdmx',
+      id: 'lista01', title: 'Pase de lista', track: 'T3', from, B, dur: end, sello, still: 'sonidero', trades, close,
+      intro: { at: a, comerciantes: aw[1] ?? a + .7, abrio: aw[2] ?? a + 2.1, miyagi: aw[aw.length - 2] ?? a + 4.6 },
+      closeAt: { gratis: cw[0] ?? close, empieza: cw[2] ?? close + 1 },
+      voice: [['lista-a', a, A_TEMPO], ...trades.flatMap(x => [[x.q, x.at], ['lista-hook', x.hook]]), ['lista-close', close], ['tag', sello + 0.08, 1.12]],
+      sfx: [['horn', 0.0, 0.45], ...trades.flatMap(x => [['whoosh', x.at - 0.12, 0.5], ['zap', x.hook - 0.05, 0.7], ['slam', x.hook, 0.85]]), ['slam', close, 0.6], ['zap', sello - 0.05, 0.7], ['slam', sello, 0.8]],
+      captions: [[sello + 0.15, sello + 1.4, '¡Abre tu Puesto gratis!'], [sello + 2.4, sello + 9, 'Miyagi Sánchez']],
+      cover: 0, ai: true,
+      caption: '¡Atención, comerciantes! Abrió el nuevo marketplace del barrio.\n\n¿Rentas mesas, sillas y tablones? ¿Vendes ropa? ¿Haces postres? Abre tu Puesto gratis y empieza a vender hoy. Link en el perfil.\n\n#comerciantes #tianguis #emprendedoresmexicanos #sonidero #cdmx',
     };
   })(),
 

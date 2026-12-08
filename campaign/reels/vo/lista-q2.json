@@ -1,0 +1,23 @@
+{
+ "id": "lista-q2",
+ "text": "¿Vendes ropa?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.964512,
+ "dry": 1.964512,
+ "echoFrom": 0.38,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¡Vendes",
+   "w": "vendes",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "word": "ropa!",
+   "w": "ropa",
+   "start": 0.4,
+   "end": 0.9
+  }
+ ]
+}

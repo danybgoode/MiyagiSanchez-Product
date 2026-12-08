@@ -1,0 +1,32 @@
+{
+  "schema": "gf-project/1",
+  "id": "miyagisanchez",
+  "name": "Miyagi Sánchez",
+  "summary": "",
+  "folder": "miyagisanchez-product",
+  "tenant": "miyagi",
+  "recipe": null,
+  "urls": {
+    "public": [
+      {
+        "label": "Site",
+        "url": "https://miyagisanchez.com"
+      }
+    ],
+    "admin": []
+  },
+  "repos": [
+    {
+      "repo": "danybgoode/MiyagiSanchez-Product",
+      "role": "app",
+      "url": "https://github.com/danybgoode/MiyagiSanchez-Product"
+    }
+  ],
+  "contacts": [],
+  "env": [
+    {
+      "where": "GitHub Actions",
+      "note": "repository secrets and variables"
+    }
+  ]
+}

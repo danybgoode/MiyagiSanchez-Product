@@ -1,0 +1,71 @@
+{
+ "id": "sal01-b",
+ "text": "Pa' don Beto, el de las bicis: su Puesto ya contesta solito.",
+ "voice": "Fenrir",
+ "seconds": 7.643651,
+ "dry": 5.411655,
+ "echoFrom": 3.76,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "Padombeto,",
+   "w": "padombeto",
+   "start": 0.08,
+   "end": 1.24
+  },
+  {
+   "word": "el",
+   "w": "el",
+   "start": 1.24,
+   "end": 1.26
+  },
+  {
+   "word": "de",
+   "w": "de",
+   "start": 1.26,
+   "end": 1.36
+  },
+  {
+   "word": "las",
+   "w": "las",
+   "start": 1.36,
+   "end": 1.58
+  },
+  {
+   "word": "bicis.",
+   "w": "bicis",
+   "start": 1.58,
+   "end": 2.12
+  },
+  {
+   "word": "Su",
+   "w": "su",
+   "start": 2.32,
+   "end": 2.58
+  },
+  {
+   "word": "puesto",
+   "w": "puesto",
+   "start": 2.58,
+   "end": 2.92
+  },
+  {
+   "word": "ya",
+   "w": "ya",
+   "start": 2.92,
+   "end": 3.26
+  },
+  {
+   "word": "contesta",
+   "w": "contesta",
+   "start": 3.26,
+   "end": 3.78
+  },
+  {
+   "word": "solito.",
+   "w": "solito",
+   "start": 3.78,
+   "end": 4.44
+  }
+ ]
+}

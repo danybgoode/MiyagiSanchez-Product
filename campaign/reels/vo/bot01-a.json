@@ -1,0 +1,59 @@
+{
+ "id": "bot01-a",
+ "text": "¡Atención, atención, barrio! ¡Llegó la llama al tianguis!",
+ "voice": "Fenrir",
+ "seconds": 7.631655,
+ "dry": 5.311655,
+ "echoFrom": 3.46,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¡Atención,",
+   "w": "atencion",
+   "start": 0.08,
+   "end": 0.88
+  },
+  {
+   "word": "atención",
+   "w": "atencion",
+   "start": 0.88,
+   "end": 1.24
+  },
+  {
+   "word": "barrio!",
+   "w": "barrio",
+   "start": 1.24,
+   "end": 2.24
+  },
+  {
+   "word": "¡Llegó",
+   "w": "llego",
+   "start": 2.24,
+   "end": 2.76
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 2.76,
+   "end": 2.92
+  },
+  {
+   "word": "llama",
+   "w": "llama",
+   "start": 2.92,
+   "end": 3.28
+  },
+  {
+   "word": "al",
+   "w": "al",
+   "start": 3.28,
+   "end": 3.48
+  },
+  {
+   "word": "tianguis!",
+   "w": "tianguis",
+   "start": 3.48,
+   "end": 4.48
+  }
+ ]
+}

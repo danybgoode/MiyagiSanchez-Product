@@ -1,0 +1,7 @@
+{
+  "name": "miyagi-reels",
+  "private": true,
+  "type": "module",
+  "description": "Miyagi Sánchez reels engine (campaign media tool, not the delivery toolchain). See README.md.",
+  "dependencies": { "playwright-core": "1.57.0" }
+}

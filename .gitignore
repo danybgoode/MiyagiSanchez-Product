@@ -112,3 +112,5 @@ references/despachobonsai/
 **/.env*.local
 # Strategy files are the maker's own. To commit them, change the next line to !Roadmap/00-strategy/
 Roadmap/00-strategy/
+# the project card's private half (admin URLs, contacts)
+project.private.json

@@ -11,10 +11,11 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const RAW = 'https://raw.githubusercontent.com/danybgoode/MiyagiSanchez-Product/main/campaign/reels/videos';
 const CH = { tiktok: '6b0e4b3a8541f09ecb02af5c', instagram: '6b0e4ad38541f09ecb02abcd', facebook: '6b0e4a6b8541f09ecb02a7fa' };
 // TikTok 21:00 every day (the account is empty and needs volume); Reels on IG + FB at 19:00, the slot barrio left free.
-// Approved by the owner 8 Dec 2026: bot01, rot01. sal01 is waiting on new copy.
+// Approved by the owner 8 Dec 2026: bot01, rot01, lista01 (concept A, replacing the rejected Saludos).
 export const SCHEDULE = [
   { id: 'bot01', tiktok: '2026-12-08 21:00', reels: '2026-12-09 19:00' },
   { id: 'rot01', tiktok: '2026-12-09 21:00', reels: '2026-12-13 19:00' },
+  { id: 'lista01', tiktok: '2026-12-11 21:00', reels: '2026-12-11 19:00' },
 ];
 // Facebook captions can carry a working link; TikTok and Instagram cannot (the profile link carries the UTM).
 const link = id => `https://miyagisanchez.com/puesto?utm_source=facebook&utm_medium=organic&utm_campaign=reels&utm_content=${id}`;

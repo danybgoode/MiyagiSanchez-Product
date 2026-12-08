@@ -74,7 +74,7 @@ export const REELS = {
       voice: [['lista-a', a, A_TEMPO], ...trades.flatMap(x => [[x.q, x.at], ['lista-hook', x.hook]]), ['lista-close', close], ['tag', sello + 0.08, 1.12]],
       sfx: [['horn', 0.0, 0.45], ...trades.flatMap(x => [['whoosh', x.at - 0.12, 0.5], ['zap', x.hook - 0.05, 0.7], ['slam', x.hook, 0.85]]), ['slam', close, 0.6], ['zap', sello - 0.05, 0.7], ['slam', sello, 0.8]],
       captions: [[sello + 0.15, sello + 1.4, '¡Abre tu Puesto gratis!'], [sello + 2.4, sello + 9, 'Miyagi Sánchez']],
-      cover: 0, ai: true,
+      cover: 10.6, ai: true,   // the table under the awning, stamped
       caption: '¡Atención, comerciantes! Abrió el nuevo marketplace del barrio.\n\n¿Rentas mesas, sillas y tablones? ¿Vendes ropa? ¿Haces postres? Abre tu Puesto gratis y empieza a vender hoy. Link en el perfil.\n\n#comerciantes #tianguis #emprendedoresmexicanos #sonidero #cdmx',
     };
   })(),

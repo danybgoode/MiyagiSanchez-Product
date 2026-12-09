@@ -67,6 +67,59 @@ const ART = {
     let edge = 'M0 96'; for (let i = 0; i < 10; i++) edge += ` A33 33 0 0 0 ${(i + 1) * 66} 96`;
     return svg('-10 -10 680 150', `<rect x="-6" y="-6" width="672" height="20" rx="6" fill="#1B2A6B" stroke="none"/>${s}<path d="${edge}" fill="none"/><path d="M0 4 V96 M660 4 V96" fill="none"/>`);
   },
+
+  // «¿Vendes piñatas?» — the seven-point star piñata, foil cones and tassels
+  pinata: () => {
+    const cones = [[300, 70], [470, 150], [470, 330], [300, 410], [130, 330], [130, 150], [300, 240]].slice(0, 6);
+    const col = ['#FF2E88', '#FFD400', '#2EC4C9', '#7C5CFF', '#FF7A00', '#1C7F47'];
+    const tips = [[300, 20], [500, 120], [500, 360], [300, 460], [100, 360], [100, 120]];
+    let b = `<ellipse cx="300" cy="470" rx="190" ry="16" fill="rgba(14,11,20,.22)" stroke="none"/>`;
+    tips.forEach(([x, y], i) => { const a = Math.atan2(y - 240, x - 300), w = 58;
+      const bx = 300 + Math.cos(a) * 80, by = 240 + Math.sin(a) * 80, px = -Math.sin(a) * w, py = Math.cos(a) * w;
+      b += `<path d="M${bx + px} ${by + py} L${x} ${y} L${bx - px} ${by - py} Z" fill="${col[i]}"/>
+        <path d="M${x} ${y} q${(i % 2 ? 14 : -14)} 40 ${(i % 2 ? -6 : 6)} 70" fill="none" stroke="${col[(i + 2) % 6]}" stroke-width="10"/>`; });
+    b += `<circle cx="300" cy="240" r="96" fill="#F5EBD8"/><path d="M220 210 Q300 180 380 210 M212 250 Q300 222 388 250 M220 290 Q300 262 380 290" fill="none" stroke="#FF2E88" stroke-width="10"/>`;
+    return svg('0 0 600 490', b);
+  },
+  // «¿Haces tamales?» — the tamalera steaming, and tamales in their leaves
+  tamales: () => {
+    const tamal = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 70} ${y} Q${x - 60} ${y - 40} ${x} ${y - 46} Q${x + 60} ${y - 40} ${x + 70} ${y} Q${x + 60} ${y + 34} ${x} ${y + 36} Q${x - 60} ${y + 34} ${x - 70} ${y} Z" fill="#E9D79A"/><path d="M${x - 40} ${y - 30} Q${x} ${y - 4} ${x + 40} ${y - 30}" fill="none" stroke-width="6"/><path d="M${x - 70} ${y} L${x - 96} ${y - 12} M${x + 70} ${y} L${x + 96} ${y - 14}" fill="none" stroke-width="7"/></g>`;
+    const b = `<ellipse cx="300" cy="440" rx="270" ry="20" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <path d="M150 30 q-20 -30 10 -50 M210 40 q-24 -40 12 -66 M270 30 q-20 -30 10 -50" fill="none" stroke="#FFFFFF" stroke-width="10" opacity=".85"/>
+      <rect x="96" y="70" width="240" height="40" rx="14" fill="#C9CDD6"/><rect x="190" y="44" width="52" height="30" rx="10" fill="#C9CDD6"/>
+      <path d="M90 110 H342 L330 420 H102 Z" fill="#AEB4C0"/><path d="M96 170 H336 M98 250 H334" fill="none" stroke-width="6" opacity=".6"/>
+      <path d="M70 150 q-30 10 -2 40 M362 150 q30 10 2 40" fill="none" stroke-width="10"/>
+      ${tamal(450, 330, -8)}${tamal(470, 400, 6)}${tamal(430, 250, -16)}`;
+    return svg('0 -40 600 500', b);
+  },
+  // «¿Vendes juguetes?» — a balero, a carrito and a trompo, for Reyes
+  juguetes: () => {
+    const b = `<ellipse cx="300" cy="420" rx="270" ry="20" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <rect x="60" y="300" width="220" height="80" rx="18" fill="#E63B2E"/><path d="M90 300 L120 240 H220 L250 300 Z" fill="#2EC4C9"/>
+      <circle cx="110" cy="390" r="30" fill="#1B2A6B"/><circle cx="230" cy="390" r="30" fill="#1B2A6B"/><circle cx="110" cy="390" r="10" fill="#FFD400" stroke="none"/><circle cx="230" cy="390" r="10" fill="#FFD400" stroke="none"/>
+      <path d="M350 170 h120 l-60 200 Z" fill="#FFD400"/><path d="M360 200 h100 M372 240 h76 M386 280 h48" fill="none" stroke="#E63B2E" stroke-width="10"/><path d="M410 170 v-40" fill="none" stroke-width="10"/>
+      <path d="M520 90 v120" fill="none" stroke-width="10"/><ellipse cx="520" cy="250" rx="48" ry="40" fill="#7C5CFF"/><path d="M520 210 q60 -60 40 -150" fill="none" stroke-width="4" stroke-dasharray="6 6"/>`;
+    return svg('0 60 620 380', b);
+  },
+  // things in the house, for «¡Pásele, pásele!»
+  bici: () => svg('0 0 600 400', `<circle cx="140" cy="280" r="96" fill="none" stroke-width="14"/><circle cx="460" cy="280" r="96" fill="none" stroke-width="14"/>
+      <path d="M140 280 L250 140 L420 140 L460 280 M250 140 L300 280 L420 140 M300 280 L140 280" fill="none" stroke="#E63B2E" stroke-width="16"/>
+      <path d="M250 140 L232 100 H200 M420 140 L410 92 Q440 80 470 96" fill="none" stroke-width="12"/><circle cx="300" cy="280" r="20" fill="#FFD400"/>`),
+  licuadora: () => svg('0 0 400 520', `<path d="M110 60 H290 L270 330 H130 Z" fill="#CDEFF3"/><path d="M120 60 H280" stroke-width="14"/><rect x="150" y="20" width="100" height="40" rx="10" fill="#1B2A6B" stroke="none"/>
+      <path d="M140 140 H258 M144 200 H254 M148 260 H250" fill="none" stroke-width="5" opacity=".5"/><path d="M290 110 q60 20 0 140" fill="none" stroke-width="14"/>
+      <path d="M100 330 H300 L320 480 H80 Z" fill="#E63B2E"/><circle cx="200" cy="405" r="26" fill="#FFD400"/>`),
+  chamarra: () => svg('0 0 520 440', `<path d="M180 40 L120 70 L40 300 L100 320 L130 220 L130 420 H390 V220 L420 320 L480 300 L400 70 L340 40 Q260 90 180 40 Z" fill="#2E86DE"/>
+      <path d="M260 66 V420" fill="none" stroke-width="7"/><path d="M190 46 L260 130 L330 46" fill="none" stroke-width="7"/><rect x="160" y="250" width="70" height="56" rx="8" fill="none" stroke-width="6"/><rect x="290" y="250" width="70" height="56" rx="8" fill="none" stroke-width="6"/>`),
+  caminadora: () => svg('0 0 600 440', `<path d="M60 380 L480 380 L540 300 L120 300 Z" fill="#555B66"/><path d="M90 360 L500 360" stroke="#333" stroke-width="10"/>
+      <path d="M470 300 L430 80 M520 300 L470 80" fill="none" stroke-width="12"/><rect x="400" y="60" width="110" height="40" rx="10" fill="#1B2A6B" stroke="none"/>
+      <path d="M440 120 H150 M440 120 Q420 160 380 150" fill="none" stroke-width="10"/>
+      <path d="M180 120 L160 150 L150 260 L230 260 L220 150 L200 120 Z" fill="#FF2E88"/><path d="M300 120 L270 160 L262 250 L342 250 L330 160 Z" fill="#FFD400"/><path d="M380 120 v90" stroke="#1C7F47" stroke-width="30"/>`),
+  // the gift for «el regalo de tu tía»
+  regalo: () => svg('0 0 500 500', `<rect x="60" y="190" width="380" height="270" rx="10" fill="#E63B2E"/><rect x="40" y="140" width="420" height="70" rx="10" fill="#FF2E88"/>
+      <rect x="220" y="140" width="60" height="320" fill="#FFD400"/><path d="M250 140 Q170 40 140 90 Q120 140 250 140 Q330 40 360 90 Q380 140 250 140" fill="#FFD400"/>
+      <path d="M60 300 H440" stroke="#F5EBD8" stroke-width="6" stroke-dasharray="4 18" opacity=".8"/>`),
+  // a pointing label (sticker callout) and a camera, small pieces
+  megaphone: (c = '#FFD400') => svg('0 0 64 64', `<path d="M8 26 H18 L46 10 V54 L18 38 H8 Z" fill="${c}" stroke-width="5"/><path d="M18 38 L22 54 H30 L28 40" fill="${c}" stroke-width="4"/>`, 'width="44" height="44"'),
   // small icons for chips (replace the speaker and brush emojis)
   speaker: (c = '#FFD400') => svg('0 0 64 64', `<path d="M8 24 H20 L34 12 V52 L20 40 H8 Z" fill="${c}" stroke-width="5"/><path d="M42 22 Q50 32 42 42 M48 14 Q62 32 48 50" fill="none" stroke="${c}" stroke-width="5"/>`, 'width="44" height="44"'),
   brush: (c = '#FFFFFF') => svg('0 0 64 64', `<g transform="rotate(35 32 32)"><rect x="27" y="2" width="10" height="30" rx="4" fill="#d39a58" stroke-width="4"/><rect x="25" y="30" width="14" height="8" fill="#ccc" stroke-width="4"/><path d="M24 38 H40 L38 56 Q32 62 26 56 Z" fill="${c}" stroke-width="4"/></g>`, 'width="44" height="44"'),

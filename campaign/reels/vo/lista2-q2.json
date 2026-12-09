@@ -1,0 +1,23 @@
+{
+ "id": "lista2-q2",
+ "text": "¿Vendes piñatas?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.263129,
+ "dry": 1.263129,
+ "echoFrom": 0.4,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Vendes",
+   "w": "vendes",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "word": "piñatas?",
+   "w": "pinatas",
+   "start": 0.42,
+   "end": 0.98
+  }
+ ]
+}

@@ -91,20 +91,26 @@ for (const id of list) {
   }
   // 3 · sound: the track from its start, the voice and effects on their cues, the clip's own street sound under the
   // dance; the music ducks under the voice (sidechain), the whole thing to −14 LUFS (TikTok/Reels loudness)
-  const T = TRACKS[R.track], ins = ['-ss', String(R.from), '-t', String(R.dur + .5), '-i', T.file], vox = [], fx = [];
+  const T = TRACKS[R.track], M = R.music || {}, rate = M.rate || 1;
+  const ins = ['-ss', String(R.from), '-t', String((R.dur - (M.at || 0)) * rate + .5), '-i', T.file], vox = [], fx = [];
   let n = 1;
   for (const [v, at, tempo] of R.voice) { ins.push('-i', `${HERE}/vo/${v}.wav`); vox.push(`[${n}:a]aresample=44100,aformat=channel_layouts=stereo,${tempo ? `atempo=${tempo},` : ''}adelay=${Math.round(at * 1000)}:all=1[v${n}]`); n++; }
-  for (const [s, at, g] of R.sfx) { ins.push('-i', `${C}/sfx/${s}.wav`); fx.push(`[${n}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${g},adelay=${Math.round(at * 1000)}:all=1[x${n}]`); n++; }
+  const sfxFile = s => fs.existsSync(`${HERE}/sfx/${s}.wav`) ? `${HERE}/sfx/${s}.wav` : `${C}/sfx/${s}.wav`;   // CC0 recordings (sfx/CREDITS.md) first
+  for (const [s, at, g] of R.sfx || []) { ins.push('-i', sfxFile(s)); fx.push(`[${n}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${g},adelay=${Math.round(at * 1000)}:all=1[x${n}]`); n++; }
+  const beds = [];
+  for (const [b, at, d, g] of R.beds || []) { ins.push('-stream_loop', '-1', '-i', sfxFile(b)); beds.push(`[${n}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:${d.toFixed(3)},afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, d - .5).toFixed(3)}:d=0.5,volume=${g},adelay=${Math.round(at * 1000)}:all=1[b${n}]`); n++; }
   let clipA = '';
   if (R.clip && R.clipGain) { ins.push('-i', CLIPS[R.clip].file); clipA = `[${n}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:${(R.freeze - R.drop).toFixed(3)},afade=t=out:st=${(R.freeze - R.drop - .2).toFixed(3)}:d=0.2,volume=${R.clipGain},adelay=${Math.round(R.drop * 1000)}:all=1[ca]`; n++; }
-  const vl = vox.map(v => v.match(/\[(v\d+)\]$/)[1]), xl = fx.map(x => x.match(/\[(x\d+)\]$/)[1]);
+  const vl = vox.map(v => v.match(/\[(v\d+)\]$/)[1]), xl = fx.map(x => x.match(/\[(x\d+)\]$/)[1]), bl = beds.map(x => x.match(/\[(b\d+)\]$/)[1]);
   const fade = (R.dur - .5).toFixed(3);
-  const filt = [...vox, ...fx, clipA].filter(Boolean).concat([
+  const filt = [...vox, ...fx, ...beds, clipA].filter(Boolean).concat([
     `${vl.map(v => `[${v}]`).join('')}amix=inputs=${vl.length}:normalize=0:duration=longest,volume=1.0[vox]`,
     `[vox]asplit=2[vk][vm]`,
-    `[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.04,volume=0.8[mus]`,
+    // the music's treatment: a rebajada (asetrate slows and lowers it), the sound heard through a wall until the door
+    // opens (lowpass, then open on the cue), and a late start (adelay) for reels that open on a voice alone
+    `[0:a]aresample=44100,aformat=channel_layouts=stereo${rate !== 1 ? `,asetrate=${Math.round(44100 * rate)},aresample=44100` : ''}${M.muffle ? `,lowpass=f=520:enable='between(t,${M.muffle[0]},${M.muffle[1]})',volume=0.75:enable='between(t,${M.muffle[0]},${M.muffle[1]})'` : ''},afade=t=in:d=0.04,volume=0.8${M.at ? `,adelay=${Math.round(M.at * 1000)}:all=1` : ''}[mus]`,
     `[mus][vk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=320:makeup=1[duck]`,
-    `[duck][vm]${xl.map(x => `[${x}]`).join('')}${clipA ? '[ca]' : ''}amix=inputs=${2 + xl.length + (clipA ? 1 : 0)}:normalize=0:duration=first,atrim=0:${R.dur.toFixed(3)},afade=t=out:st=${fade}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]`,
+    `[duck][vm]${xl.map(x => `[${x}]`).join('')}${bl.map(x => `[${x}]`).join('')}${clipA ? '[ca]' : ''}amix=inputs=${2 + xl.length + bl.length + (clipA ? 1 : 0)}:normalize=0:duration=first,atrim=0:${R.dur.toFixed(3)},afade=t=out:st=${fade}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]`,
   ]).join(';');
   const wav = `${C}/${id}.wav`;
   ff(...ins, '-filter_complex', filt, '-map', '[a]', '-ar', '44100', '-ac', '2', wav);

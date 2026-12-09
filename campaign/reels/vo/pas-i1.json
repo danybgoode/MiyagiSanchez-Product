@@ -1,0 +1,29 @@
+{
+ "id": "pas-i1",
+ "text": "¿Y la bici?",
+ "voice": "chatterbox-clone",
+ "seconds": 0.872744,
+ "dry": 0.872744,
+ "echoFrom": 0.36,
+ "eighth": 0.344,
+ "words": [
+  {
+   "word": "Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.2,
+   "end": 0.38
+  },
+  {
+   "word": "bici.",
+   "w": "bici",
+   "start": 0.38,
+   "end": 0.72
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "pas-i2",
+ "text": "¿Y la licuadora?",
+ "voice": "chatterbox-clone",
+ "seconds": 3.056825,
+ "dry": 3.056825,
+ "echoFrom": 0.42,
+ "eighth": 0.344,
+ "words": [
+  {
+   "word": "Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.22
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.22,
+   "end": 0.44
+  },
+  {
+   "word": "licuadora...",
+   "w": "licuadora",
+   "start": 0.44,
+   "end": 1.62
+  }
+ ]
+}

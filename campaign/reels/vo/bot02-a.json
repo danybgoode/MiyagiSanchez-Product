@@ -1,0 +1,53 @@
+{
+ "id": "bot02-a",
+ "text": "¿Qué te regaló tu tía este año?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.787483,
+ "dry": 1.787483,
+ "echoFrom": 1.32,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¿Qué",
+   "w": "que",
+   "start": 0,
+   "end": 0.12
+  },
+  {
+   "word": "te",
+   "w": "te",
+   "start": 0.12,
+   "end": 0.28
+  },
+  {
+   "word": "regaló",
+   "w": "regalo",
+   "start": 0.28,
+   "end": 0.72
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 0.72,
+   "end": 0.86
+  },
+  {
+   "word": "tía",
+   "w": "tia",
+   "start": 0.86,
+   "end": 1.1
+  },
+  {
+   "word": "este",
+   "w": "este",
+   "start": 1.1,
+   "end": 1.34
+  },
+  {
+   "word": "año?",
+   "w": "ano",
+   "start": 1.34,
+   "end": 1.68
+  }
+ ]
+}

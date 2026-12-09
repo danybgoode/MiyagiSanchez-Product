@@ -1,0 +1,23 @@
+{
+ "id": "lista3-q2",
+ "text": "¿Haces romeritos?",
+ "voice": "chatterbox-clone",
+ "seconds": 2.859501,
+ "dry": 2.859501,
+ "echoFrom": 0.48,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "word": "romeritos?",
+   "w": "romeritos",
+   "start": 0.5,
+   "end": 1.2
+  }
+ ]
+}

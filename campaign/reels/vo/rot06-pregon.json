@@ -1,0 +1,83 @@
+{
+ "id": "rot06-pregon",
+ "text": "¡Feria anual del clóset! Se presenta: ¡la ropa de por si acaso!",
+ "voice": "chatterbox-clone",
+ "seconds": 6.207732,
+ "dry": 6.097732,
+ "echoFrom": 4.4,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "Feria",
+   "w": "feria",
+   "start": 0,
+   "end": 0.6
+  },
+  {
+   "word": "Anual",
+   "w": "anual",
+   "start": 0.6,
+   "end": 1.24
+  },
+  {
+   "word": "del",
+   "w": "del",
+   "start": 1.24,
+   "end": 1.5
+  },
+  {
+   "word": "Closet",
+   "w": "closet",
+   "start": 1.5,
+   "end": 2.12
+  },
+  {
+   "word": "se",
+   "w": "se",
+   "start": 2.12,
+   "end": 2.52
+  },
+  {
+   "word": "presenta",
+   "w": "presenta",
+   "start": 2.52,
+   "end": 3.2
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 3.2,
+   "end": 3.58
+  },
+  {
+   "word": "ropa",
+   "w": "ropa",
+   "start": 3.58,
+   "end": 3.98
+  },
+  {
+   "word": "de",
+   "w": "de",
+   "start": 3.98,
+   "end": 4.08
+  },
+  {
+   "word": "por",
+   "w": "por",
+   "start": 4.08,
+   "end": 4.28
+  },
+  {
+   "word": "si",
+   "w": "si",
+   "start": 4.28,
+   "end": 4.42
+  },
+  {
+   "word": "acaso.",
+   "w": "acaso",
+   "start": 4.42,
+   "end": 4.8
+  }
+ ]
+}

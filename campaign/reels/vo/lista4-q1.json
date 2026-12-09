@@ -1,0 +1,23 @@
+{
+ "id": "lista4-q1",
+ "text": "¿Haces roscas?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.392721,
+ "dry": 1.392721,
+ "echoFrom": 0.56,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0,
+   "end": 0.58
+  },
+  {
+   "word": "roscas?",
+   "w": "roscas",
+   "start": 0.58,
+   "end": 1.26
+  }
+ ]
+}

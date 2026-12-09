@@ -48,6 +48,37 @@ export const LINES = {
   'bot02-a': ['local', MC, '¿Qué te regaló tu tía este año?', 0.29, false],
   'bot02-b': ['local', MC, '¿Otro suéter? ¿Otro termo?', 0.29, false],
   'bot02-c': ['local', MC, '¡Véndelo en tu Puesto!', 0.29],
+  // wave 3 (8 Dec 2026): the owner picked option A for every reel
+  'lista3-a': ['local', MC, '¡Atención, comerciantes! ¡Ya viene la cena de Nochebuena!', 0.279],
+  'lista3-q1': ['local', MC, '¿Haces bacalao?', 0.279, false],
+  'lista3-q2': ['local', MC, '¿Haces romeritos?', 0.279, false],
+  'lista3-q3': ['local', MC, '¿Vendes ponche?', 0.279, false],
+  'lista3-close': ['local', MC, 'Recibe pedidos desde hoy. ¡Es gratis!', 0.279],
+  'lista4-a': ['local', MC, '¡Atención, comerciantes! ¡Ya vienen los Reyes!', 0.255],
+  'lista4-q1': ['local', MC, '¿Haces roscas?', 0.255, false],
+  'lista4-q2': ['local', MC, '¿Vendes juguetes?', 0.255, false],
+  'lista4-q3': ['local', MC, '¿Haces chocolate y tamales?', 0.255, false],
+  'lista4-hook': ['local', MC, '¡Abre tu Puesto!', 0.255],
+  'lista4-close': ['local', MC, 'Recibe pedidos desde hoy. ¡Es gratis!', 0.255],
+  'rot04-a': ['local', MC, '¿No era para ti? ¡Véndelo en tu Puesto!', 0.37],
+  'rot05-a': ['local', MC, '¡Bájalo de la azotea y véndelo en tu Puesto!', 0.29],
+  'rot06-pregon': ['local', MC, '¡Feria anual del clóset! Se presenta: ¡la ropa de por si acaso!', 0.279, false, 'megaphone'],
+  'rot06-a': ['local', MC, '¿Vendes ropa? ¡Abre tu Puesto! Y la del por si acaso, también.', 0.279],
+  'rot07-a': ['local', MC, 'Año nuevo, propósito nuevo: ¡vende lo que no usas!', 0.29],
+  'pas2-a': ['local', MC, '¡Gran remate del cuarto de tiliches!', 0.303],
+  'pas2-i1': ['local', MC, '¿Y la carriola?', 0.303, false],
+  'pas2-i2': ['local', MC, '¿Y el microondas?', 0.303, false],
+  'pas2-i3': ['local', MC, '¿Y la consola?', 0.303, false],
+  'pas2-i4': ['local', MC, '¿Y los patines?', 0.303, false],
+  'pas2-b': ['local', MC, '¡Tómele foto, póngale precio, y a vender!', 0.303],
+  'bot03-q1': ['local', MC, '¿Quién hizo los tamales?', 0.255, false],
+  'bot03-q2': ['local', MC, '¿Quién vendió la piñata?', 0.255, false],
+  'bot03-q3': ['local', MC, '¿Quién rentó las sillas?', 0.255, false],
+  'bot03-b': ['local', MC, '¡Alguien del barrio!', 0.255],
+  'bot03-c': ['local', MC, '¿Y tú qué vendes? ¡Abre tu Puesto!', 0.255],
+  'bot04-a': ['local', MC, '¿Te salió el muñeco?', 0.29, false],
+  'bot04-b': ['local', MC, '¡Ya debes los tamales!', 0.29],
+  'bot04-c': ['local', MC, '¿Los haces tú? ¡Véndelos en tu Puesto!', 0.29],
   'tag': ['Fenrir', TAG, '¡Abre tu Puesto gratis! Miyagi Sánchez.', 0.29],
 };
 
@@ -87,7 +118,12 @@ const score = (text, heard) => {
   const lev = (x, y) => { const d = Array.from({ length: y.length + 1 }, (_, j) => j); for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = t; } } return d[y.length]; };
   const like = (x, y) => x === y || (x.length > 3 && lev(x, y) <= 1);   // one letter off at most («chamarola» is not «chamarra»)
   let i = 0, hit = 0; for (const w of b) { if (i < a.length && like(a[i], w)) { hit++; i++; } else if (a.slice(i).some(x => like(x, w))) { i = a.findIndex((x, k) => k >= i && like(x, w)) + 1; hit++; } }
-  return hit / a.length - Math.max(0, b.length - a.length) * 0.15;
+  // and the tune: Whisper punctuates by intonation, so a question read flat («Vendes ponche.») or a punchline read as a
+  // question («¿Ya debes los tamales?») shows up as the wrong mark at the end of a sentence (wave 3, 8 Dec 2026)
+  const marks = s => (s.match(/[?!.]+(?=\s|$)/g) || []).map(m => m.includes('?') ? '?' : '!');
+  const want = marks(text), got = marks(heard.map(w => w.word).join(' '));
+  const tune = want.filter((m, k) => got[k] && got[k] !== m).length + Math.abs(want.length - got.length) * 0.5;
+  return hit / a.length - Math.max(0, b.length - a.length) * 0.15 - tune * 0.2;
 };
 const TAKES = +(process.env.TAKES || 4);
 if (BACKEND === 'local') {   // one run of local.py: every take spoken, then every take timed; the best take per line wins

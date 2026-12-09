@@ -1,0 +1,35 @@
+{
+ "id": "bot04-b",
+ "text": "¡Ya debes los tamales!",
+ "voice": "chatterbox-clone",
+ "seconds": 4.659977,
+ "dry": 2.339977,
+ "echoFrom": 0.92,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¡Ya",
+   "w": "ya",
+   "start": 0,
+   "end": 0.3
+  },
+  {
+   "word": "debes",
+   "w": "debes",
+   "start": 0.3,
+   "end": 0.76
+  },
+  {
+   "word": "los",
+   "w": "los",
+   "start": 0.76,
+   "end": 0.94
+  },
+  {
+   "word": "tamales!",
+   "w": "tamales",
+   "start": 0.94,
+   "end": 1.46
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "rot06-a",
+ "text": "¿Vendes ropa? ¡Abre tu Puesto! Y la del por si acaso, también.",
+ "voice": "chatterbox-clone",
+ "seconds": 7.871837,
+ "dry": 5.639841,
+ "echoFrom": 3.94,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¿Vendes",
+   "w": "vendes",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "word": "ropa?",
+   "w": "ropa",
+   "start": 0.42,
+   "end": 0.9
+  },
+  {
+   "word": "¡Abre",
+   "w": "abre",
+   "start": 1.12,
+   "end": 1.58
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 1.58,
+   "end": 1.74
+  },
+  {
+   "word": "puesto!",
+   "w": "puesto",
+   "start": 1.74,
+   "end": 2.18
+  },
+  {
+   "word": "¡Y",
+   "w": "y",
+   "start": 2.42,
+   "end": 2.7
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 2.7,
+   "end": 2.8
+  },
+  {
+   "word": "del",
+   "w": "del",
+   "start": 2.8,
+   "end": 2.96
+  },
+  {
+   "word": "por",
+   "w": "por",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "word": "si",
+   "w": "si",
+   "start": 3.2,
+   "end": 3.44
+  },
+  {
+   "word": "acaso",
+   "w": "acaso",
+   "start": 3.44,
+   "end": 3.96
+  },
+  {
+   "word": "también!",
+   "w": "tambien",
+   "start": 3.96,
+   "end": 4.22
+  }
+ ]
+}

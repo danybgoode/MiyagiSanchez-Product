@@ -1,0 +1,29 @@
+{
+ "id": "pas2-i1",
+ "text": "¿Y la carriola?",
+ "voice": "chatterbox-clone",
+ "seconds": 3.408957,
+ "dry": 3.408957,
+ "echoFrom": 0.54,
+ "eighth": 0.303,
+ "words": [
+  {
+   "word": "¿Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "word": "Carriola?",
+   "w": "carriola",
+   "start": 0.56,
+   "end": 1.1
+  }
+ ]
+}

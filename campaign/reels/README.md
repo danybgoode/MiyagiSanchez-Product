@@ -2,12 +2,14 @@
 
 Miyagi Sánchez's reel engine for TikTok, Instagram Reels and Facebook. Every reel is code: one entry in `reels.mjs`
 (track, cues, captions) and a drawing function in `stage.js`. Rendered locally on the Mac; feeder posts them.
-Pitch and reviews live in the artifacts hub (`miyagisanchez/2026-12-08-reels-sonidero`, `…-reels-wave1`, `…-reels-pase-de-lista`, `…-reels-wave2`).
+Pitch and reviews live in the artifacts hub (`miyagisanchez/2026-12-08-reels-sonidero`, `…-reels-wave1`, `…-reels-pase-de-lista`, `…-reels-wave2`, `…-reels-wave3-copy`, `…-reels-wave3`).
 
 ```
 reels.mjs     the reels as data: track + start, beat, clip, voice and sound cues, captions, post caption
 stage.html    1080×1920 stage (fonts, styles)        stage.js   the look of each reel, as functions of time
-voice.mjs     the sonidero voice: Gemini TTS + Whisper timings + sox (radio EQ, compression, echo on the last word)
+voice.mjs     the sonidero voice: Chatterbox (local clone) + MLX Whisper timings + sox (radio EQ, compression, echo)
+art.js        the drawings (trades, items, icons) in the sign-painter style
+sfx/          CC0 street sounds from Freesound (sfx/CREDITS.md)
 render.mjs    Chrome draws 30 fps → ffmpeg mixes (music ducks under the voice, −14 LUFS) → out/<id>.mp4
 feeder.mjs    approved reels → ~/dobby/feeder/campaigns/miyagi-reels.json
 vo/           treated voice lines (+ word timings)
@@ -26,8 +28,11 @@ node feeder.mjs                   # then commit + ./deploy/release.sh in ~/dobby
 ```
 
 Inputs that are not in git: the owner's Flow clips, Gemini stills and tracks in `references/videocampaign/`.
-ffmpeg is Homebrew's (upgraded to 9.1 on 8 Dec 2026; 8.1 had lost its x265 library). Sound effects are synthesised
-with sox in `render.mjs`, so nothing is sampled or licensed.
+ffmpeg is Homebrew's (upgraded to 9.1 on 8 Dec 2026; 8.1 had lost its x265 library). The brand's effects (zap, slam,
+brush, whoosh) are synthesised with sox in `render.mjs`; street sounds are CC0 recordings in `sfx/`, credited.
+
+Music tools per reel (`music` in reels.mjs): `rate` (a rebajada), `muffle` (heard through a wall until a cue), `at`
+(late start), `stop` (a tape stop), `next` (a second track takes over: the remix). `beds` loop a sound under a span.
 
 ## Rules
 

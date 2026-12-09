@@ -101,6 +101,112 @@ const ART = {
       <path d="M520 90 v120" fill="none" stroke-width="10"/><ellipse cx="520" cy="250" rx="48" ry="40" fill="#7C5CFF"/><path d="M520 210 q60 -60 40 -150" fill="none" stroke-width="4" stroke-dasharray="6 6"/>`;
     return svg('0 60 620 380', b);
   },
+  // wave 3 (8 Dec 2026) ─ the Nochebuena dinner, Reyes, and the cuarto de tiliches
+  // «¿Haces bacalao?» — a clay cazuela of bacalao a la vizcaína: red sauce, flakes, olives, chiles güeros
+  bacalao: () => {
+    const flake = (x, y, r) => `<path d="M${x - 26} ${y} q10 -16 26 -12 q18 4 24 14 q-14 12 -26 10 q-16 -2 -24 -12 Z" fill="#F7EFE0" stroke-width="5" transform="rotate(${r} ${x} ${y})"/>`;
+    const olive = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="11" fill="#5D7A2A" stroke-width="5"/><circle cx="${x + 3}" cy="${y - 1}" r="4" fill="#E63B2E" stroke="none"/>`;
+    const guero = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 48} ${y} q20 -26 70 -14 q22 8 24 18 q-30 12 -70 10 q-20 -2 -24 -14 Z" fill="#F2D640" stroke-width="5"/><path d="M${x + 46} ${y + 2} q12 -2 18 -14" fill="none" stroke="#1C7F47" stroke-width="8"/></g>`;
+    const b = `<ellipse cx="300" cy="420" rx="270" ry="22" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <path d="M58 200 Q50 380 300 400 Q550 380 542 200 Z" fill="#B5562B"/>
+      <path d="M90 300 Q300 330 510 300" fill="none" stroke="#F2C14E" stroke-width="10" opacity=".85"/><path d="M110 340 Q300 366 490 340" fill="none" stroke="#F5EBD8" stroke-width="6" stroke-dasharray="14 12" opacity=".8"/>
+      <path d="M36 196 q-30 -6 -24 20 q10 18 40 10 M564 196 q30 -6 24 20 q-10 18 -40 10" fill="#B5562B"/>
+      <ellipse cx="300" cy="200" rx="250" ry="54" fill="#C8371F"/>
+      <ellipse cx="300" cy="196" rx="250" ry="54" fill="none"/>
+      ${flake(200, 196, -10)}${flake(300, 178, 8)}${flake(390, 206, -4)}${flake(250, 220, 14)}${flake(350, 226, -12)}
+      ${olive(160, 216)}${olive(430, 180)}${olive(320, 214)}${olive(232, 176)}
+      ${guero(150, 172, -18)}${guero(440, 222, 12)}
+      <path d="M250 150 q-14 -30 8 -52 M330 146 q-16 -34 10 -58" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".8"/>`;
+    return svg('0 70 600 370', b);
+  },
+  // «¿Haces romeritos?» — a plate of romeritos in mole, with two tortitas de camarón and potatoes
+  romeritos: () => {
+    let sprigs = '';
+    const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+    for (let i = 0; i < 34; i++) { const x = 140 + rnd(i, 1) * 320, y = 230 + rnd(i, 2) * 110, r = rnd(i, 3) * 180;
+      sprigs += `<path d="M${x - 14} ${y} q14 -10 28 0" fill="none" stroke="#3E7A2A" stroke-width="7" transform="rotate(${r} ${x} ${y})"/>`; }
+    const tortita = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="52" ry="30" fill="#D9932E" stroke-width="6"/><path d="M${x - 24} ${y - 6} q10 -10 22 -2 q12 -8 22 2" fill="none" stroke="#FF7A6B" stroke-width="7"/>`;
+    const papa = (x, y) => `<rect x="${x - 20}" y="${y - 18}" width="40" height="36" rx="10" fill="#F2D27A" stroke-width="5"/>`;
+    const b = `<ellipse cx="300" cy="412" rx="270" ry="20" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <ellipse cx="300" cy="300" rx="280" ry="100" fill="#FFFFFF"/><ellipse cx="300" cy="300" rx="226" ry="76" fill="none" stroke-width="5" opacity=".45"/>
+      <path d="M90 300 q-4 -44 64 -60 q80 -26 150 -20 q120 -6 186 30 q40 30 18 60 q-60 40 -200 40 q-160 4 -218 -50 Z" fill="#5A2414"/>
+      ${sprigs}${papa(190, 300)}${papa(420, 312)}${tortita(250, 272)}${tortita(372, 262)}
+      <path d="M150 268 q12 -10 30 -4 M440 278 q10 8 24 2" fill="none" stroke="#8A3A1E" stroke-width="6"/>`;
+    return svg('0 160 600 280', b);
+  },
+  // «¿Vendes ponche?» — the clay olla of ponche: canes, tejocotes, guayabas, a ladle and two jarritos
+  ponche: () => {
+    const jarro = (x, y) => `<path d="M${x - 40} ${y - 50} h80 l-8 70 q-32 16 -64 0 Z" fill="#B5562B"/><path d="M${x + 38} ${y - 36} q30 4 22 30 q-8 16 -26 12" fill="none" stroke-width="8"/><path d="M${x - 34} ${y - 30} h68" stroke="#F2C14E" stroke-width="6"/><ellipse cx="${x}" cy="${y - 50}" rx="40" ry="10" fill="#E9852A"/>`;
+    const fruit = (x, y, c, r = 22) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke-width="6"/><path d="M${x - 6} ${y - r + 6} q6 -8 12 0" fill="none" stroke-width="4"/>`;
+    const b = `<ellipse cx="300" cy="430" rx="280" ry="22" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <path d="M220 92 L250 -20 M300 94 L318 -36 M382 96 L358 -12" fill="none" stroke="#A0642E" stroke-width="18"/>
+      <path d="M220 92 L250 -20 M300 94 L318 -36 M382 96 L358 -12" fill="none" stroke="#1B2A6B" stroke-width="4" stroke-dasharray="2 22"/>
+      <path d="M150 110 Q110 240 160 360 Q300 430 440 360 Q490 240 450 110 Z" fill="#B5562B"/>
+      <path d="M160 180 Q300 210 440 180" fill="none" stroke="#F2C14E" stroke-width="10"/><path d="M168 240 Q300 268 432 240" fill="none" stroke="#F5EBD8" stroke-width="8" stroke-dasharray="4 18"/>
+      <path d="M150 110 q-40 0 -40 30 q0 26 40 26 M450 110 q40 0 40 30 q0 26 -40 26" fill="none" stroke-width="12"/>
+      <ellipse cx="300" cy="110" rx="160" ry="34" fill="#C9541E"/>
+      ${fruit(240, 106, '#F2A01E')}${fruit(290, 116, '#FF7A00')}${fruit(350, 104, '#F2A01E', 20)}${fruit(392, 118, '#D8E26A', 24)}
+      <path d="M396 108 Q470 0 520 -10" fill="none" stroke="#A0642E" stroke-width="14"/>
+      ${jarro(90, 420)}${jarro(520, 420)}
+      <path d="M262 60 q-14 -30 8 -52 M332 58 q-16 -34 10 -58" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".75"/>`;
+    return svg('0 -60 620 500', b);
+  },
+  // «¿Haces roscas?» — the rosca de Reyes: sugar crust, ate strips, cherries, and the muñeco peeking out
+  rosca: () => {
+    let top = '';
+    const ate = [[150, 210, '#E63B2E', -30], [230, 170, '#1C7F47', -12], [330, 162, '#F2A01E', 6], [430, 182, '#E63B2E', 24], [480, 240, '#1C7F47', 50], [400, 300, '#F2A01E', -18], [290, 312, '#E63B2E', 4], [180, 292, '#1C7F47', 22], [118, 250, '#F2A01E', 70]];
+    ate.forEach(([x, y, c, r]) => { top += `<rect x="${x - 34}" y="${y - 10}" width="68" height="20" rx="6" fill="${c}" stroke-width="5" transform="rotate(${r} ${x} ${y})"/>`; });
+    const sugar = [[190, 190], [280, 166], [380, 170], [460, 212], [450, 282], [340, 308], [230, 304], [140, 270], [300, 322], [170, 230]];
+    sugar.forEach(([x, y]) => { top += `<path d="M${x - 22} ${y + 18} q22 -26 44 0" fill="#FFF3E2" stroke-width="5"/>`; });
+    const b = `<ellipse cx="300" cy="372" rx="280" ry="24" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <ellipse cx="300" cy="260" rx="262" ry="110" fill="#C9781E"/>
+      <ellipse cx="300" cy="240" rx="252" ry="102" fill="#E3A042"/>
+      <ellipse cx="300" cy="250" rx="130" ry="46" fill="#7A4A1E"/>
+      <ellipse cx="300" cy="244" rx="130" ry="46" fill="none"/>
+      ${top}
+      <circle cx="254" cy="194" r="12" fill="#E63B2E" stroke-width="5"/><circle cx="420" cy="250" r="12" fill="#E63B2E" stroke-width="5"/>
+      <g transform="translate(468,282) rotate(-18) scale(1.6)"><circle cx="0" cy="-26" r="17" fill="#FFFFFF" stroke-width="5"/><path d="M-16 -8 h32 l4 34 h-40 Z" fill="#FFFFFF" stroke-width="5"/><circle cx="-6" cy="-28" r="3" fill="#1B2A6B" stroke="none"/><circle cx="6" cy="-28" r="3" fill="#1B2A6B" stroke="none"/></g>`;
+    return svg('0 110 600 290', b);
+  },
+  // «¿Haces chocolate y tamales?» — a jarro of chocolate with its molinillo, and tamales
+  chocolate: () => {
+    const tamal = (x, y, r) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x - 70} ${y} Q${x - 60} ${y - 40} ${x} ${y - 46} Q${x + 60} ${y - 40} ${x + 70} ${y} Q${x + 60} ${y + 34} ${x} ${y + 36} Q${x - 60} ${y + 34} ${x - 70} ${y} Z" fill="#E9D79A"/><path d="M${x - 40} ${y - 30} Q${x} ${y - 4} ${x + 40} ${y - 30}" fill="none" stroke-width="6"/><path d="M${x - 70} ${y} L${x - 96} ${y - 12} M${x + 70} ${y} L${x + 96} ${y - 14}" fill="none" stroke-width="7"/></g>`;
+    const b = `<ellipse cx="300" cy="430" rx="270" ry="20" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <path d="M230 -10 L250 170" fill="none" stroke="#A0642E" stroke-width="16"/>
+      <ellipse cx="242" cy="52" rx="22" ry="12" fill="#C98A4A" stroke-width="6"/><ellipse cx="245" cy="84" rx="26" ry="14" fill="#C98A4A" stroke-width="6"/>
+      <path d="M110 110 h220 l-20 280 q-90 40 -180 0 Z" fill="#B5562B"/>
+      <path d="M330 140 q70 0 62 90 q-8 70 -74 66" fill="none" stroke-width="14"/>
+      <path d="M124 200 h192 M130 270 h180" stroke="#F2C14E" stroke-width="10"/><path d="M134 236 h172" stroke="#F5EBD8" stroke-width="6" stroke-dasharray="4 16"/>
+      <ellipse cx="220" cy="110" rx="110" ry="24" fill="#5A2E14"/><ellipse cx="200" cy="104" rx="40" ry="8" fill="#C9A07A" stroke="none" opacity=".8"/>
+      <path d="M170 70 q-16 -30 8 -54 M270 66 q-18 -34 10 -60" fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".75"/>
+      ${tamal(470, 380, -6)}${tamal(480, 300, 10)}`;
+    return svg('0 -30 620 480', b);
+  },
+  // the cuarto de tiliches, for «¡Gran remate!»
+  carriola: () => svg('0 0 560 460', `<ellipse cx="280" cy="440" rx="230" ry="16" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <path d="M120 120 Q120 300 300 300 H420 V200 Q420 120 300 120 Z" fill="#2EC4C9"/><path d="M120 120 Q130 60 230 50 L300 120 Z" fill="#FF2E88"/>
+      <path d="M150 170 Q200 280 300 280" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".7"/>
+      <path d="M420 200 L470 90 h30" fill="none" stroke-width="12"/>
+      <path d="M190 300 L150 390 M380 300 L420 390 M200 330 H370" fill="none" stroke-width="10"/>
+      <circle cx="150" cy="392" r="40" fill="#1B2A6B"/><circle cx="420" cy="392" r="40" fill="#1B2A6B"/><circle cx="150" cy="392" r="12" fill="#FFD400" stroke="none"/><circle cx="420" cy="392" r="12" fill="#FFD400" stroke="none"/>`),
+  microondas: () => svg('0 0 560 400', `<ellipse cx="280" cy="380" rx="240" ry="14" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <rect x="40" y="70" width="480" height="290" rx="22" fill="#E8EBF0"/><rect x="80" y="110" width="300" height="210" rx="14" fill="#2B3A55"/>
+      <path d="M110 140 L200 140 M110 170 L160 170" stroke="#FFFFFF" stroke-width="10" opacity=".35"/>
+      <rect x="400" y="110" width="88" height="54" rx="8" fill="#1B2A6B"/><text x="444" y="148" font-family="Bungee, Impact, sans-serif" font-size="30" text-anchor="middle" fill="#4CFF7A" stroke="none">0:30</text>
+      ${[0, 1, 2].map(r => [0, 1].map(c => `<rect x="${410 + c * 40}" y="${186 + r * 40}" width="28" height="26" rx="6" fill="#C9CDD6" stroke-width="5"/>`).join('')).join('')}
+      <path d="M90 360 v20 M470 360 v20" stroke-width="14"/>`),
+  consola: () => svg('0 0 600 420', `<ellipse cx="300" cy="400" rx="250" ry="16" fill="rgba(14,11,20,.22)" stroke="none"/>
+      <rect x="60" y="80" width="300" height="150" rx="20" fill="#2B2F3A"/><rect x="80" y="100" width="260" height="20" rx="8" fill="#4A5060" stroke="none"/><circle cx="320" cy="200" r="10" fill="#4CFF7A" stroke-width="4"/>
+      <path d="M240 260 Q190 240 150 260 Q90 290 110 360 Q126 400 170 380 L210 340 H390 L430 380 Q474 400 490 360 Q510 290 450 260 Q410 240 360 260 Z" fill="#E8EBF0"/>
+      <path d="M170 290 v50 M145 315 h50" stroke-width="14"/>
+      <circle cx="420" cy="296" r="14" fill="#E63B2E" stroke-width="5"/><circle cx="452" cy="322" r="14" fill="#2EC4C9" stroke-width="5"/><circle cx="388" cy="322" r="14" fill="#FFD400" stroke-width="5"/><circle cx="420" cy="348" r="14" fill="#7C5CFF" stroke-width="5"/>
+      <path d="M300 260 Q320 200 330 230" fill="none" stroke-width="6"/>`),
+  patines: () => {
+    const skate = (x, c) => `<path d="M${x} 80 h90 v150 q70 10 90 60 v40 h-200 Z" fill="${c}"/><path d="M${x + 20} 110 h50 M${x + 20} 140 h50 M${x + 20} 170 h50" stroke="#FFFFFF" stroke-width="8"/>
+      <rect x="${x - 10}" y="330" width="220" height="22" rx="10" fill="#1B2A6B" stroke="none"/>
+      ${[30, 80, 130, 180].map(dx => `<circle cx="${x + dx}" cy="372" r="22" fill="#FFD400"/>`).join('')}<path d="M${x + 180} 280 q30 -30 40 -10" fill="none" stroke-width="6"/>`;
+    return svg('0 50 600 360', `<ellipse cx="300" cy="400" rx="260" ry="14" fill="rgba(14,11,20,.22)" stroke="none"/>${skate(40, '#FF2E88')}${skate(320, '#7C5CFF')}`);
+  },
   // things in the house, for «¡Pásele, pásele!»
   bici: () => svg('0 0 600 400', `<circle cx="140" cy="280" r="96" fill="none" stroke-width="14"/><circle cx="460" cy="280" r="96" fill="none" stroke-width="14"/>
       <path d="M140 280 L250 140 L420 140 L460 280 M250 140 L300 280 L420 140 M300 280 L140 280" fill="none" stroke="#E63B2E" stroke-width="16"/>

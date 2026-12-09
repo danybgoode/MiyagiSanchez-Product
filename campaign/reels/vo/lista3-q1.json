@@ -1,0 +1,23 @@
+{
+ "id": "lista3-q1",
+ "text": "¿Haces bacalao?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.159705,
+ "dry": 1.159705,
+ "echoFrom": 0.44,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0,
+   "end": 0.46
+  },
+  {
+   "word": "bacalao?",
+   "w": "bacalao",
+   "start": 0.46,
+   "end": 1.12
+  }
+ ]
+}

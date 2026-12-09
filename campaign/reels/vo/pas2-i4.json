@@ -1,0 +1,29 @@
+{
+ "id": "pas2-i4",
+ "text": "¿Y los patines?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.130544,
+ "dry": 1.130544,
+ "echoFrom": 0.3,
+ "eighth": 0.303,
+ "words": [
+  {
+   "word": "¡Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "word": "los",
+   "w": "los",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "word": "patines!",
+   "w": "patines",
+   "start": 0.32,
+   "end": 0.78
+  }
+ ]
+}

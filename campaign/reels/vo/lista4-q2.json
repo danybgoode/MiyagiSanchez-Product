@@ -1,0 +1,23 @@
+{
+ "id": "lista4-q2",
+ "text": "¿Vendes juguetes?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.331474,
+ "dry": 1.331474,
+ "echoFrom": 0.46,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Vendes",
+   "w": "vendes",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "word": "juguetes?",
+   "w": "juguetes",
+   "start": 0.48,
+   "end": 1.18
+  }
+ ]
+}

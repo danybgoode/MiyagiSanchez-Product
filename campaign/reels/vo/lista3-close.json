@@ -1,0 +1,47 @@
+{
+ "id": "lista3-close",
+ "text": "Recibe pedidos desde hoy. ¡Es gratis!",
+ "voice": "chatterbox-clone",
+ "seconds": 5.135125,
+ "dry": 2.903129,
+ "echoFrom": 2.18,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¡Recibe",
+   "w": "recibe",
+   "start": 0,
+   "end": 0.54
+  },
+  {
+   "word": "pedidos",
+   "w": "pedidos",
+   "start": 0.54,
+   "end": 1.04
+  },
+  {
+   "word": "desde",
+   "w": "desde",
+   "start": 1.04,
+   "end": 1.3
+  },
+  {
+   "word": "hoy!",
+   "w": "hoy",
+   "start": 1.3,
+   "end": 1.66
+  },
+  {
+   "word": "¡Es",
+   "w": "es",
+   "start": 1.78,
+   "end": 2.2
+  },
+  {
+   "word": "gratis!",
+   "w": "gratis",
+   "start": 2.2,
+   "end": 2.82
+  }
+ ]
+}

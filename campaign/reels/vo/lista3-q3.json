@@ -1,0 +1,23 @@
+{
+ "id": "lista3-q3",
+ "text": "¿Vendes ponche?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.065873,
+ "dry": 1.065873,
+ "echoFrom": 0.4,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¿Vendes",
+   "w": "vendes",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "word": "Ponche?",
+   "w": "ponche",
+   "start": 0.42,
+   "end": 0.94
+  }
+ ]
+}

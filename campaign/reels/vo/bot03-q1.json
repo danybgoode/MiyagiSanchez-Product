@@ -1,0 +1,35 @@
+{
+ "id": "bot03-q1",
+ "text": "¿Quién hizo los tamales?",
+ "voice": "chatterbox-clone",
+ "seconds": 2.579116,
+ "dry": 2.579116,
+ "echoFrom": 0.76,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Quién",
+   "w": "quien",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "word": "hizo",
+   "w": "hizo",
+   "start": 0.38,
+   "end": 0.62
+  },
+  {
+   "word": "los",
+   "w": "los",
+   "start": 0.62,
+   "end": 0.78
+  },
+  {
+   "word": "tamales?",
+   "w": "tamales",
+   "start": 0.78,
+   "end": 1.2
+  }
+ ]
+}

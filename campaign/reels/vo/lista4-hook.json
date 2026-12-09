@@ -1,0 +1,29 @@
+{
+ "id": "lista4-hook",
+ "text": "¡Abre tu Puesto!",
+ "voice": "chatterbox-clone",
+ "seconds": 3.273968,
+ "dry": 1.233968,
+ "echoFrom": 0.56,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¡Abre",
+   "w": "abre",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 0.42,
+   "end": 0.58
+  },
+  {
+   "word": "puesto!",
+   "w": "puesto",
+   "start": 0.58,
+   "end": 0.96
+  }
+ ]
+}

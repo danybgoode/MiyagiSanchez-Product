@@ -1,0 +1,35 @@
+{
+ "id": "bot03-q3",
+ "text": "¿Quién rentó las sillas?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.543379,
+ "dry": 1.543379,
+ "echoFrom": 1,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Quién",
+   "w": "quien",
+   "start": 0,
+   "end": 0.4
+  },
+  {
+   "word": "rentó",
+   "w": "rento",
+   "start": 0.4,
+   "end": 0.82
+  },
+  {
+   "word": "las",
+   "w": "las",
+   "start": 0.82,
+   "end": 1.02
+  },
+  {
+   "word": "sillas?",
+   "w": "sillas",
+   "start": 1.02,
+   "end": 1.38
+  }
+ ]
+}

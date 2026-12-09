@@ -1,0 +1,47 @@
+{
+ "id": "pas2-a",
+ "text": "¡Gran remate del cuarto de tiliches!",
+ "voice": "chatterbox-clone",
+ "seconds": 5.030771,
+ "dry": 2.60678,
+ "echoFrom": 1.84,
+ "eighth": 0.303,
+ "words": [
+  {
+   "word": "¡Gran",
+   "w": "gran",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "word": "remate",
+   "w": "remate",
+   "start": 0.44,
+   "end": 1
+  },
+  {
+   "word": "del",
+   "w": "del",
+   "start": 1,
+   "end": 1.22
+  },
+  {
+   "word": "cuarto",
+   "w": "cuarto",
+   "start": 1.22,
+   "end": 1.62
+  },
+  {
+   "word": "de",
+   "w": "de",
+   "start": 1.62,
+   "end": 1.86
+  },
+  {
+   "word": "Tiliches!",
+   "w": "tiliches",
+   "start": 1.86,
+   "end": 2.5
+  }
+ ]
+}

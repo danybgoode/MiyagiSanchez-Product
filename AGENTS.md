@@ -74,6 +74,18 @@ Local migration files are unrecorded remotely, so `db push` would replay all of 
 applies migrations (Supabase MCP `apply_migration`), realigns `schema_migrations` by hand, and verifies
 live. See `LEARNINGS.md`.
 
+### 7. A page made for a person to look at ships to the artifacts hub, pushed — or it doesn't exist.
+Pitch, report, mockup, deck, campaign plan, one-pager: anything Daniel will read. It goes to `~/dobby/artifacts/miyagisanchez/<YYYY-MM-DD-slug>/`
+(never `campaign/`, `references/` or this public repo) and is **only done once it's pushed to `main`**, because Tally reads
+`main`. A folder left on disk is invisible to him. Mechanically, from this repo (`golden-frijoles.config.json` wires the hub):
+```bash
+npx -y @golden-frijoles/kit artifact new <kind> "Title"   # scaffolds the folder + artifact.json card
+npx -y @golden-frijoles/kit artifact publish <id>         # check, phone render, thumbnail, commit, push
+```
+By hand: `python3 scripts/check.py` in the hub (must end in `ok`), then a path-limited commit and push. Full contract:
+`~/dobby/artifacts/README.md` (Golden Frijoles rule #7). Missed on 2026-12-08: the outbound pitch was written into the hub
+but never pushed, because this rule wasn't in this file. (Unrelated to rule 2's "generated artifacts", which means build outputs.)
+
 ---
 
 ## How to write code that belongs here

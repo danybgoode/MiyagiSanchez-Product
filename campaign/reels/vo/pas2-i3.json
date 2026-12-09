@@ -1,0 +1,29 @@
+{
+ "id": "pas2-i3",
+ "text": "¿Y la consola?",
+ "voice": "chatterbox-clone",
+ "seconds": 3.033832,
+ "dry": 3.033832,
+ "echoFrom": 0.28,
+ "eighth": 0.303,
+ "words": [
+  {
+   "word": "¿Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.14,
+   "end": 0.3
+  },
+  {
+   "word": "consola?",
+   "w": "consola",
+   "start": 0.3,
+   "end": 0.98
+  }
+ ]
+}

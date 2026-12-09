@@ -1,0 +1,35 @@
+{
+ "id": "bot03-q2",
+ "text": "¿Quién vendió la piñata?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.538005,
+ "dry": 1.538005,
+ "echoFrom": 0.94,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Quién",
+   "w": "quien",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "word": "vendió",
+   "w": "vendio",
+   "start": 0.32,
+   "end": 0.78
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.78,
+   "end": 0.96
+  },
+  {
+   "word": "piñata?",
+   "w": "pinata",
+   "start": 0.96,
+   "end": 1.44
+  }
+ ]
+}

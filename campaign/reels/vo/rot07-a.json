@@ -1,0 +1,65 @@
+{
+ "id": "rot07-a",
+ "text": "Año nuevo, propósito nuevo: ¡vende lo que no usas!",
+ "voice": "chatterbox-clone",
+ "seconds": 5.865306,
+ "dry": 3.545306,
+ "echoFrom": 2.98,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "Año",
+   "w": "ano",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "word": "nuevo,",
+   "w": "nuevo",
+   "start": 0.38,
+   "end": 0.8
+  },
+  {
+   "word": "propósito",
+   "w": "proposito",
+   "start": 0.98,
+   "end": 1.58
+  },
+  {
+   "word": "nuevo,",
+   "w": "nuevo",
+   "start": 1.58,
+   "end": 1.96
+  },
+  {
+   "word": "vende",
+   "w": "vende",
+   "start": 2.28,
+   "end": 2.56
+  },
+  {
+   "word": "lo",
+   "w": "lo",
+   "start": 2.56,
+   "end": 2.74
+  },
+  {
+   "word": "que",
+   "w": "que",
+   "start": 2.74,
+   "end": 2.86
+  },
+  {
+   "word": "no",
+   "w": "no",
+   "start": 2.86,
+   "end": 3
+  },
+  {
+   "word": "usas.",
+   "w": "usas",
+   "start": 3,
+   "end": 3.48
+  }
+ ]
+}

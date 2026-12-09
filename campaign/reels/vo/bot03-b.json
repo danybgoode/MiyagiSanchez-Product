@@ -1,0 +1,29 @@
+{
+ "id": "bot03-b",
+ "text": "¡Alguien del barrio!",
+ "voice": "chatterbox-clone",
+ "seconds": 4.143401,
+ "dry": 2.103401,
+ "echoFrom": 0.66,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¡Alguien",
+   "w": "alguien",
+   "start": 0,
+   "end": 0.52
+  },
+  {
+   "word": "del",
+   "w": "del",
+   "start": 0.52,
+   "end": 0.68
+  },
+  {
+   "word": "barrio!",
+   "w": "barrio",
+   "start": 0.68,
+   "end": 1.16
+  }
+ ]
+}

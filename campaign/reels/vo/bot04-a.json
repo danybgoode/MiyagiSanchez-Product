@@ -1,0 +1,35 @@
+{
+ "id": "bot04-a",
+ "text": "¿Te salió el muñeco?",
+ "voice": "chatterbox-clone",
+ "seconds": 2.268118,
+ "dry": 2.268118,
+ "echoFrom": 0.54,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¿Te",
+   "w": "te",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "word": "salió",
+   "w": "salio",
+   "start": 0.16,
+   "end": 0.46
+  },
+  {
+   "word": "el",
+   "w": "el",
+   "start": 0.46,
+   "end": 0.56
+  },
+  {
+   "word": "muñeco?",
+   "w": "muneco",
+   "start": 0.56,
+   "end": 1
+  }
+ ]
+}

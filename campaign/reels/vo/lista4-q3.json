@@ -1,0 +1,35 @@
+{
+ "id": "lista4-q3",
+ "text": "¿Haces chocolate y tamales?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.546667,
+ "dry": 1.546667,
+ "echoFrom": 0.98,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "word": "chocolate",
+   "w": "chocolate",
+   "start": 0.5,
+   "end": 0.78
+  },
+  {
+   "word": "y",
+   "w": "y",
+   "start": 0.78,
+   "end": 1
+  },
+  {
+   "word": "tamales?",
+   "w": "tamales",
+   "start": 1,
+   "end": 1.4
+  }
+ ]
+}

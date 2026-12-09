@@ -1,0 +1,65 @@
+{
+ "id": "rot05-a",
+ "text": "¡Bájalo de la azotea y véndelo en tu Puesto!",
+ "voice": "chatterbox-clone",
+ "seconds": 6.203447,
+ "dry": 3.883447,
+ "echoFrom": 2.56,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "Bájalo",
+   "w": "bajalo",
+   "start": 0,
+   "end": 0.62
+  },
+  {
+   "word": "de",
+   "w": "de",
+   "start": 0.62,
+   "end": 0.78
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.78,
+   "end": 0.96
+  },
+  {
+   "word": "azotea",
+   "w": "azotea",
+   "start": 0.96,
+   "end": 1.6
+  },
+  {
+   "word": "y",
+   "w": "y",
+   "start": 1.6,
+   "end": 1.82
+  },
+  {
+   "word": "véndelo",
+   "w": "vendelo",
+   "start": 1.82,
+   "end": 2.3
+  },
+  {
+   "word": "en",
+   "w": "en",
+   "start": 2.3,
+   "end": 2.44
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 2.44,
+   "end": 2.58
+  },
+  {
+   "word": "puesto.",
+   "w": "puesto",
+   "start": 2.58,
+   "end": 2.98
+  }
+ ]
+}

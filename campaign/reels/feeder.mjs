@@ -23,6 +23,16 @@ export const SCHEDULE = [
   { id: 'rot03', tiktok: '2026-12-14 21:00', reels: '2026-12-16 19:00' },
   { id: 'rot02', tiktok: '2026-12-17 21:00', reels: '2026-12-17 19:00' },
   { id: 'bot02', tiktok: '2026-12-26 21:00', reels: '2026-12-26 19:00' },
+  // wave 3, approved 8 Dec 2026 (copy «all A»). No posts 24–25 Dec or 31 Dec–1 Jan; lista04 moved to the 30th for that.
+  { id: 'lista03', tiktok: '2026-12-15 21:00', reels: '2026-12-19 19:00' },
+  { id: 'rot04', tiktok: '2026-12-18 21:00', reels: '2026-12-20 19:00' },
+  { id: 'rot05', tiktok: '2026-12-20 21:00', reels: '2026-12-22 19:00' },
+  { id: 'bot03', tiktok: '2026-12-22 21:00', reels: '2026-12-22 19:00' },
+  { id: 'rot06', tiktok: '2026-12-27 21:00', reels: '2026-12-28 19:00' },
+  { id: 'pas02', tiktok: '2026-12-29 21:00', reels: '2026-12-29 19:00' },
+  { id: 'lista04', tiktok: '2026-12-30 21:00', reels: '2027-01-02 19:00' },
+  { id: 'rot07', tiktok: '2027-01-02 21:00', reels: '2027-01-03 19:00' },
+  { id: 'bot04', tiktok: '2027-01-06 21:00', reels: '2027-01-06 19:00' },
 ];
 // Facebook captions can carry a working link; TikTok and Instagram cannot (the profile link carries the UTM).
 const link = id => `https://miyagisanchez.com/puesto?utm_source=facebook&utm_medium=organic&utm_campaign=reels&utm_content=${id}`;

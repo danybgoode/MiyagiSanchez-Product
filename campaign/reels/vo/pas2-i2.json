@@ -1,0 +1,29 @@
+{
+ "id": "pas2-i2",
+ "text": "¿Y el microondas?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.151905,
+ "dry": 1.151905,
+ "echoFrom": 0.3,
+ "eighth": 0.303,
+ "words": [
+  {
+   "word": "Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "word": "el",
+   "w": "el",
+   "start": 0.18,
+   "end": 0.32
+  },
+  {
+   "word": "microondas?",
+   "w": "microondas",
+   "start": 0.32,
+   "end": 1.08
+  }
+ ]
+}

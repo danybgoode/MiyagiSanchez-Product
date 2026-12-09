@@ -1,0 +1,35 @@
+{
+ "id": "bot02-c",
+ "text": "¡Véndelo en tu Puesto!",
+ "voice": "chatterbox-clone",
+ "seconds": 4.575918,
+ "dry": 2.255918,
+ "echoFrom": 0.68,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¡Véndelo",
+   "w": "vendelo",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "word": "en",
+   "w": "en",
+   "start": 0.5,
+   "end": 0.64
+  },
+  {
+   "word": "tu",
+   "w": "tu",
+   "start": 0.64,
+   "end": 0.7
+  },
+  {
+   "word": "puesto!",
+   "w": "puesto",
+   "start": 0.7,
+   "end": 1.08
+  }
+ ]
+}

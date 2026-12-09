@@ -1,0 +1,53 @@
+{
+ "id": "pas-i3",
+ "text": "¿Y la ropa que ya no usas?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.466893,
+ "dry": 1.466893,
+ "echoFrom": 0.98,
+ "eighth": 0.344,
+ "words": [
+  {
+   "word": "¿Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.16
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.16,
+   "end": 0.3
+  },
+  {
+   "word": "ropa",
+   "w": "ropa",
+   "start": 0.3,
+   "end": 0.62
+  },
+  {
+   "word": "que",
+   "w": "que",
+   "start": 0.62,
+   "end": 0.74
+  },
+  {
+   "word": "ya",
+   "w": "ya",
+   "start": 0.74,
+   "end": 0.86
+  },
+  {
+   "word": "no",
+   "w": "no",
+   "start": 0.86,
+   "end": 1
+  },
+  {
+   "word": "usas?",
+   "w": "usas",
+   "start": 1,
+   "end": 1.36
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 Miyagi Sánchez's reel engine for TikTok, Instagram Reels and Facebook. Every reel is code: one entry in `reels.mjs`
 (track, cues, captions) and a drawing function in `stage.js`. Rendered locally on the Mac; feeder posts them.
-Pitch and reviews live in the artifacts hub (`miyagisanchez/2026-12-08-reels-sonidero`, `…-reels-wave1`).
+Pitch and reviews live in the artifacts hub (`miyagisanchez/2026-12-08-reels-sonidero`, `…-reels-wave1`, `…-reels-pase-de-lista`, `…-reels-wave2`).
 
 ```
 reels.mjs     the reels as data: track + start, beat, clip, voice and sound cues, captions, post caption

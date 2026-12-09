@@ -1,0 +1,35 @@
+{
+ "id": "bot02-b",
+ "text": "¿Otro suéter? ¿Otro termo?",
+ "voice": "chatterbox-clone",
+ "seconds": 2.231474,
+ "dry": 2.231474,
+ "echoFrom": 1.6,
+ "eighth": 0.29,
+ "words": [
+  {
+   "word": "¿Otro",
+   "w": "otro",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "word": "suéter?",
+   "w": "sueter",
+   "start": 0.38,
+   "end": 0.92
+  },
+  {
+   "word": "¿Otro",
+   "w": "otro",
+   "start": 1.1,
+   "end": 1.62
+  },
+  {
+   "word": "termo?",
+   "w": "termo",
+   "start": 1.62,
+   "end": 2.22
+  }
+ ]
+}

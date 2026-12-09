@@ -1,0 +1,47 @@
+{
+ "id": "lista2-a",
+ "text": "¡Atención, comerciantes! ¡Ya vienen las posadas!",
+ "voice": "chatterbox-clone",
+ "seconds": 6.028118,
+ "dry": 3.988118,
+ "echoFrom": 3.14,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¡Atención",
+   "w": "atencion",
+   "start": 0,
+   "end": 1.04
+  },
+  {
+   "word": "comerciantes!",
+   "w": "comerciantes",
+   "start": 1.04,
+   "end": 1.92
+  },
+  {
+   "word": "¡Ya",
+   "w": "ya",
+   "start": 2.22,
+   "end": 2.6
+  },
+  {
+   "word": "vienen",
+   "w": "vienen",
+   "start": 2.6,
+   "end": 2.92
+  },
+  {
+   "word": "las",
+   "w": "las",
+   "start": 2.92,
+   "end": 3.16
+  },
+  {
+   "word": "posadas!",
+   "w": "posadas",
+   "start": 3.16,
+   "end": 3.68
+  }
+ ]
+}

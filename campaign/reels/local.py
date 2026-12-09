@@ -45,7 +45,7 @@ def batch(a):
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     model = ChatterboxMultilingualTTS.from_pretrained(device=dev)
     for j in jobs:
-        torch.manual_seed(j.get("seed", 7))
+        torch.manual_seed(int(j.get("seed", 7)))
         wav = model.generate(j["text"], language_id="es", audio_prompt_path=j["ref"], exaggeration=j.get("exaggeration", 0.8), cfg_weight=j.get("cfg", 0.4))
         torchaudio.save(j["out"], wav.cpu(), model.sr)
     res = {}

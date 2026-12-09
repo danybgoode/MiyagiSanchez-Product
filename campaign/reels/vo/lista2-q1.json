@@ -1,0 +1,23 @@
+{
+ "id": "lista2-q1",
+ "text": "¿Haces tamales?",
+ "voice": "chatterbox-clone",
+ "seconds": 1.491134,
+ "dry": 1.491134,
+ "echoFrom": 0.48,
+ "eighth": 0.255,
+ "words": [
+  {
+   "word": "¿Haces",
+   "w": "haces",
+   "start": 0,
+   "end": 0.5
+  },
+  {
+   "word": "tamales?",
+   "w": "tamales",
+   "start": 0.5,
+   "end": 1.02
+  }
+ ]
+}

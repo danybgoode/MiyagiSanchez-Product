@@ -19,7 +19,8 @@ const MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const MC = 'Read this as a Mexican sonidero MC on the microphone at a street dance in a Mexico City barrio: loud, joyful, a little nasal, chilango accent, rhythmic, stretching the last vowel of the line, like greeting the crowd between cumbias.';
 const TAG = 'Read this as a Mexican sonidero MC closing his set: proud, big, slow and clear, a smile in the voice, stretching the last word.';
 
-// id: [voice, style, text, echo beat in seconds (1/8 note of the reel's track), echo on the last word (default true)]
+// id: [voice, style, text, echo beat in seconds (1/8 note of the reel's track), echo on the last word (default true),
+//      treatment: 'mc' (radio voice, the default) or 'megaphone' (the street pregonero: narrow, distorted, slapback)]
 export const LINES = {
   'bot01-a': ['Fenrir', MC, '¡Atención, atención, barrio! ¡Llegó la llama al tianguis!', 0.29],
   'bot01-b': ['Fenrir', MC, '¡Saludos pa\' todos los que ya abrieron su Puesto!', 0.29],
@@ -30,6 +31,23 @@ export const LINES = {
   'lista-q3': ['Fenrir', MC, '¿Haces postres?', 0.279, false],
   'lista-hook': ['Fenrir', MC, '¡Abre tu Puesto!', 0.279],
   'lista-close': ['Fenrir', MC, 'Es gratis. ¡Empieza a vender hoy!', 0.279],
+  // wave 2 (8 Dec 2026), local voice
+  'pas-a': ['local', MC, '¡Pásele, pásele! ¿Qué va a vender, joven?', 0.344],
+  'pas-i1': ['local', MC, '¿Y la bici?', 0.344, false],
+  'pas-i2': ['local', MC, '¿Y la licuadora?', 0.344, false],
+  'pas-i3': ['local', MC, '¿Y la ropa que ya no usas?', 0.344, false],
+  'pas-i4': ['local', MC, '¿Y la caminadora?', 0.344, false],
+  'pas-b': ['local', MC, '¡Tómele foto, póngale precio, y a vender!', 0.344],
+  'lista2-a': ['local', MC, '¡Atención, comerciantes! ¡Ya vienen las posadas!', 0.255],
+  'lista2-q1': ['local', MC, '¿Haces tamales?', 0.255, false],
+  'lista2-q2': ['local', MC, '¿Vendes piñatas?', 0.255, false],
+  'lista2-q3': ['local', MC, '¿Vendes juguetes para Reyes?', 0.255, false],
+  'rot02-a': ['local', MC, '¡Gran venta de aguinaldo! Lo que ya no usas, que alguien más lo estrene.', 0.279],
+  'rot03-pregon': ['local', MC, 'Se compran colchones, tambores, refrigeradores, estufas, lavadoras, microondas…', 0.37, false, 'megaphone'],
+  'rot03-a': ['local', MC, '¡Mejor véndalo usted! Y póngale usted el precio.', 0.37],
+  'bot02-a': ['local', MC, '¿Qué te regaló tu tía este año?', 0.29, false],
+  'bot02-b': ['local', MC, '¿Otro suéter? ¿Otro termo?', 0.29, false],
+  'bot02-c': ['local', MC, '¡Véndelo en tu Puesto!', 0.29],
   'tag': ['Fenrir', TAG, '¡Abre tu Puesto gratis! Miyagi Sánchez.', 0.29],
 };
 
@@ -63,13 +81,29 @@ const only = process.argv.slice(2);
 fs.mkdirSync(`${HERE}/.cache/vo`, { recursive: true }); fs.mkdirSync(`${HERE}/vo`, { recursive: true });
 const todo = Object.entries(LINES).filter(([id]) => !only.length || only.includes(id));
 const heard = {};
-if (BACKEND === 'local') {   // one run of local.py: every line spoken, then every line timed
-  const jobs = todo.map(([id, [, , text]]) => ({ text, ref: `${HERE}/voice-ref.wav`, out: `${HERE}/.cache/vo/${id}.local.wav` }));
+// how close a take is to the script: shared words in order, minus extra words (a repeated line is a bad take)
+const score = (text, heard) => {
+  const a = norm(text), b = heard.map(w => norm(w.word)[0] || '').filter(Boolean);
+  const lev = (x, y) => { const d = Array.from({ length: y.length + 1 }, (_, j) => j); for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] === y[j - 1] ? 0 : 1)); p = t; } } return d[y.length]; };
+  const like = (x, y) => x === y || (x.length > 3 && lev(x, y) <= 1);   // one letter off at most («chamarola» is not «chamarra»)
+  let i = 0, hit = 0; for (const w of b) { if (i < a.length && like(a[i], w)) { hit++; i++; } else if (a.slice(i).some(x => like(x, w))) { i = a.findIndex((x, k) => k >= i && like(x, w)) + 1; hit++; } }
+  return hit / a.length - Math.max(0, b.length - a.length) * 0.15;
+};
+const TAKES = +(process.env.TAKES || 4);
+if (BACKEND === 'local') {   // one run of local.py: every take spoken, then every take timed; the best take per line wins
+  const jobs = todo.flatMap(([id, [, , text]]) => Array.from({ length: TAKES }, (_, n) => ({ text, ref: `${HERE}/voice-ref.wav`, seed: 7 + n * 13, out: `${HERE}/.cache/vo/${id}.take${n}.wav` })));
   fs.writeFileSync(`${HERE}/.cache/vo/jobs.json`, JSON.stringify(jobs));
   const out = execFileSync(`${HERE}/.venv/bin/python`, [`${HERE}/local.py`, 'batch', `${HERE}/.cache/vo/jobs.json`], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-  Object.assign(heard, JSON.parse(out.slice(out.indexOf('@@JSON@@') + 8)));
+  const all = JSON.parse(out.slice(out.indexOf('@@JSON@@') + 8));
+  for (const [id, [, , text]] of todo) {
+    const takes = Array.from({ length: TAKES }, (_, n) => `${HERE}/.cache/vo/${id}.take${n}.wav`);
+    const best = takes.map(f => [score(text, all[f] || []), f]).sort((x, y) => y[0] - x[0])[0];
+    fs.copyFileSync(best[1], `${HERE}/.cache/vo/${id}.local.wav`); heard[`${HERE}/.cache/vo/${id}.local.wav`] = all[best[1]];
+    console.log(`  ${id}: take ${takes.indexOf(best[1]) + 1}/${TAKES} (match ${best[0].toFixed(2)})`);
+    for (const f of takes) fs.rmSync(f, { force: true });
+  }
 }
-for (const [id, [voice, style, text, eighth, echo = true]] of todo) {
+for (const [id, [voice, style, text, eighth, echo = true, fx = 'mc']] of todo) {
   const raw = `${HERE}/.cache/vo/${id}.pcm`, dry = `${HERE}/.cache/vo/${id}.wav`;
   let ws, cut = 0;
   if (BACKEND === 'local') {
@@ -102,8 +136,12 @@ for (const [id, [voice, style, text, eighth, echo = true]] of todo) {
   // the treatment: radio voice
   const D = dur(dry), last = ws[ws.length - 1], tailFrom = Math.max(0, last.start - 0.02);
   const body = `${HERE}/.cache/vo/${id}.body.wav`, tail = `${HERE}/.cache/vo/${id}.tail.wav`;
-  sox('-G', dry, body, 'gain', '-6', 'highpass', '140', 'lowpass', '7800', 'equalizer', '2800', '1q', '+5', 'equalizer', '220', '1q', '+2',
-    'compand', '0.01,0.15', '6:-60,-40,-30,-12,-10,-6', '-4', '-60', '0.05', 'overdrive', '4', '10', 'gain', '-n', '-3');
+  if (fx === 'megaphone')   // a cheap horn speaker on a truck: 600–3,400 Hz, driven hard, a slapback off the walls
+    sox('-G', dry, body, 'gain', '-6', 'highpass', '600', 'lowpass', '3400', 'equalizer', '1800', '0.7q', '+8',
+      'overdrive', '22', '20', 'compand', '0.01,0.1', '6:-60,-40,-30,-10,-10,-6', '-4', '-60', '0.05', 'echo', '0.8', '0.7', '110', '0.35', 'gain', '-n', '-3');
+  else
+    sox('-G', dry, body, 'gain', '-6', 'highpass', '140', 'lowpass', '7800', 'equalizer', '2800', '1q', '+5', 'equalizer', '220', '1q', '+2',
+      'compand', '0.01,0.15', '6:-60,-40,-30,-12,-10,-6', '-4', '-60', '0.05', 'overdrive', '4', '10', 'gain', '-n', '-3');
   // the sonidero echo: four repeats of the last word on the 1/8 note, quieter and thinner each time
   sox(body, tail, 'trim', String(tailFrom));
   const reps = (echo ? [[1, 0.62, 300], [2, 0.42, 600], [3, 0.27, 1000], [4, 0.16, 1500]] : []).map(([k, g, hp]) => {

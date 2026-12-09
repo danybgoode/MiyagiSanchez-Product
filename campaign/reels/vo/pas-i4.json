@@ -1,0 +1,29 @@
+{
+ "id": "pas-i4",
+ "text": "¿Y la caminadora?",
+ "voice": "chatterbox-clone",
+ "seconds": 3.896077,
+ "dry": 3.896077,
+ "echoFrom": 0.48,
+ "eighth": 0.344,
+ "words": [
+  {
+   "word": "Y",
+   "w": "y",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "word": "la",
+   "w": "la",
+   "start": 0.2,
+   "end": 0.5
+  },
+  {
+   "word": "caminadora.",
+   "w": "caminadora",
+   "start": 0.5,
+   "end": 1.2
+  }
+ ]
+}

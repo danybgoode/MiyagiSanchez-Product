@@ -1,0 +1,95 @@
+{
+ "id": "rot02-a",
+ "text": "¡Gran venta de aguinaldo! Lo que ya no usas, que alguien más lo estrene.",
+ "voice": "chatterbox-clone",
+ "seconds": 9.047392,
+ "dry": 6.815397,
+ "echoFrom": 4.68,
+ "eighth": 0.279,
+ "words": [
+  {
+   "word": "¡Gran",
+   "w": "gran",
+   "start": 0,
+   "end": 0.46
+  },
+  {
+   "word": "venta",
+   "w": "venta",
+   "start": 0.46,
+   "end": 1.02
+  },
+  {
+   "word": "de",
+   "w": "de",
+   "start": 1.02,
+   "end": 1.14
+  },
+  {
+   "word": "aguinaldo!",
+   "w": "aguinaldo",
+   "start": 1.14,
+   "end": 1.76
+  },
+  {
+   "word": "Lo",
+   "w": "lo",
+   "start": 1.92,
+   "end": 2.2
+  },
+  {
+   "word": "que",
+   "w": "que",
+   "start": 2.2,
+   "end": 2.36
+  },
+  {
+   "word": "ya",
+   "w": "ya",
+   "start": 2.36,
+   "end": 2.56
+  },
+  {
+   "word": "no",
+   "w": "no",
+   "start": 2.56,
+   "end": 2.74
+  },
+  {
+   "word": "usas.",
+   "w": "usas",
+   "start": 2.74,
+   "end": 3.2
+  },
+  {
+   "word": "Que",
+   "w": "que",
+   "start": 3.32,
+   "end": 3.54
+  },
+  {
+   "word": "alguien",
+   "w": "alguien",
+   "start": 3.54,
+   "end": 3.96
+  },
+  {
+   "word": "más",
+   "w": "mas",
+   "start": 3.96,
+   "end": 4.34
+  },
+  {
+   "word": "lo",
+   "w": "lo",
+   "start": 4.34,
+   "end": 4.7
+  },
+  {
+   "word": "estrene.",
+   "w": "estrene",
+   "start": 4.7,
+   "end": 5.18
+  }
+ ]
+}

@@ -37,7 +37,7 @@ function captions(t) {
   const c = (R.captions || []).find(([a, b]) => t >= a && t < b);
   if (!c) return '';
   const p = k(t, c[0], .12);
-  return `<div class="cap" style="transform:scale(${.85 + .15 * outBack(p)});opacity:${cl(p * 2)}">${c[2].replace(/(Puesto|Miyagi Sánchez|gratis)/g, '<b>$1</b>')}</div>`;
+  return `<div class="cap" style="${R.capTop ? `top:${R.capTop}px;` : ''}transform:scale(${.85 + .15 * outBack(p)});opacity:${cl(p * 2)}">${c[2].replace(/(Puesto|Miyagi Sánchez|gratis)/g, '<b>$1</b>')}</div>`;
 }
 // the sign every reel ends on, with chasing bulbs and the spoken tag under it
 function sello(t, t0) {
@@ -126,7 +126,12 @@ DRAW.lista01 = t => {
   let h = night(t, B, S) + marquee(t, B);
   if (t < trades[0].at) {   // «¡Atención, comerciantes! ¡Abrió el nuevo marketplace del barrio: Miyagi Sánchez!»
     const out = trades[0].at - t < .2 ? cl((trades[0].at - t) / .2) : 1;
-    h += `<div class="L" style="opacity:${out}">
+    const IC = R.introCopy;
+    h += IC ? `<div class="L" style="opacity:${out}">
+      ${neonLine(IC.l1, 480, 128, 'var(--l3)', slam(t, I.at + .02, -3))}
+      ${neonLine(IC.l2, 640, 104, 'var(--l2)', slam(t, I.comerciantes, 2))}
+      <div class="c" style="top:900px;${slam(t, I.abrio, -2)}"><span style="display:inline-block;background:var(--pink);padding:18px 34px 26px;border:8px solid #fff;box-shadow:12px 14px 0 rgba(0,0,0,.35)"><span class="ro" style="font-size:84px">${IC.sub.toUpperCase()}</span></span></div>
+    </div>` : `<div class="L" style="opacity:${out}">
       ${neonLine('¡ATENCIÓN,', 480, 128, 'var(--l3)', slam(t, I.at + .02, -3))}
       ${neonLine('COMERCIANTES!', 640, 104, 'var(--l2)', slam(t, I.comerciantes, 2))}
       <div class="c" style="top:880px;font:700 64px/1.15 var(--body);color:#fff;padding:0 110px;${rise(t, I.abrio)}">Abrió el nuevo marketplace del barrio:</div>
@@ -175,13 +180,17 @@ DRAW.rot01 = t => {
     else el.style.clipPath = `inset(-20% ${100 - p * 100}% -20% -5%)`;
     if (p > 0 && p < 1) { const r = el.getBoundingClientRect(); brush = { x: r.left + r.width * p, y: r.top + r.height / 2, sel }; }
   }
-  const sh = k(t, shrink, S - shrink - .2), sc = 1 - .48 * inOut(sh);
-  frame0.style.transform = `scale(${sc}) translateY(${inOut(sh) * 60}px)`;
+  const painted = paint[paint.length - 1][2] * B, endPaint = shrink ?? painted;
+  const sh = shrink == null ? 0 : k(t, shrink, S - shrink - .2), sc = 1 - .48 * inOut(sh);
+  // rot02: the wall pushes in while the MC reads it · rot03: the wall shakes on the scratch and punches on the drop
+  const push = R.read != null ? 1 + .12 * inOut(k(t, R.read, S - R.read)) : 1;
+  const hit = R.drop != null && t >= R.drop ? punch(t, B, R.drop, .03) : 1;
+  frame0.style.transform = `scale(${sc * push * hit * (R.zoom || 1)}) translateY(${inOut(sh) * 60}px) ${R.scratch != null ? shake(t, R.scratch, 22, .4) : ''}`;
   frame0.style.borderRadius = `${inOut(sh) * 90}px`;
   frame0.style.boxShadow = sh > 0 ? `0 0 0 ${inOut(sh) * 34}px #111, 0 0 0 ${inOut(sh) * 40}px #333, 0 60px 90px rgba(0,0,0,${.45 * inOut(sh)})` : 'none';
   let h = '';
   // the sun crossing the wall while it is painted (the time-lapse)
-  if (t < shrink) h += `<div class="L" style="background:linear-gradient(100deg,transparent ${-40 + 140 * t / shrink}%,rgba(255,236,190,.35) ${-25 + 140 * t / shrink}%,transparent ${-10 + 140 * t / shrink}%);mix-blend-mode:soft-light"></div>`;
+  if (t < endPaint) h += `<div class="L" style="background:linear-gradient(100deg,transparent ${-40 + 140 * t / endPaint}%,rgba(255,236,190,.35) ${-25 + 140 * t / endPaint}%,transparent ${-10 + 140 * t / endPaint}%);mix-blend-mode:soft-light"></div>`;
   if (brush) {
     const bob = Math.sin(t * 30) * 10;
     h += `<div style="position:absolute;left:${brush.x - 38}px;top:${brush.y - 470 + bob}px;width:76px;height:520px;transform:rotate(16deg);transform-origin:50% 100%;filter:drop-shadow(10px 14px 6px rgba(0,0,0,.35))">
@@ -189,13 +198,90 @@ DRAW.rot01 = t => {
       <div style="height:70px;background:linear-gradient(90deg,#8d8d8d,#f2f2f2 45%,#8d8d8d);border-radius:4px"></div>
       <div style="height:150px;background:linear-gradient(90deg,#c9b38a,#efe2c4 50%,#c9b38a);border-radius:0 0 44px 44px;position:relative;overflow:hidden"><i style="position:absolute;left:0;right:0;bottom:0;height:70px;background:${brush.sel === '.b-script' ? '#0F8A8E' : brush.sel === '.b-sub' ? '#0F8A8E' : brush.sel === '.b-bottom' ? '#1B3FA6' : brush.sel === '.b-mega' ? '#FFD400' : '#2EC4C9'}"></i></div></div>`;
   }
-  if (t < shrink) h += `<div style="position:absolute;left:60px;top:170px;font:400 40px/1 var(--sign);color:#fff;background:var(--pink);padding:12px 20px;border-radius:8px;transform:rotate(-2deg);display:flex;align-items:center;gap:12px;${rise(t, .3)}">${ART.brush()}ROTULANDO…</div>`;
+  if (R.pregon && t < R.scratch + .2) h += `<div style="position:absolute;left:60px;top:170px;font:400 40px/1 var(--sign);color:#111;background:var(--yel);padding:12px 20px;border-radius:8px;transform:rotate(-2deg) scale(${punch(t, .5, R.pregon[0], .06)});display:flex;align-items:center;gap:12px;${rise(t, .2)}">${ART.megaphone('#E63B2E')}SE COMPRAN…</div>`;
+  else if (t < endPaint) h += `<div style="position:absolute;left:60px;top:170px;font:400 40px/1 var(--sign);color:#fff;background:var(--pink);padding:12px 20px;border-radius:8px;transform:rotate(-2deg);display:flex;align-items:center;gap:12px;${rise(t, .3)}">${ART.brush()}ROTULANDO…</div>`;
   if (sh > 0) {
     h = `<div class="L" style="background:var(--pink);opacity:${inOut(sh)};z-index:-1"></div>` + h;
     $('#bg').style.background = `rgba(214,20,95,${inOut(sh)})`;
     h += `${papel(t, 0)}<div class="c" style="top:240px;font:400 96px/1 var(--hand);color:#fff;-webkit-text-stroke:3px var(--navy);paint-order:stroke fill;${rise(t, shrink + .5)}">…y ahora en tu cel</div>`;
   }
+  if (R.drop != null) h += flash(t, R.drop, '#fff', .12);
   return h + captions(t);
+};
+DRAW.rot02 = DRAW.rot01; DRAW.rot03 = DRAW.rot01; DRAW.lista02 = DRAW.lista01;
+
+// «¡Pásele, pásele!»: a stall in the tianguis; each item drops onto the crate and gets its price; then the three moves
+DRAW.pas01 = t => {
+  const { B, sello: S, items, b, beats: BT } = R;
+  if (t >= S) return sello(t, S);
+  clipImg.style.transform = `scale(${1.12 + .05 * (t / S)})`;
+  clipImg.style.filter = 'blur(14px) brightness(.55) saturate(1.25)';
+  let h = `<div class="L" style="background:radial-gradient(ellipse at 50% 55%,rgba(255,170,60,.28),transparent 60%)"></div>
+    <div style="position:absolute;left:-60px;right:-60px;top:70px;filter:drop-shadow(0 14px 0 rgba(0,0,0,.3))">${ART.awning()}</div>${papel(t, 0)}
+    <div style="position:absolute;left:90px;right:90px;top:1110px;height:150px;border:9px solid var(--navy);border-radius:10px;background:repeating-linear-gradient(0deg,#C98B4E 0 40px,#A86E37 40px 46px);box-shadow:0 18px 0 rgba(0,0,0,.35)"></div>`;
+  if (t < items[0].at) {
+    h += `<div class="c ro" style="top:440px;font-size:150px;${slam(t, .1, -3)}">¡PÁSELE,</div>
+      <div class="c ro" style="top:610px;font-size:150px;${slam(t, .72, 2)}">PÁSELE!</div>
+      ${neonLine('¿QUÉ VA A VENDER, JOVEN?', 840, 76, 'var(--l3)', slam(t, 1.4, -1))}`;
+    return h + flash(t, 0, '#fff', .1) + captions(t);
+  }
+  const cur = items.filter(it => t >= it.at - .02).pop(), last = cur === items[items.length - 1];
+  items.forEach((it, i) => {
+    const next = items[i + 1]?.at ?? Infinity;
+    if (t < it.at - .02 || (t >= next + .25)) return;
+    const leaving = t >= next ? outCub(k(t, next, .25)) : 0, p = k(t, it.at, .3);
+    const y = (1 - outBack(p)) * -900;
+    // every item in the same box, standing on the crate; the sticker always in the same corner
+    h += `<div style="position:absolute;left:0;right:0;top:650px;height:500px;display:flex;justify-content:center;align-items:flex-end;transform:translate(${-leaving * 1100}px,${y}px) rotate(${(1 - p) * 8 - leaving * 20}deg)">
+      <div style="height:100%;width:760px;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(16px 18px 0 rgba(14,11,20,.45))">${ART[it.art]().replace('<svg ', '<svg style="max-height:100%;max-width:100%;height:100%" ')}</div>
+      ${t >= it.tag ? `<div style="position:absolute;right:110px;top:-60px;width:230px;height:230px;border-radius:50%;background:var(--yel);border:10px solid var(--navy);display:flex;align-items:center;justify-content:center;transform:rotate(12deg) scale(${1.5 - .5 * outBack(k(t, it.tag, .2))});box-shadow:10px 12px 0 rgba(0,0,0,.35)"><span style="font:400 ${it.price.length > 4 ? 54 : 66}px/1 var(--sign);color:var(--red)">${it.price}</span></div>` : ''}
+    </div>`;
+  });
+  if (t >= b) {   // «¡Tómele foto, póngale precio, y a vender!»
+    const vf = t >= BT.foto, c = 'border-color:#fff;border-style:solid;position:absolute;width:120px;height:120px';
+    if (vf) h += `<div class="L" style="pointer-events:none"><i style="${c};left:110px;top:520px;border-width:12px 0 0 12px"></i><i style="${c};right:110px;top:520px;border-width:12px 12px 0 0"></i>
+      <i style="${c};left:110px;top:1060px;border-width:0 0 12px 12px"></i><i style="${c};right:110px;top:1060px;border-width:0 12px 12px 0"></i></div>`;
+    h += `<div class="c" style="top:380px;${slam(t, b, -2)}"><span style="display:inline-block;background:#fff;color:var(--navy);font:400 70px/1 var(--sign);padding:16px 28px;border-radius:14px;border:8px solid var(--navy)">TÓMELE FOTO</span></div>
+      <div class="c" style="top:1300px;${slam(t, BT.precio, 3)}"><span style="display:inline-block;background:var(--pink);color:#fff;font:400 66px/1 var(--sign);padding:16px 28px;border-radius:14px;border:8px solid #fff">PÓNGALE PRECIO</span></div>
+      <div class="c" style="top:1430px;${slam(t, BT.vender, -4)}"><span style="display:inline-block;background:var(--yel);border:10px solid var(--navy);border-radius:18px;padding:12px 30px 18px"><span style="font:400 84px/1 var(--sign);color:var(--navy);text-shadow:5px 5px 0 var(--red)">¡Y A VENDER!</span></span></div>`
+      + flash(t, BT.foto, '#fff', .16);
+  }
+  return h + captions(t);
+};
+
+// «El regalo de tu tía»
+DRAW.bot02 = t => {
+  const { drop, freeze, sello: S, B } = R;
+  if (t >= S) return sello(t, S);
+  if (t < drop) {   // the gift shakes harder and harder until the drop opens it
+    const wob = Math.sin(t * (14 + t * 10)) * (2 + 6 * t / drop);
+    return `<div class="L" style="background:radial-gradient(ellipse at 50% 58%,#7a1840,#2a0c1c 70%)"></div>${papel(t, 0)}
+      <div class="c ro" style="top:300px;font-size:104px;${slam(t, .25, -2)}">¿QUÉ TE REGALÓ</div>
+      <div class="c ro" style="top:430px;font-size:118px;${slam(t, .95, 2)}">TU TÍA?</div>
+      <div style="position:absolute;left:290px;width:500px;top:720px;transform:rotate(${wob}deg) translateY(${Math.abs(Math.sin(t * 9)) * -18 * t / drop}px);filter:drop-shadow(18px 22px 0 rgba(0,0,0,.4))">${ART.regalo()}</div>
+      ${captions(t)}`;
+  }
+  const frozen = t >= freeze;
+  const z = frozen ? 1.06 + .1 * inOut(k(t, freeze, S - freeze)) : (t < drop + .3 ? 1.16 - .16 * outCub(k(t, drop, .3)) : punch(t, B, drop, .045));
+  clipImg.style.transform = `scale(${z})`;
+  clipImg.style.filter = frozen ? 'grayscale(1) contrast(1.5) brightness(1.1)' : 'saturate(1.12) contrast(1.04)';
+  let h = '';
+  if (t < drop + .7) {   // the gift bursts: paper and ribbon flying out
+    const q = k(t, drop, .7);
+    for (let i = 0; i < 26; i++) { const a = i * 2.39, r = 120 + 900 * outCub(q) * (.5 + (i % 5) / 8);
+      h += `<i style="position:absolute;left:${540 + Math.cos(a) * r}px;top:${960 + Math.sin(a) * r + 600 * q * q}px;width:${30 + (i % 3) * 14}px;height:${16 + (i % 4) * 8}px;background:${['#E63B2E', '#FFD400', '#FF2E88', '#2EC4C9'][i % 4]};transform:rotate(${a * 57 + q * 720}deg);opacity:${1 - q}"></i>`; }
+  }
+  if (!frozen) {
+    h += `<div class="c" style="top:150px"><div style="display:inline-block;background:var(--pink);padding:22px 30px 28px;border:8px solid #fff;box-shadow:12px 14px 0 rgba(0,0,0,.35);transform:rotate(-2.5deg);${t < drop + .5 ? slam(t, drop + .02, -2.5) : ''}"><div class="ro" style="font-size:88px">EL REGALO</div><div class="ro" style="font-size:88px;margin-top:4px">DE TU TÍA</div></div></div>`;
+    const label = (at, txt, x, y, ax, ay) => t < at ? '' : `<svg style="position:absolute;inset:0;width:1080px;height:1920px;overflow:visible"><path d="M${x + 150} ${y + 110} Q${(x + ax) / 2 + 60} ${(y + ay) / 2} ${ax} ${ay}" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="${900 * outCub(k(t, at, .3))} 900" stroke-linecap="round"/><circle cx="${ax}" cy="${ay}" r="14" fill="#fff"/></svg>
+      <div style="position:absolute;left:${x}px;top:${y}px;background:#fff;border:8px solid var(--navy);border-radius:14px;padding:12px 22px;transform:rotate(-4deg);${slam(t, at, -4)}"><span style="font:400 60px/1 var(--hand);color:var(--red)">${txt}</span></div>`;
+    h += label(R.sueter, 'suéter nº 3', 640, 640, 560, 940) + label(R.termo, 'termo nº 4', 90, 1310, 320, 1150);
+  } else {
+    h += `<div class="L" style="background:linear-gradient(160deg,rgba(255,46,136,.75),rgba(255,212,0,.55));mix-blend-mode:multiply"></div><div class="halftone"></div>
+      <div class="c ro" style="top:380px;font-size:150px;${slam(t, freeze + .02, -3)}">¡VÉNDELO!</div>
+      <div class="c" style="top:600px;font:400 110px/1 var(--hand);color:#fff;-webkit-text-stroke:4px var(--navy);paint-order:stroke fill;${slam(t, freeze + .55, 2)}">en tu Puesto</div>`;
+  }
+  return h + flash(t, drop, '#fff', .14) + flash(t, freeze, '#FFD400', .12) + captions(t);
 };
 
 /* ---------- entry points ---------- */
@@ -214,6 +300,7 @@ window.setup = async (reel, assets) => {
     const st = d.createElement('style');
     st.textContent = '#out,#out .scene{width:1080px!important;height:1920px!important;aspect-ratio:auto!important}';
     d.head.appendChild(st);
+    if (reel.zoom) frame0.style.transformOrigin = '50% 88%';   // the sign grows upwards, away from the captions
     await d.fonts.ready;
   }
   await document.fonts.ready;

@@ -1,0 +1,59 @@
+{
+ "id": "rot03-a",
+ "text": "¡Mejor véndalo usted! Y póngale usted el precio.",
+ "voice": "chatterbox-clone",
+ "seconds": 8.098186,
+ "dry": 5.138186,
+ "echoFrom": 2.94,
+ "eighth": 0.37,
+ "words": [
+  {
+   "word": "¡Mejor",
+   "w": "mejor",
+   "start": 0,
+   "end": 0.58
+  },
+  {
+   "word": "véndalo",
+   "w": "vendalo",
+   "start": 0.58,
+   "end": 1
+  },
+  {
+   "word": "usted",
+   "w": "usted",
+   "start": 1,
+   "end": 1.4
+  },
+  {
+   "word": "y",
+   "w": "y",
+   "start": 1.4,
+   "end": 2
+  },
+  {
+   "word": "póngale",
+   "w": "pongale",
+   "start": 2,
+   "end": 2.5
+  },
+  {
+   "word": "usted",
+   "w": "usted",
+   "start": 2.5,
+   "end": 2.76
+  },
+  {
+   "word": "el",
+   "w": "el",
+   "start": 2.76,
+   "end": 2.96
+  },
+  {
+   "word": "precio!",
+   "w": "precio",
+   "start": 2.96,
+   "end": 3.38
+  }
+ ]
+}

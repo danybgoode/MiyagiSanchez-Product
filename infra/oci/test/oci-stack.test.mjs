@@ -88,7 +88,6 @@ test('TLS is the Cloudflare Origin CA cert from /etc/caddy/certs, never ACME, on
 
 // The Cloud Scheduler jobs, measured live 2026-10-15 (`gcloud scheduler jobs list`, all UTC).
 const CLOUD_SCHEDULER = {
-  'launchpad-campaigns': '06',
   'domain-lapse-sweep': '07',
   'print-pending': '08',
   'order-autoconfirm': '09',

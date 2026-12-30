@@ -83,7 +83,7 @@ services:
       MEDUSA_MXN_REGION_ID: reg_01KSK1HZAWN5ZCSPZ74ER97HD9
       # `server` until the cutover (S2): HTTP only — scheduled jobs do not run and NO event is PROCESSED. The
       # dark copy runs on a restored copy of prod with production credentials, and its jobs and subscribers
-      # reach the real world (Mercado Libre reconciliation, the sweepstakes draw, emails).
+      # reach the real world (Mercado Libre reconciliation, emails).
       # ⚠️ Server mode still ENQUEUES events into Redis (Medusa 2.21: the redis event bus adds to its queue in
       # every mode; only worker/shared mode starts the Worker that drains it — PR #209 review). So the
       # cutover FLUSHES Redis before it sets MEDUSA_WORKER_MODE=shared (sprint-2 S2.3); otherwise the first

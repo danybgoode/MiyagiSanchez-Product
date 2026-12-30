@@ -208,6 +208,20 @@ wait_for medusa http://127.0.0.1:8080/health
 wait_for web http://127.0.0.1:8080/
 wait_for print-pdf http://127.0.0.1:8080/health
 
+# Visit the main pages once, so the first person after an update does not wait while they are built (the first /mx took
+# 4.9 s on 2026-12-30; the ones after it, 0.5 s). Through the public address, the same path a buyer takes. A courtesy:
+# it never fails a deploy that already passed its health checks.
+warm_pages() {
+  local p pids=()
+  for p in / /en /mx /mx/l /us /mx/vende /precios /mx/s/bonetera-nacional /mx/s/bonetera-nacional/disena; do
+    curl -sL -o /dev/null --max-time 20 -A miyagi-warm-up "https://miyagisanchez.com$p" & pids+=($!)
+  done
+  curl -sL -o /dev/null --max-time 20 -A miyagi-warm-up https://bonetera-nacional.miyagisanchez.com/ & pids+=($!)
+  for p in "${pids[@]}"; do wait "$p" || true; done
+  echo "✓ main pages visited once"
+}
+warm_pages || true
+
 DEPLOYED=1
 rm -f "$DEPLOY/.failed-images"
 WEB_REV="$(rev "$WEB_IMAGE")"; MEDUSA_REV="$(rev "$MEDUSA_IMAGE")"

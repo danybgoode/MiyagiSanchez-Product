@@ -2892,6 +2892,10 @@ rule here is now wrong, fix or delete it. Keep it short — a long digest is an 
   pricing-money-path-remediation S1 — backend PR #89.)*
 
 ## Architecture
+- **A PAID ACTION THAT GETS NO ANSWER IS «UNKNOWN», AND EVERY HOP MUST SAY SO.** Publishing a Mercado Libre property ad
+  costs money; a timeout read as «it failed, try again» buys a second one. Claim the row before the call, release it only on
+  a clear refusal, and let a person settle the rest. Check each hop: the backend was fixed while the storefront still read
+  an unreadable 200 as «no ad». Same family: «not visible from this account» is not «ended». *(2027-01-01, real-estate-agency.)*
 - **An exemption must clear EVERY guard on the request path, not just the one you changed.** The ticket exemption
   went into start-checkout's product guard, but a cheaper client-trusting pre-check earlier in the same route still
   refused the `service` method by card — every predicate spec green, every card ticket refused. Trace the request

@@ -5,7 +5,7 @@
 
 # Build order — generated status board
 
-> **Generated 2026-12-04 — do not hand-edit.** Epic status SSOT = the epic `README.md` frontmatter
+> **Generated 2027-01-01 — do not hand-edit.** Epic status SSOT = the epic `README.md` frontmatter
 > `status:` field (set at epic close). To change what this shows, edit that field (or a seed for the
 > funnel), then run `node scripts/build-order.mjs`. This board and the Notion "Marketplace Roadmap"
 > DB are both *derived views* — never hand-edit the board.
@@ -23,7 +23,7 @@
 - [Plugin audit + medusa extraction — pay the dark-skill debt, port what's stranded](../../09-platform-infra/plugin-audit-and-extraction/README.md) — 09 Platform-infra · 0 sprints · risk: Low · wave-2026-09-16
 - [The build view — a machine-readable frontmatter contract, rendered in the CLI as a Claude Mod](../../09-platform-infra/build-visualization-claude-mods/README.md) — 09 Platform-infra · 0 sprints · risk: Low · wave-2026-09-16
 
-## ✅ Shipped (169)
+## ✅ Shipped (170)
 
 - [Cars vertical — tratocar-grade browse & trust](../../01-discovery-and-shopping/cars-vertical-tratocar-parity/README.md) — 01 Discovery · 8/8 stories
 - [Discovery Polish](../../01-discovery-and-shopping/discovery-polish/README.md) — 01 Discovery · 7/7 stories
@@ -43,6 +43,7 @@
 - [Delivery & Manual-Money Polish](../../02-checkout-and-payments/delivery-money-polish/README.md) — 02 Checkout & Payments · 8/8 stories · risk: High · Wave 3
 - [In person: POS-lite and payment links](../../02-checkout-and-payments/in-person-sales/README.md) — 02 Checkout & Payments · 12/12 stories · risk: High
 - [Rental line-item pricing — charge nights × rate + deposit online](../../02-checkout-and-payments/rental-backend-line-item-pricing/README.md) — 02 Checkout & Payments · 7/7 stories · risk: High · backlog
+- [A real estate agency runs on Miyagi Sánchez](../../03-selling-and-shops/real-estate-agency/README.md) — 03 Selling & Shops · 13/13 stories
 - [Agent-native setup (Onboarding 0) — ✅ COMPLETE (2026-06-09)](../../03-selling-and-shops/agent-native-setup/README.md) — 03 Selling & Shops · 7/7 stories · risk: High
 - [Bookshop launchpad — writer submissions, community votes, and the 50%-print unlock](../../03-selling-and-shops/bookshop-launchpad/README.md) — 03 Selling & Shops · 8/8 stories
 - [Bulk claim links and outreach CSV](../../03-selling-and-shops/claim-links-bulk-outreach/README.md) — 03 Selling & Shops · 1/1 stories
@@ -227,4 +228,4 @@ forgot to set `status:` (or the README is stale). Reconcile the README, then thi
 | Miyagi Partners proposition and recruiting portal v3 | In progress | Shipped |
 
 ---
-_Epics: 179 · seeds in funnel: 17 · status drift: 2. Regenerate with `node scripts/build-order.mjs`._
+_Epics: 180 · seeds in funnel: 17 · status drift: 2. Regenerate with `node scripts/build-order.mjs`._
